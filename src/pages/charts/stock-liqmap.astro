@@ -695,6 +695,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         data.candles = hl;
         data.real = real;
         data.walls = walls;
+        // No walls for this symbol (no listed options, or the options source refused us): a toggle that
+        // draws nothing is a dead control, so it leaves the bar until walls come back.
+        const wallsBtn = document.querySelector('[data-ov="walls"]');
+        if (wallsBtn) wallsBtn.style.display = (walls && ((walls.call_walls || []).length + (walls.put_walls || []).length)) ? "" : "none";
         render(data);
       } catch (e) {
         if (my !== reqId) return;
