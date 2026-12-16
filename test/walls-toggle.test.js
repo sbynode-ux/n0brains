@@ -7,6 +7,6 @@ import { readFileSync } from "node:fs";
 test("the walls toggle leaves the bar when there are no walls to draw", () => {
   const page = readFileSync("src/pages/charts/stock-liqmap.astro", "utf8");
   assert.match(page, /data-ov="walls"/);
-  assert.match(page, /wallsBtn\.hidden = !\(walls && /);
+  assert.match(page, /wallsBtn\.style\.display = \(walls && /);
   assert.ok(page.indexOf("wallsBtn.style.display") < page.indexOf("render(data);", page.indexOf("data.walls = walls;")), "set before the chart is drawn");
 });
