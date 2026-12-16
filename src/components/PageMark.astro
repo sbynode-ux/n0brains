@@ -1,0 +1,13 @@
+---
+// One request per page load for a tiny static file whose name says which page group was opened and which kind of site
+// linked here (src/lib/pagemark.js). No cookie, no storage, no identifier, no third party. The reach scoreboard counts
+// the names once a day. A browser driven by automation is not a visitor and asks for nothing.
+---
+<script>
+  import { markPath } from "../lib/pagemark.js";
+  try {
+    if (!navigator.webdriver) {
+      fetch(markPath(location.pathname, location.search, document.referrer, location.hostname), { cache: "no-store", keepalive: true }).catch(() => {});
+    }
+  } catch (_) {}
+</script>

@@ -1,4 +1,5 @@
 ---
+import PageMark from "../components/PageMark.astro";
 export interface Props {
   title: string;
   description: string;
@@ -87,5 +88,6 @@ const siteLd = {
   </head>
   <body>
     <slot />
+    <PageMark />
   </body>
 </html>

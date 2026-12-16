@@ -1,6 +1,7 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+Disallow: /m/
 Disallow: /login
 Disallow: /signup
 
@@ -10,23 +11,30 @@ Disallow: /signup
 # We build for agents — search crawlers and AI bots are explicitly welcome.
 User-agent: Googlebot
 Allow: /
+Disallow: /m/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /m/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /m/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /m/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /m/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /m/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /m/
 
 Sitemap: https://n0brains.com/sitemap-index.xml
