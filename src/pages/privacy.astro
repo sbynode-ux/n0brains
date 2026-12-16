@@ -51,6 +51,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       The n0brains.com website uses no tracking cookies. The API uses bearer tokens (JWT) for
       authentication — these are not cookies and are not sent to third parties.
     </p>
+    <p>
+      To see which pages are opened and what kind of site links to us, each page load requests one tiny
+      static file (a page-load mark) whose name holds only a page group and a source class — for example
+      <code>/m/check/google.txt</code>. The mark sets no cookie, stores nothing in your browser, carries no
+      identifier and goes to no third party; we read only daily totals per name.
+    </p>
 
     <h2>6. data deletion</h2>
     <p>
