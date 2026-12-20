@@ -19,7 +19,20 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
     <itunes:type>episodic</itunes:type>
-                            <item>
+                                <item>
+      <title>Ep 10: Quantum Shifts, Macro Squeezes, and Autonomous Agents</title>
+      <description>We break down the sudden industry-wide race toward post-quantum security infrastructure and how to position around high-impact USD economic data. Markets do not care about vibes, which is why disciplined traders rely on verifiable data rather than short-term price guesses.</description>
+      <itunes:summary>We break down the sudden industry-wide race toward post-quantum security infrastructure and how to position around high-impact USD economic data. Markets do not care about vibes, which is why disciplined traders rely on verifiable data rather than short-term price guesses.</itunes:summary>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-10</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-10-quantum-shifts-macro-squeezes-and-autonomous-agents.mp3" length="7512237" type="audio/mpeg"/>
+      <itunes:duration>7:49</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
       <title>Ep 9: Market Forces &amp; Agentic AI: The Week Ahead</title>
       <description>This episode navigates significant crypto market movements, from exchange collapses to institutional ETF inflows, and highlights the critical economic calendar events—specifically inflation data—that will shape the trading week. We discuss how these diverse forces, alongside AI advancements, are influencing the evolving landscape for traders.</description>
       <itunes:summary>This episode navigates significant crypto market movements, from exchange collapses to institutional ETF inflows, and highlights the critical economic calendar events—specifically inflation data—that will shape the trading week. We discuss how these diverse forces, alongside AI advancements, are influencing the evolving landscape for traders.</itunes:summary>
