@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:n0brains.com:mcp:n0brains",
+      "type": "application/mcp-server-card+json",
+      "url": "https://n0brains.com/.well-known/mcp/server-card.json"
+    }
+  ]
+}

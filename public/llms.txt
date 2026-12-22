@@ -18,7 +18,7 @@ To check a trade you need a free token or a wallet:
 - Connect by MCP: `https://api.n0brains.com/mcp/` (the tool list is readable without a key; `get_playbook` says which tool fits which question)
 - Pay per call in USDC on Base, no account: https://api.n0brains.com/.well-known/x402.json
 
-Agent guide: https://n0brains.com/agents/
+Agent guide as text: https://n0brains.com/agents.md (with the current record and every tool). As a page: https://n0brains.com/agents/
 
 ## What it is
 

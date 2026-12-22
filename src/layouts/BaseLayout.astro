@@ -4,6 +4,7 @@ import "../styles/global.css";
 import "../styles/agent.css";
 import DocsSidebar from "../components/DocsSidebar.astro";
 import LangSwitcher from "../components/LangSwitcher.astro";
+import AgentLine from "../components/AgentLine.astro";
 import FooterEn from "../components/FooterEn.astro";
 import {
   useTranslations,
@@ -105,8 +106,8 @@ const softwareAppLd = homepage ? {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   offers: [
-    { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free tier — 60 req/min, 15-minute signal delay, REST API" },
-    { "@type": "Offer", price: "39.99", priceCurrency: "USD", description: "Pro tier — 600 req/min, real-time signals, REST + WebSocket + Webhooks" },
+    { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free tier — 60 req/min, 15-minute signal delay, REST API and free MCP tools" },
+    { "@type": "Offer", price: "39.99", priceCurrency: "USD", description: "Pro tier — 600 req/min, real-time signals, REST + WebSocket + Webhooks + every MCP tool" },
   ],
   featureList: [
     "Real-time whale tracking",
@@ -149,6 +150,11 @@ const softwareAppLd = homepage ? {
       <link rel="alternate" hreflang="x-default" href={`${siteUrl}${localizePath(navPath, DEFAULT_LOCALE)}`} />
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- The same content as plain text and as tools, for an agent that reads the page head. -->
+    <link rel="alternate" type="text/markdown" title="n0brains for AI agents" href="/agents.md" />
+    <link rel="llms-txt" type="text/plain" href="/llms.txt" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" />
+    <link rel="describedby" type="application/json" title="MCP server card" href="/.well-known/mcp/server-card.json" />
     <link rel="alternate" type="application/rss+xml" title="n0brains RSS"     href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="n0brains podcast" href="/podcast.xml" />
 
@@ -227,6 +233,8 @@ const softwareAppLd = homepage ? {
       </a>
     </div>
     )}
+
+    {agentLook && <div class="bot-line"><AgentLine /></div>}
 
     <header id="site-header">
       <div class="inner">
@@ -319,6 +327,7 @@ const softwareAppLd = homepage ? {
       <DocsSidebar current={navBase} locale={locale} />
     )}
     <main id="main" class={agentLook ? "ag-main" : undefined}>
+      {en && !agentLook && !noIndex && <div class="bot-line in-page"><AgentLine /></div>}
       <slot />
     </main>
 

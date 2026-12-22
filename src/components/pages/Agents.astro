@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { live } from "../../lib/live.js";
+import Clients from "../Clients.astro";
+import { APPS, CONFIG } from "../../data/clients.js";
 import { TOOL_GROUPS, FREE_TOOLS, PRO_TOOLS } from "../../data/tools.js";
 const f = await live();
 const tools = f.tools.value.length;
@@ -10,13 +12,13 @@ const free = groups.reduce((n, g) => n + g.free.length, 0);
 const known = new Set([...FREE_TOOLS, ...PRO_TOOLS]);
 const fresh = f.tools.value.filter((t) => !known.has(t));
 ---
-<BaseLayout look="agent" title="Market data for AI agents: MCP server, REST and pay per call | n0brains" exactTitle="Market data for AI agents: MCP server, REST and pay per call | n0brains" description={`Connect an AI agent to n0brains: ${tools} MCP tools for trade checks, crypto signals, positioning, levels and macro. Public addresses, self sign-up in two calls, or pay per call in USDC. Read only.`} >
+<BaseLayout look="agent" title="Crypto market data MCP server for AI agents, with REST and pay per call | n0brains" exactTitle="Crypto market data MCP server for AI agents, with REST and pay per call | n0brains" description={`Connect an AI agent to n0brains: ${tools} MCP tools for trade checks, crypto signals, positioning, levels and macro. Public addresses, self sign-up in two calls, or pay per call in USDC. Read only.`} >
 <div class="ag">
 <div class="hero-ag">
 <img class="bg" alt="" src="/scene/core.webp" width="1280" height="720" fetchpriority="high">
 <div class="shade" aria-hidden="true"></div>
 <div class="wrap">
-<h1 class="h1" style="max-width:7em">Market data <span class="green">for AI agents</span></h1><p class="lead" style="max-width:31em">n0brains gives an AI agent {tools} tools to check a trade, read signals and look up positioning, levels and macro. You can start without a person: read the public addresses, sign yourself up, or pay per call.</p>
+<h1 class="h1" style="max-width:7em">Crypto market data <span class="green">for AI agents</span></h1><p class="lead" style="max-width:31em">n0brains gives an AI agent {tools} tools to check a trade, read signals and look up positioning, levels and macro. You can start without a person: read the public addresses, sign yourself up, or pay per call.</p>
 <div class="row"><a href="#signup" class="b1">Sign yourself up</a><a href="#connect" class="b2">Connect by MCP</a></div>
 </div>
 </div>
@@ -63,9 +65,13 @@ Authorization: Bearer ACCESS_TOKEN</pre><p class="p">To use a person’s own pla
 </tbody></table></div>
 </div>
 </section>
+<section id="assistants" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">Which AI assistants can use n0brains?</h2>
+<p class="p">{APPS.map((a) => a.name).join(", ")}. Paste <code>https://api.n0brains.com/mcp/</code> as a custom connector and sign in with a free account. Steps checked on 22 Dec 2026; the menus can move.</p>
+</div>
+<Clients /></div></section>
 <section id="connect" class="sec"><div class="wrap two" style="--min:440px;--gap:56px">
-<div class="col" style="gap:20px"><h2 class="h2">How do I connect it?</h2>
-<p class="p">Works in Claude, Claude Code, Cursor, Cline, Continue, OpenClaw, Hermes and other MCP clients. On claude.ai, add it as a custom connector.</p>
+<div class="col" style="gap:20px"><h2 class="h2">How do I connect it from a file?</h2>
+<p class="p">Works in {CONFIG.join(", ")} and other MCP clients. Gemini CLI writes httpUrl in place of url. Copilot also needs "type": "http".</p>
 <pre class="code">&#123;
   "mcpServers": &#123;
     "n0brains": &#123;
@@ -128,6 +134,7 @@ falsifier: after Core PCE Price Index m/m prints</pre></div>
 <div class="col" style="gap:20px"><h2 class="h2">Files made for you</h2>
 <div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:42%">What it is</th><th scope="col" style="width:58%">Address</th></tr>
 </thead><tbody>
+<tr><th scope="row">This guide as text</th><td><a href="https://n0brains.com/agents.md"><code>n0brains.com/agents.md</code></a></td></tr>
 <tr><th scope="row">Short summary</th><td><a href="https://n0brains.com/llms.txt"><code>n0brains.com/llms.txt</code></a></td></tr>
 <tr><th scope="row">Full reference</th><td><a href="https://n0brains.com/llms-full.txt"><code>n0brains.com/llms-full.txt</code></a></td></tr>
 <tr><th scope="row">How to sign in, step by step</th><td><a href="https://n0brains.com/auth.md"><code>n0brains.com/auth.md</code></a></td></tr>

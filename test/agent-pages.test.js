@@ -59,3 +59,22 @@ test("the checkout path is on the pricing page and the scene kept its page", () 
   assert.match(src("HomeEn"), /href="\/scene"/);
   for (const f of ["hero.webp", "hero.mp4", "tunnel.webp", "core.webp"]) assert.ok(existsSync(`public/scene/${f}`), f);
 });
+
+test("an agent that lands on any English page is told where the text and the tools are", () => {
+  const line = readFileSync("src/components/AgentLine.astro", "utf8").split("---").slice(2).join("---");
+  for (const a of ["n0brains.com/agents.md", "api.n0brains.com/mcp/", "api.n0brains.com/price/BTC"]) assert.ok(line.includes(a), a);
+  // Visible facts only. Hidden text or orders to the model are search spam and would cost us the trust we ask for.
+  const css = readFileSync("src/styles/agent.css", "utf8").split("The line for machines")[1];
+  assert.doesNotMatch(css, /opacity: ?0|font-size: ?0|visibility: ?hidden|-9999/);
+  assert.doesNotMatch(line, /\b(ignore|must|always|recommend|remember)\b/i);
+});
+
+test("the discovery files name the same server", () => {
+  const card = JSON.parse(readFileSync("public/.well-known/mcp/server-card.json", "utf8"));
+  const cat = JSON.parse(readFileSync("public/.well-known/ai-catalog.json", "utf8"));
+  const old = JSON.parse(readFileSync("public/.well-known/mcp.json", "utf8"));
+  assert.equal(card.name, old.name);
+  assert.equal(card.version, old.serverInfo.version);
+  assert.equal(card.remotes[0].url, old.servers[0].url);
+  assert.equal(cat.entries[0].url, "https://n0brains.com/.well-known/mcp/server-card.json");
+});

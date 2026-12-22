@@ -99,3 +99,14 @@ main.ag-main { max-width: none; padding: 0; animation-name: agIn; }
 }
 @media (max-width: 1080px) { .ag .hero-ag { --header-height: 54px; } }
 @media (prefers-reduced-motion: reduce) { .ag video.bg { display: none; } }
+
+/* The line for machines, on every English page. */
+.bot-line { background: #03050a; border-bottom: 1px solid #18211c; }
+.bot-line p { max-width: 1200px; margin: 0 auto; padding: 7px clamp(20px, 3.2vw, 40px); font: 12px/1.7 var(--font-mono); color: #94a099; }
+.bot-line b { color: #00ff5a; }
+.bot-line i { font-style: normal; color: #3d5a48; padding-inline: 6px; }
+.bot-line a { color: #c6cec9; text-decoration: none; }
+.bot-line a:hover { color: #4dff8f; text-decoration: underline; }
+.bot-line.in-page { background: none; border: 0; }
+.bot-line.in-page p { padding: 0 0 18px; }
+@media (max-width: 700px) { .bot-line i { display: none; } .bot-line a { display: inline-block; margin-right: 10px; } }
