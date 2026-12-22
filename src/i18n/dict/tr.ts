@@ -18,6 +18,8 @@ export const tr: Record<string, string> = {
   "// every call. on the record.": "// her sinyal. kayıt altında.",
   // announcement banner
   "— code": "— kod",
+  "= 1 month Pro free →": "= 1 ay ücretsiz Pro →",
+  "For AI agents: pay per call in USDC →": "AI ajanları için: çağrı başına USDC →",
   "at checkout = 1 month Pro free, in exchange for honest feedback. 20 seats, then it's gone →":
     "ödemede = 1 ay Pro ücretsiz, dürüst geri bildirim karşılığında. 20 kişilik, sonra biter →",
   "n0brains is live on the": "n0brains artık",

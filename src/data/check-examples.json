@@ -1,0 +1,155 @@
+[
+ {
+  "id": "sol",
+  "asset": "SOL",
+  "side": "bullish",
+  "entry": 57.6605,
+  "stop": 57.08,
+  "target": 59.38,
+  "leverage": 20,
+  "horizon_hours": 24,
+  "realized_daily_vol_pct": 3.495,
+  "unchecked": [],
+  "computed_at": 1797955334,
+  "terrain": {
+   "nearest_resistance": {
+    "price": 57.913333,
+    "dist_pct": 0.44
+   },
+   "nearest_support": {
+    "price": 57.3125,
+    "dist_pct": 0.6
+   },
+   "nearest_liq_above": {
+    "price": 65.44864,
+    "dist_pct": 13.51
+   },
+   "nearest_liq_below": {
+    "price": 51.8976,
+    "dist_pct": 9.99
+   },
+   "notes": [
+    "your target 59.38 sits BEYOND resistance at 57.9133 — price has to chew through structure first"
+   ]
+  },
+  "flags": [
+   {
+    "check": "liq_distance",
+    "severity": "medium",
+    "note": "liquidation ~5.0% against entry at 20x vs 3.5% realized daily vol — less than 1.5 ordinary days of adverse noise from liquidation",
+    "falsifier": "leverage below 20x puts liquidation outside 1.5 daily sigma"
+   },
+   {
+    "check": "stop_placement",
+    "severity": "medium",
+    "note": "stop distance 1.01% is under half the ordinary 24h move (~3.5%) — high odds of a noise stop-out before the idea gets tested",
+    "falsifier": "stop distance beyond ~1.7% (half the 24h sigma)"
+   },
+   {
+    "check": "event_risk",
+    "severity": "medium",
+    "falsifier": "after Core PCE Price Index m/m prints",
+    "note": "high-impact event inside horizon: Core PCE Price Index m/m in 21h27m (+1 more high-impact inside horizon) — scheduled vol can gap through stops"
+   }
+  ],
+  "supports": []
+ },
+ {
+  "id": "eth",
+  "asset": "ETH",
+  "side": "bearish",
+  "entry": 1475.35,
+  "stop": 1504.8,
+  "target": 1416.2,
+  "leverage": 5,
+  "horizon_hours": 24,
+  "realized_daily_vol_pct": 3.73,
+  "unchecked": [],
+  "computed_at": 1797955335,
+  "terrain": {
+   "nearest_resistance": {
+    "price": 1492.9,
+    "dist_pct": 1.19
+   },
+   "nearest_support": {
+    "price": 1469.5,
+    "dist_pct": 0.4
+   },
+   "nearest_liq_above": {
+    "price": 1571.56725,
+    "dist_pct": 6.52
+   },
+   "nearest_liq_below": {
+    "price": 1387.111,
+    "dist_pct": 5.98
+   },
+   "notes": [
+    "your target 1416.2 sits BEYOND support at 1469.5 — price has to chew through structure first"
+   ]
+  },
+  "flags": [
+   {
+    "check": "event_risk",
+    "severity": "medium",
+    "falsifier": "after Core PCE Price Index m/m prints",
+    "note": "high-impact event inside horizon: Core PCE Price Index m/m in 21h27m (+1 more high-impact inside horizon) — scheduled vol can gap through stops"
+   },
+   {
+    "check": "late_entry",
+    "severity": "low",
+    "note": "RSI 44 — bearish side already extended off the recent leg; remaining-move expectation reduced",
+    "falsifier": "pullback resets RSI toward 50"
+   }
+  ],
+  "supports": [
+   {
+    "check": "risk_reward",
+    "note": "risk:reward 2.01 — favorable payoff structure"
+   }
+  ]
+ },
+ {
+  "id": "btc",
+  "asset": "BTC",
+  "side": "bullish",
+  "entry": 45516.5,
+  "stop": null,
+  "target": null,
+  "leverage": 10,
+  "horizon_hours": 24,
+  "realized_daily_vol_pct": 3.115,
+  "unchecked": [
+   "stop placement (no stop given)",
+   "risk:reward (needs both stop and target)"
+  ],
+  "computed_at": 1797955306,
+  "terrain": {
+   "nearest_resistance": {
+    "price": 45652.0,
+    "dist_pct": 0.3
+   },
+   "nearest_support": {
+    "price": 45420.0,
+    "dist_pct": 0.21
+   },
+   "nearest_liq_above": {
+    "price": 45985.805,
+    "dist_pct": 1.03
+   },
+   "nearest_liq_below": {
+    "price": 44619.89,
+    "dist_pct": 1.97
+   },
+   "notes": []
+  },
+  "flags": [
+   {
+    "check": "event_risk",
+    "severity": "medium",
+    "falsifier": "after Core PCE Price Index m/m prints",
+    "note": "high-impact event inside horizon: Core PCE Price Index m/m in 21h28m (+1 more high-impact inside horizon) — scheduled vol can gap through stops"
+   }
+  ],
+  "supports": []
+ }
+]

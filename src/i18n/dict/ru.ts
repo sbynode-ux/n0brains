@@ -18,6 +18,8 @@ export const ru: Record<string, string> = {
   "// every call. on the record.": "// каждый сигнал. под запись.",
   // announcement banner
   "— code": "— код",
+  "= 1 month Pro free →": "= 1 месяц Pro бесплатно →",
+  "For AI agents: pay per call in USDC →": "Для ИИ-агентов: оплата за вызов →",
   "at checkout = 1 month Pro free, in exchange for honest feedback. 20 seats, then it's gone →":
     "при оплате = 1 месяц Pro бесплатно в обмен на честный отзыв. 20 мест, потом всё →",
   "n0brains is live on the": "n0brains теперь на",

@@ -89,3 +89,12 @@ export function sourceClass(search, referrer, host) {
 export function markPath(pathname, search, referrer, host) {
   return "/m/" + pageGroup(pathname) + "/" + sourceClass(search, referrer, host) + ".txt";
 }
+
+// The check page's three steps: an example result opened by a touch, a check sent, its result shown. Same rules as a page
+// load (no cookie, no storage, no id). The name says the step only, never the trade. The dash in "check-step" keeps these
+// out of the page-load count, whose page names are plain letters.
+export const CHECK_STEPS = ["example", "submit", "result"];
+
+export function stepPath(step) {
+  return CHECK_STEPS.includes(step) ? "/m/check-step/" + step + ".txt" : null;
+}
