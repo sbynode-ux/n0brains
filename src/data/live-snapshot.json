@@ -269,11 +269,11 @@
  "prices": [
   {
    "path": "/x402/signals",
-   "price": "$0.005"
+   "price": "$0.01"
   },
   {
    "path": "/x402/rotation",
-   "price": "$0.002"
+   "price": "$0.005"
   },
   {
    "path": "/x402/correlation/{coin}",
@@ -281,19 +281,19 @@
   },
   {
    "path": "/x402/liquidation-map/{coin}",
-   "price": "$0.005"
+   "price": "$0.01"
   },
   {
    "path": "/x402/levels/{coin}",
-   "price": "$0.002"
+   "price": "$0.005"
   },
   {
    "path": "/x402/macro",
-   "price": "$0.002"
+   "price": "$0.005"
   },
   {
    "path": "/x402/regime",
-   "price": "$0.005"
+   "price": "$0.01"
   },
   {
    "path": "/x402/liquidity",
@@ -305,7 +305,7 @@
   },
   {
    "path": "/x402/market-map",
-   "price": "$0.01"
+   "price": "$0.02"
   },
   {
    "path": "/x402/discovery",
@@ -313,15 +313,15 @@
   },
   {
    "path": "/x402/plan/{coin}",
-   "price": "$0.01"
+   "price": "$0.02"
   },
   {
    "path": "/x402/rank",
-   "price": "$0.015"
+   "price": "$0.03"
   },
   {
    "path": "/x402/calendar",
-   "price": "$0.002"
+   "price": "$0.005"
   },
   {
    "path": "/x402/analogs",
@@ -337,7 +337,7 @@
   },
   {
    "path": "/x402/check",
-   "price": "$0.05"
+   "price": "$0.02"
   }
  ],
  "tools": [

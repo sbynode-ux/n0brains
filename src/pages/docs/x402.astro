@@ -1,16 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { live } from '../../lib/live.js';
 const title = "x402 Pay-Per-Call — n0brains";
-const routes = [
-  ["GET /x402/signals", "$0.005", "Classified signals"],
-  ["GET /x402/rotation", "$0.002", "Altseason/rotation read"],
-  ["GET /x402/correlation/{coin}", "$0.005", "Correlation + beta to BTC/ETH"],
-  ["GET /x402/liquidation-map/{coin}", "$0.005", "Estimated liquidation zones"],
-  ["GET /x402/levels/{coin}", "$0.002", "Support/resistance"],
-  ["GET /x402/macro", "$0.002", "Macro conditions; asset bias withheld when unsupported"],
-  ["GET /x402/plan/{coin}", "$0.01", "Assembled trade plan — direction, entry, target, stop, R:R, options + warnings"],
-  ["GET /x402/rank", "$0.015", "Cross-asset ranking — which coin is the best trade now"],
-];
+// Prices come from the API at build time (the same list the payment gate uses); only the descriptions are written here.
+const RETURNS: Record<string, string> = {
+  "signals": "Classified signals",
+  "rotation": "Altseason/rotation read",
+  "correlation": "Correlation + beta to BTC/ETH",
+  "liquidation-map": "Estimated liquidation zones",
+  "levels": "Support/resistance",
+  "macro": "Macro conditions; asset bias withheld when unsupported",
+  "regime": "Risk-on or risk-off score with its components",
+  "liquidity": "Fed net liquidity, stablecoins, open interest, taker flow",
+  "flows": "Capital flows across crypto and traditional markets",
+  "market-map": "Regime, liquidity and flows in one call",
+  "discovery": "Signal combinations under test, with their measured results",
+  "plan": "Assembled trade plan — direction, entry, target, stop, R:R, options + warnings",
+  "rank": "Cross-asset ranking of the assembled plans for BTC, ETH and SOL",
+  "calendar": "Upcoming US macro releases and tracked earnings",
+  "analogs": "Similar past market states and what followed",
+  "event-outlook": "Upcoming events with their measured past reactions",
+  "positioning": "Who is crowded: funding, taker flow, open interest, options, whales",
+  "check": "Pre-trade check: crowding, event risk, liquidation distance, stop noise",
+};
+const { prices } = await live();
+const routes = prices.value.map((e) => [`GET ${e.path}`, e.price, RETURNS[e.path.split("/")[2]] ?? ""]);
 const flow = `# 1. Agent requests a resource (no key, no account)
 GET https://api.n0brains.com/x402/rotation
 # 2. Server replies 402 with payment terms (USDC on Base)
@@ -40,9 +54,8 @@ X-PAYMENT: <signed payload>
     <h2>How it works</h2>
     <pre><code>{flow}</code></pre>
     <p>
-      Settlement runs through the permissionless <a href="https://xpay.sh">xpay</a>
-      facilitator — no Coinbase or any account required, zero protocol fees, gas
-      sponsored. Payment is the authorization: a valid USDC payment returns the
+      Payments settle through Coinbase's x402 facilitator. You need a wallet with
+      USDC on Base, not a Coinbase account. Payment is the authorization: a valid USDC payment returns the
       data, no key needed.
     </p>
 
