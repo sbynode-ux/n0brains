@@ -12,7 +12,7 @@ export const ru: Record<string, string> = {
   "CHECK THE TRADE": "ПРОВЕРЬ СДЕЛКУ",
   "BEFORE": "ПРЕЖДЕ ЧЕМ",
   "YOU TAKE IT": "ОТКРЫТЬ ЕЁ",
-  "Submit the trade you are considering. n0brains checks positioning crowding, scheduled event risk, liquidity, volatility, market structure, stop geometry and conflicts across the live evidence stack, then returns a graded conditions assessment with explicit flags and falsifiers. It is context for your decision, not a recommendation or an automated trade instruction.":
+  "Submit the trade you are considering. n0brains checks positioning crowding, scheduled event risk, liquidity, volatility, market structure, stop geometry and conflicts across the live evidence stack, then returns a conditions assessment with explicit flags and falsifiers. It is context for your decision, not a recommendation or an automated trade instruction.":
     "Отправьте сделку, которую рассматриваете. n0brains проверяет скученность позиционирования, риск запланированных событий, ликвидность, волатильность, структуру рынка, геометрию стопа и противоречия по всему стеку живых доказательств, а затем возвращает оценку условий с явными флагами и фальсификаторами. Это контекст для вашего решения, а не рекомендация и не инструкция для автоматической сделки.",
   "Check a trade →": "Проверить сделку →",
   "Create free account ↗": "Создать бесплатный аккаунт ↗",

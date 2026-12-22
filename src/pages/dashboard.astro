@@ -299,7 +299,7 @@ import DashShell from "../components/DashShell.astro";
   // pro:true → rendered locked unless tier==='pro' (endpoint is server-gated anyway).
   // jwt:true → uses the login session, not the API key.
   const CARDS = {
-    quickcheck: { title: "ask n0brains first", desc: "Grade a trade idea A–F before you take it. The flagship.", size: "lg", form: true, render: renderQuickCheck },
+    quickcheck: { title: "ask n0brains first", desc: "What speaks for and against a trade idea, before you take it. The flagship.", size: "lg", form: true, render: renderQuickCheck },
     macro:      { title: "macro pulse", desc: "BTC + ETH bias, regime, conviction.", size: "md", render: renderMacro },
     signals:    { title: "signals", desc: "The live intel feed (15-min delayed on free).", size: "md", intel: true, render: renderSignals },
     levels:     { title: "levels", desc: "Nearest support / resistance zones per coin.", size: "md", render: renderLevels },
@@ -558,7 +558,7 @@ import DashShell from "../components/DashShell.astro";
         if (!isNaN(v)) bodyObj[f] = v;
       }
       run.disabled = true; out.hidden = false;
-      out.innerHTML = '<div class="dg-loading">grading…</div>';
+      out.innerHTML = '<div class="dg-loading">checking…</div>';
       try {
         const d = await apiPost("/check", bodyObj);
         const flags = (d.flags || []).map((f) => {

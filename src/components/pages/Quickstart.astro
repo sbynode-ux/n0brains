@@ -66,27 +66,24 @@ const mcpServersJson =
 // ── Step 03: the first question ───────────────────────────────────────
 const firstQuestion =
 `Use the n0brains tools to check this trade idea: BTC long at the current
-price, 5x leverage, 24-hour horizon. Read me back the grade, every flag
-working against it, and what it could NOT assess.`;
+price, 10x leverage, 24-hour horizon. Read me back every flag working
+against it, what supports it, and what it could NOT assess.`;
 
-// Condensed from a real check_trade response (free key, 2026-07-17).
+// Condensed from a real response of the live check (2026-12-22, src/data/check-examples.json).
 const checkTradeExample =
 `{
-  "grade": "B+",
-  "score": 0.84,
-  "engine_version": "v2.7",
+  "entry": 45516.5,
   "flags": [{
-    "check": "proven_edge",
-    "severity": "high",
-    "note": "strongest PROVEN driver is hack/bearish — measured
-             realized edge points AGAINST this bullish idea",
-    "falsifier": "market-state proven driver flips bullish"
+    "check": "event_risk",
+    "severity": "medium",
+    "note": "high-impact event inside horizon: Core PCE Price Index
+             m/m in 21h28m (+1 more high-impact inside horizon) —
+             scheduled vol can gap through stops",
+    "falsifier": "after Core PCE Price Index m/m prints"
   }],
   "supports": [],
-  "falsifiers": ["market-state proven driver flips bullish"],
   "unchecked": ["stop placement (no stop given)",
-                "risk:reward (needs both stop and target)"],
-  "receipts": "https://n0brains.com/proof"
+                "risk:reward (needs both stop and target)"]
 }`;
 
 // ── REST track (no MCP client needed — works with ANY agent) ──────────
@@ -109,19 +106,19 @@ POST /check with the trade I'm considering:
 Only "asset" and "side" are required. Works for crypto AND the tokenized
 stock market (NVDA, SP500, XYZ100, GOLD, …).
 
-It returns a graded conditions assessment:
-  grade   — A to F (with a "score" and the engine_version that graded it)
+It returns a conditions assessment:
   flags   — what's working against the trade (crowding, event risk,
             liquidation-vs-volatility, momentum extension, positioning,
             and a fatal check for structurally-broken stops)
   supports, falsifiers, terrain (nearest S/R + liq clusters), and
   unchecked — what it could NOT assess given the inputs.
+"grade" and "score" are in the response too: one model's summary that has
+not passed the verification standard yet. Do not lead with them.
 
-Read the grade AND the reasons back to me. A "grade" describes the
-CONDITIONS around the trade — it is analysis, never a directive to trade.
-Every verdict is logged before its outcome and resolved at its horizon;
-grade performance publishes on /proof once it clears the verification
-standard. Free 3 checks a day. Never place the trade yourself.`;
+Read the reasons back to me. They describe the CONDITIONS around the
+trade — analysis, never a directive to trade. Every check is logged before
+its outcome and resolved at its horizon. Free 3 checks a day. Never place
+the trade yourself.`;
 
 const tradeAware =
 `You are my crypto research assistant. You have the n0brains API:
@@ -193,7 +190,7 @@ possible crowd-vs-flow mismatch. Report lean, velocity, the contradicting signal
 and which side has the on-chain/flow evidence. Analysis only, not financial advice.`;
 
 const promptCards = [
-  { id: "job-checkfirst", title: "Ask n0brains first — pre-trade check", sub: "Before any trade, POST /check and get a graded A–F read of the conditions — crypto and tokenized stocks. The flagship.", code: checkFirst },
+  { id: "job-checkfirst", title: "Ask n0brains first — pre-trade check", sub: "Before any trade, POST /check and see what speaks for and against it — crypto and tokenized stocks. The flagship.", code: checkFirst },
   { id: "job-research",   title: "Market-aware research assistant", sub: "Makes an agent check signals, levels, and regime before answering any market question.", code: tradeAware },
   { id: "job-macro",      title: "Daily macro brief", sub: "A morning routine: regime, calendar risk, rotation, and any supported asset bias.", code: macroBrief },
   { id: "job-safety",     title: "Token safety screen", sub: "Screen any token for honeypot / rug risk before touching it.", code: tokenSafety },
@@ -260,7 +257,7 @@ const howToJsonLd = JSON.stringify({
   step: [
     { "@type": "HowToStep", name: "Get a free API key", text: "Create a free n0brains account — the API key is shown once at signup. Copy it; you can regenerate from the dashboard anytime." },
     { "@type": "HowToStep", name: "Connect your agent", text: "Add the n0brains MCP server (https://api.n0brains.com/mcp/) to claude.ai as a custom connector, or to Claude Code, Claude Desktop, OpenClaw, Hermes, Cursor, or any MCP client. No MCP? Use plain REST." },
-    { "@type": "HowToStep", name: "Ask the first question", text: "Ask your agent to check a trade idea with check_trade — it returns a graded A–F conditions assessment with flags and falsifiers." },
+    { "@type": "HowToStep", name: "Ask the first question", text: "Ask your agent to check a trade idea with check_trade — it returns what speaks for and against it, with falsifiers." },
   ],
 });
 ---
@@ -277,7 +274,7 @@ const howToJsonLd = JSON.stringify({
       <p class="qs-boot" aria-hidden="true">$ agent --connect n0brains<span class="qs-caret">▮</span></p>
       <h1>{t("Five minutes to a")}<br /><span class="qs-hl">{t("market-aware agent")}</span></h1>
       <p class="docs-subtitle">
-        {t("n0brains is an intelligence layer your agent calls like a native tool — live signals, graded pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.")}
+        {t("n0brains is an intelligence layer your agent calls like a native tool — live signals, pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.")}
       </p>
       <div class="qs-steps" aria-hidden="true">
         <a href="#start"><b>01</b> {t("get key")}</a>
@@ -427,12 +424,12 @@ const howToJsonLd = JSON.stringify({
             <button class="copy-btn" aria-label={t("copy prompt")}>{t("copy")}</button>
             <pre><code>{firstQuestion}</code></pre>
           </div>
-          <p>{t("Your agent calls")} <code>check_trade</code> {t("and gets back a graded conditions read. Here's a real response (trimmed) from a free key:")}</p>
+          <p>{t("Your agent calls")} <code>check_trade</code> {t("and gets back what speaks for and against the trade. Here's a real response (trimmed):")}</p>
           <div class="prompt-block qs-response">
-            <span class="qs-response-tag">{t("real response · 2026-07-17")}</span>
+            <span class="qs-response-tag">{t("real response · 2026-12-22")}</span>
             <pre><code>{checkTradeExample}</code></pre>
           </div>
-          <p>{t("How to read it: the")} <strong>grade</strong> {t("describes conditions around the trade, never a directive.")} <strong>flags</strong> {t("are what's working against it,")} <strong>falsifiers</strong> {t("are what to watch for the read to die,")} <strong>unchecked</strong> {t("is what it couldn't assess from your inputs (give it a stop and a target and it grades those too). Every check is logged before its outcome and resolved at its horizon; grade performance publishes on")} <a href={navHref("/proof", locale)}>/proof</a> {t("once it clears the same verification standard as every number we publish. Free keys get 3 checks a day.")}</p>
+          <p>{t("How to read it:")} <strong>flags</strong> {t("are what's working against it,")} <strong>falsifiers</strong> {t("are what to watch for the read to die,")} <strong>unchecked</strong> {t("is what it couldn't assess from your inputs (give it a stop and a target and it looks at those too). Every check is logged before its outcome and resolved at its horizon. The response also carries a grade and a score: one model's summary that has not passed our verification standard yet; the measured record is on")} <a href={navHref("/proof", locale)}>/proof</a> {t("— read the reasons first. Free keys get 3 checks a day.")}</p>
         </div>
 
         <!-- ── PROMPT LIBRARY ──────────────────────────────────────── -->

@@ -8,8 +8,8 @@ export const es: Record<string, string> = {
     "Cinco minutos para tener un agente de IA consciente del mercado. Paso a paso: consigue una clave gratuita, conecta claude.ai (conector personalizado), Claude Code, Claude Desktop, OpenClaw, Hermes, Cursor o cualquier cliente MCP — y luego dale a tu agente una tarea de la biblioteca de prompts. Sin SDK, sin instalación.",
   "Five minutes to a": "Cinco minutos para un",
   "market-aware agent": "agente consciente del mercado",
-  "n0brains is an intelligence layer your agent calls like a native tool — live signals, graded pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.":
-    "n0brains es una capa de inteligencia que tu agente llama como una herramienta nativa — señales en vivo, chequeos pre-operación con nota, niveles, régimen macro. Sin SDK, nada que instalar. Tres pasos: consigue una clave, conecta el agente que ya usas, haz la primera pregunta.",
+  "n0brains is an intelligence layer your agent calls like a native tool — live signals, pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.":
+    "n0brains es una capa de inteligencia que tu agente llama como una herramienta nativa — señales en vivo, chequeos pre-operación, niveles, régimen macro. Sin SDK, nada que instalar. Tres pasos: consigue una clave, conecta el agente que ya usas, haz la primera pregunta.",
   "get key": "consigue la clave",
   "connect agent": "conecta el agente",
   "ask": "pregunta",
@@ -179,26 +179,24 @@ export const es: Record<string, string> = {
   "Ask the first question": "Haz la primera pregunta",
   "Say this to your connected agent:": "Dile esto a tu agente conectado:",
   "Your agent calls": "Tu agente llama a",
-  "and gets back a graded conditions read. Here's a real response (trimmed) from a free key:":
-    "y recibe una lectura de las condiciones con nota. Aquí tienes una respuesta real (recortada) de una clave gratuita:",
-  "real response · 2026-07-17": "respuesta real · 2026-07-17",
-  "How to read it: the": "Cómo leerla: la",
-  "describes conditions around the trade, never a directive.":
-    "describe las condiciones en torno a la operación, nunca es una directiva.",
+  "and gets back what speaks for and against the trade. Here's a real response (trimmed):":
+    "y recibe lo que habla a favor y en contra de la operación. Aquí tienes una respuesta real (recortada):",
+  "real response · 2026-12-22": "respuesta real · 2026-12-22",
+  "How to read it:": "Cómo leerla:",
   "are what's working against it,": "son lo que juega en su contra,",
   "are what to watch for the read to die,": "son lo que hay que vigilar para que la lectura deje de valer,",
-  "is what it couldn't assess from your inputs (give it a stop and a target and it grades those too). Every check is logged before its outcome and resolved at its horizon; grade performance publishes on":
-    "es lo que no pudo evaluar con tus datos (dale un stop y un objetivo y también los califica). Cada chequeo se registra antes de su resultado y se resuelve en su horizonte; el rendimiento de las notas se publica en",
-  "once it clears the same verification standard as every number we publish. Free keys get 3 checks a day.":
-    "una vez que supera el mismo estándar de verificación que cada cifra que publicamos. Las claves gratuitas tienen 3 chequeos al día.",
+  "is what it couldn't assess from your inputs (give it a stop and a target and it looks at those too). Every check is logged before its outcome and resolved at its horizon. The response also carries a grade and a score: one model's summary that has not passed our verification standard yet; the measured record is on":
+    "es lo que no pudo evaluar con tus datos (dale un stop y un objetivo y también los mira). Cada chequeo se registra antes de su resultado y se resuelve en su horizonte. La respuesta también incluye una nota y una puntuación: el resumen de un solo modelo que aún no ha superado nuestro estándar de verificación; el registro medido está en",
+  "— read the reasons first. Free keys get 3 checks a day.":
+    "— lee primero los motivos. Las claves gratuitas tienen 3 chequeos al día.",
 
   // ── prompt library ──
   "Give your agent a job": "Dale una tarea a tu agente",
   "Connected? Now make it useful. Each prompt below is a complete standing instruction — copy one into your agent's system prompt / custom instructions. They're written for REST so they work on every agent (MCP-connected agents will simply use the matching tools).":
     "¿Conectado? Ahora hazlo útil. Cada prompt de abajo es una instrucción permanente completa — copia uno en el system prompt / instrucciones personalizadas de tu agente. Están escritos para REST, así que funcionan en cualquier agente (los agentes conectados por MCP simplemente usarán las herramientas correspondientes).",
   "Ask n0brains first — pre-trade check": "Pregunta a n0brains primero — chequeo previo a la operación",
-  "Before any trade, POST /check and get a graded A–F read of the conditions — crypto and tokenized stocks. The flagship.":
-    "Antes de cualquier operación, haz POST /check y obtén una lectura de las condiciones con nota A–F — cripto y acciones tokenizadas. La insignia.",
+  "Before any trade, POST /check and see what speaks for and against it — crypto and tokenized stocks. The flagship.":
+    "Antes de cualquier operación, haz POST /check y mira lo que habla a favor y en contra — cripto y acciones tokenizadas. La insignia.",
   "Market-aware research assistant": "Asistente de investigación consciente del mercado",
   "Makes an agent check signals, levels, and regime before answering any market question.":
     "Hace que un agente consulte señales, niveles y régimen antes de responder cualquier pregunta de mercado.",

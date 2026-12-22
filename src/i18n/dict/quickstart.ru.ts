@@ -8,8 +8,8 @@ export const ru: Record<string, string> = {
     "Пять минут до ИИ-агента, понимающего рынок. Пошагово: получите бесплатный ключ, подключите claude.ai (пользовательский коннектор), Claude Code, Claude Desktop, OpenClaw, Hermes, Cursor или любой MCP-клиент — затем дайте агенту задачу из библиотеки промптов. Без SDK, без установки.",
   "Five minutes to a": "Пять минут до",
   "market-aware agent": "агента, понимающего рынок",
-  "n0brains is an intelligence layer your agent calls like a native tool — live signals, graded pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.":
-    "n0brains — это слой интеллекта, который ваш агент вызывает как встроенный инструмент: живые сигналы, оценённые проверки перед сделкой, уровни, макрорежим. Без SDK, ничего не нужно устанавливать. Три шага: получите ключ, подключите агента, которым вы уже пользуетесь, задайте первый вопрос.",
+  "n0brains is an intelligence layer your agent calls like a native tool — live signals, pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.":
+    "n0brains — это слой интеллекта, который ваш агент вызывает как встроенный инструмент: живые сигналы, проверки перед сделкой, уровни, макрорежим. Без SDK, ничего не нужно устанавливать. Три шага: получите ключ, подключите агента, которым вы уже пользуетесь, задайте первый вопрос.",
   "get key": "получить ключ",
   "connect agent": "подключить агента",
   "ask": "спросить",
@@ -179,26 +179,24 @@ export const ru: Record<string, string> = {
   "Ask the first question": "Задайте первый вопрос",
   "Say this to your connected agent:": "Скажите это подключённому агенту:",
   "Your agent calls": "Ваш агент вызывает",
-  "and gets back a graded conditions read. Here's a real response (trimmed) from a free key:":
-    "и получает оценённый разбор условий. Вот реальный ответ (сокращённый) с бесплатного ключа:",
-  "real response · 2026-07-17": "реальный ответ · 2026-07-17",
-  "How to read it: the": "Как это читать:",
-  "describes conditions around the trade, never a directive.":
-    "описывает условия вокруг сделки, но никогда не является указанием.",
+  "and gets back what speaks for and against the trade. Here's a real response (trimmed):":
+    "и получает то, что говорит за сделку и против неё. Вот реальный ответ (сокращённый):",
+  "real response · 2026-12-22": "реальный ответ · 2026-12-22",
+  "How to read it:": "Как это читать:",
   "are what's working against it,": "— это то, что играет против неё,",
   "are what to watch for the read to die,": "— это то, за чем следить, чтобы понять, что разбор больше не действителен,",
-  "is what it couldn't assess from your inputs (give it a stop and a target and it grades those too). Every check is logged before its outcome and resolved at its horizon; grade performance publishes on":
-    "— это то, что не удалось оценить по вашим данным (дайте стоп и цель — и это тоже будет оценено). Каждая проверка фиксируется до её исхода и разрешается на своём горизонте; результативность оценок публикуется на",
-  "once it clears the same verification standard as every number we publish. Free keys get 3 checks a day.":
-    "как только она проходит тот же стандарт проверки, что и каждая публикуемая нами цифра. Бесплатные ключи получают 3 проверки в день.",
+  "is what it couldn't assess from your inputs (give it a stop and a target and it looks at those too). Every check is logged before its outcome and resolved at its horizon. The response also carries a grade and a score: one model's summary that has not passed our verification standard yet; the measured record is on":
+    "— это то, что не удалось оценить по вашим данным (дайте стоп и цель — и они тоже будут рассмотрены). Каждая проверка фиксируется до её исхода и разрешается на своём горизонте. В ответе есть также буквенная оценка и балл: это сводка одной модели, которая ещё не прошла наш стандарт проверки; измеренные результаты — на",
+  "— read the reasons first. Free keys get 3 checks a day.":
+    "— сначала читайте причины. Бесплатные ключи получают 3 проверки в день.",
 
   // ── prompt library ──
   "Give your agent a job": "Дайте агенту задачу",
   "Connected? Now make it useful. Each prompt below is a complete standing instruction — copy one into your agent's system prompt / custom instructions. They're written for REST so they work on every agent (MCP-connected agents will simply use the matching tools).":
     "Подключились? Теперь сделайте это полезным. Каждый промпт ниже — это законченная постоянная инструкция; скопируйте одну в system prompt / пользовательские инструкции вашего агента. Они написаны под REST, поэтому работают с любым агентом (агенты, подключённые по MCP, просто используют соответствующие инструменты).",
   "Ask n0brains first — pre-trade check": "Сначала спросите n0brains — проверка перед сделкой",
-  "Before any trade, POST /check and get a graded A–F read of the conditions — crypto and tokenized stocks. The flagship.":
-    "Перед любой сделкой сделайте POST /check и получите оценку условий по шкале A–F — крипта и токенизированные акции. Флагман.",
+  "Before any trade, POST /check and see what speaks for and against it — crypto and tokenized stocks. The flagship.":
+    "Перед любой сделкой сделайте POST /check и посмотрите, что говорит за неё и против — крипта и токенизированные акции. Флагман.",
   "Market-aware research assistant": "Исследовательский ассистент, понимающий рынок",
   "Makes an agent check signals, levels, and regime before answering any market question.":
     "Заставляет агента проверять сигналы, уровни и режим, прежде чем отвечать на любой вопрос о рынке.",
