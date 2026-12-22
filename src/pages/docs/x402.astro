@@ -60,14 +60,14 @@ X-PAYMENT: <signed payload>
     </p>
 
     <h2>Payable endpoints</h2>
-    <table>
+    <div class="scroll" style="overflow-x:auto" tabindex="0"><table>
       <thead><tr><th>Endpoint</th><th>Price / call</th><th>Returns</th></tr></thead>
       <tbody>
         {routes.map(([r, p, d]) => (
           <tr><td><code>{r}</code></td><td>{p}</td><td>{d}</td></tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
     <p>
       Network: <strong>Base mainnet</strong> (<code>eip155:8453</code>). Asset:
       <strong>USDC</strong> (<code>0x8335…2913</code>). Scheme:
