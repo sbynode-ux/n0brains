@@ -12,8 +12,8 @@ export const tr: Record<string, string> = {
   "CHECK THE TRADE": "İŞLEME",
   "BEFORE": "GİRMEDEN ÖNCE",
   "YOU TAKE IT": "KONTROL ET",
-  "Submit the trade you are considering. n0brains checks positioning crowding, scheduled event risk, liquidity, volatility, market structure, stop geometry and conflicts across the live evidence stack, then returns a graded conditions assessment with explicit flags and falsifiers. It is context for your decision, not a recommendation or an automated trade instruction.":
-    "Düşündüğün işlemi gönder. n0brains; pozisyon kalabalıklığını, planlı olay riskini, likiditeyi, oynaklığı, piyasa yapısını, stop geometrisini ve canlı kanıt yığınındaki çelişkileri kontrol eder, ardından açık uyarılar ve çürütücülerle notlandırılmış bir koşul değerlendirmesi döndürür. Bu, kararın için bağlamdır; bir öneri ya da otomatik işlem talimatı değildir.",
+  "Submit the trade you are considering. n0brains checks positioning crowding, scheduled event risk, liquidity, volatility, market structure, stop geometry and conflicts across the live evidence stack, then returns a conditions assessment with explicit flags and falsifiers. It is context for your decision, not a recommendation or an automated trade instruction.":
+    "Düşündüğün işlemi gönder. n0brains; pozisyon kalabalıklığını, planlı olay riskini, likiditeyi, oynaklığı, piyasa yapısını, stop geometrisini ve canlı kanıt yığınındaki çelişkileri kontrol eder, ardından açık uyarılar ve çürütücülerle bir koşul değerlendirmesi döndürür. Bu, kararın için bağlamdır; bir öneri ya da otomatik işlem talimatı değildir.",
   "Check a trade →": "Bir işlemi kontrol et →",
   "Create free account ↗": "Ücretsiz hesap oluştur ↗",
   "API Docs ↗": "API Dokümanları ↗",
@@ -232,8 +232,8 @@ export const tr: Record<string, string> = {
     "<strong>Manipülasyon tespiti</strong> — koordineli pump + sosyal patlama uyarıları",
   "<strong>Wallet DNA</strong> — smart money classification + stealth-accumulation flag":
     "<strong>Cüzdan DNA'sı</strong> — smart money sınıflandırması + gizli-birikim uyarısı",
-  "<strong>Market-state</strong> — BTC/ETH consensus snapshot from proven voters":
-    "<strong>Piyasa durumu</strong> — kanıtlanmış oy verenlerden BTC/ETH konsensüs anlık görüntüsü",
+  "<strong>Market-state</strong> — BTC/ETH consensus snapshot from signal types that pass the 30-day test":
+    "<strong>Piyasa durumu</strong> — 30 günlük testi geçen sinyal türlerinden BTC/ETH uzlaşı görüntüsü",
   "<strong>Liquidation map</strong> — real-position DEX liq levels (HL + GMX)":
     "<strong>Likidasyon haritası</strong> — gerçek-pozisyon DEX liq seviyeleri (HL + GMX)",
   "Email support": "E-posta desteği",

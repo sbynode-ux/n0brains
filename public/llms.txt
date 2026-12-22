@@ -2,13 +2,31 @@
 
 > Pre-trade conditions intelligence for people and agents — crowding, event risk, liquidity, volatility, structure, levels and stop geometry over REST, WebSocket, Webhook, MCP and x402.
 
+## Start here if you are an AI agent
+
+Read-only market data. Nothing here places an order. These answer now, as JSON, without a key:
+
+- BTC price: `GET https://api.n0brains.com/price/BTC`
+- The public record of every signal type: `GET https://api.n0brains.com/proof`
+- Latest signals, 15 minutes late: `GET https://api.n0brains.com/public/feed`
+- Which way BTC readings lean: `GET https://api.n0brains.com/charts/market-state/BTC`
+- Which assets are covered: `GET https://api.n0brains.com/check/assets`
+
+To check a trade you need a free token or a wallet:
+
+- Sign yourself up in two calls, no form and no email: https://n0brains.com/auth.md
+- Connect by MCP: `https://api.n0brains.com/mcp/` (the tool list is readable without a key; `get_playbook` says which tool fits which question)
+- Pay per call in USDC on Base, no account: https://api.n0brains.com/.well-known/x402.json
+
+Agent guide as text: https://n0brains.com/agents.md (with the current record and every tool). As a page: https://n0brains.com/agents/
+
 ## What it is
 
 n0brains is a crypto signal API built for autonomous trading agents and systematic strategies. Every market event is classified, cross-corroborated across sources, and scored before it reaches the API. You get direction, urgency, confidence, entry/stop/take-profit hints — not a raw feed.
 
 ## What makes it different — we publish our win-rate
 
-Most signal services ask you to trust a backtest. n0brains publishes its real, live track record instead. At https://n0brains.com/proof every signal type is measured against actual post-signal price action (forward returns, not a backtest). A type is marked **proven** only when it beats holding Bitcoin AND is profitable on its own, with a 95% confidence interval above zero. We publish our **failures** next to our winners — and demote our own weak signals in public, with the reason each one didn't make the cut. That public, auditable win-rate is the whole brand: numbers rule, intel is everyone's right.
+Most signal services ask you to trust a backtest. n0brains publishes its real, live track record instead. At https://n0brains.com/proof every signal type is measured against actual post-signal price action (forward returns, not a backtest). A type is marked **passing** only when, over the last 30 days, it beat holding Bitcoin AND made money on its own, with a 95% confidence interval above zero. A pass describes those 30 days; it is not a promise about the next ones, and types move in and out. Slower types are tested at a 7–30 day horizon and labeled so. We publish our **failures** next to our winners — and demote our own weak signals in public, with the reason each one didn't make the cut. That public, auditable win-rate is the whole brand: numbers rule, intel is everyone's right.
 
 ## Key capabilities
 
@@ -40,8 +58,8 @@ REST, WebSocket, Webhooks, **MCP** (hosted Model Context Protocol server — dro
 
 ## Pricing
 
-- **Free** — $0/mo. 60 req/min, 15-minute signal delay, REST only.
-- **Pro** — $39.99/mo. 600 req/min, real-time signals, REST + WebSocket + Webhooks, all sources and intelligence layers.
+- **Free** — $0/mo. 60 req/min, 15-minute signal delay, REST plus the free MCP tools, 3 trade checks a day.
+- **Pro** — $39.99/mo. 600 req/min, real-time signals, REST + WebSocket + Webhooks + every MCP tool, all sources and intelligence layers.
 
 ## API
 
@@ -58,7 +76,8 @@ Use the n0brains API at https://api.n0brains.com with X-API-Key your_key
 ```
 
 Works with OpenClaw, Claude Code, LangChain, and any custom HTTP-capable agent.
-Skill file: https://n0brains.com/agents/
+Agent guide: https://n0brains.com/agents/
+Skill file: https://n0brains.com/openclaw/n0brains-signals.md
 
 ## Links
 
@@ -69,8 +88,12 @@ Skill file: https://n0brains.com/agents/
 - MCP server: https://api.n0brains.com/mcp/
 - x402 discovery: https://api.n0brains.com/.well-known/x402.json
 - Agent integration: https://n0brains.com/agents/
+- Crypto signals: https://n0brains.com/signals/
+- Check a trade: https://n0brains.com/check/
+- Data sources: https://n0brains.com/data/
+- Prices: https://n0brains.com/pricing/
 - Market intel: https://n0brains.com/intel/
 - Sign up (free): https://n0brains.com/signup
 - Bluesky: https://bsky.app/profile/n0brains.com
-- Telegram signals: https://t.me/n0brains_signals
+- Telegram signals: https://t.me/n0brainssignals
 - GitHub: https://github.com/sbynode-ux/n0brains

@@ -113,7 +113,8 @@ function baseKey(pathname: string): string {
 export function localizePath(pathname: string, locale: Locale): string {
   const key = baseKey(pathname);
   const target = TRANSLATED_PATHS.has(key) ? key : "/home";
-  return locale === DEFAULT_LOCALE ? target : `/${locale}${target}`;
+  if (locale === DEFAULT_LOCALE) return target === "/home" ? "/" : target;
+  return `/${locale}${target}`;
 }
 
 /* Where a NAV link should point given the active locale: keep the visitor in
@@ -124,6 +125,7 @@ export function navHref(pathname: string, locale: Locale): string {
   if (locale !== DEFAULT_LOCALE && TRANSLATED_PATHS.has(key)) {
     return `/${locale}${key}`;
   }
+  if (key === "/home") return "/";   // the English home is the root page
   return pathname;
 }
 

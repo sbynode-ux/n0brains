@@ -34,8 +34,8 @@ export const tr: Record<string, string> = {
   // ── card descriptions ──
   "Every signal type measured against real post-signal price action — win rate, excess vs BTC, confidence intervals. Audited live, not a backtest.":
     "Her sinyal türü, sinyal sonrası gerçek fiyat hareketine karşı ölçülür — isabet oranı, BTC'ye karşı fazla getiri, güven aralıkları. Backtest değil, canlı denetlenir.",
-  "Live bull / bear / neutral consensus across proven signal voters, per coin, regime-aware. The dial nobody else publishes.":
-    "Kanıtlanmış sinyal oy vericileri arasında, coin başına ve rejime duyarlı canlı boğa / ayı / nötr uzlaşısı. Başka kimsenin yayınlamadığı gösterge.",
+  "Live bull / bear / neutral consensus of the signal types that pass our 30-day test, per coin, regime-aware.":
+    "30 günlük testimizi geçen sinyal türlerinin canlı boğa / ayı / nötr uzlaşısı; coin başına, rejime duyarlı.",
   "Real on-chain DEX positions (Hyperliquid) binned into liquidation clusters — plus modeled CEX intensity. Free vs Coinglass $299.":
     "Likidasyon kümelerine ayrılmış gerçek on-chain DEX pozisyonları (Hyperliquid) — artı modellenmiş CEX yoğunluğu. Coinglass'ın 299 dolarına karşı ücretsiz.",
   "Liquidation clusters for tokenized stocks, indices, metals and commodities (NVDA, TSLA, S&P 500, gold, oil) — real on-chain positions from Hyperliquid HIP-3 perp DEXs. Nobody else maps these.":

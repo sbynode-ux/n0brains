@@ -12,8 +12,8 @@ export const es: Record<string, string> = {
   "CHECK THE TRADE": "REVISA LA OPERACIÓN",
   "BEFORE": "ANTES",
   "YOU TAKE IT": "DE TOMARLA",
-  "Submit the trade you are considering. n0brains checks positioning crowding, scheduled event risk, liquidity, volatility, market structure, stop geometry and conflicts across the live evidence stack, then returns a graded conditions assessment with explicit flags and falsifiers. It is context for your decision, not a recommendation or an automated trade instruction.":
-    "Envía la operación que estás considerando. n0brains revisa la saturación del posicionamiento, el riesgo de eventos programados, la liquidez, la volatilidad, la estructura de mercado, la geometría del stop y los conflictos en toda la pila de evidencia en vivo, y luego devuelve una evaluación de condiciones con calificación, con señales de alerta y falsadores explícitos. Es contexto para tu decisión, no una recomendación ni una instrucción de operación automatizada.",
+  "Submit the trade you are considering. n0brains checks positioning crowding, scheduled event risk, liquidity, volatility, market structure, stop geometry and conflicts across the live evidence stack, then returns a conditions assessment with explicit flags and falsifiers. It is context for your decision, not a recommendation or an automated trade instruction.":
+    "Envía la operación que estás considerando. n0brains revisa la saturación del posicionamiento, el riesgo de eventos programados, la liquidez, la volatilidad, la estructura de mercado, la geometría del stop y los conflictos en toda la pila de evidencia en vivo, y luego devuelve una evaluación de condiciones con señales de alerta y falsadores explícitos. Es contexto para tu decisión, no una recomendación ni una instrucción de operación automatizada.",
   "Check a trade →": "Revisar una operación →",
   "Create free account ↗": "Crear cuenta gratis ↗",
   "API Docs ↗": "Docs de la API ↗",
@@ -232,8 +232,8 @@ export const es: Record<string, string> = {
     "<strong>Detección de manipulación</strong> — alertas de pump coordinado + estallido social",
   "<strong>Wallet DNA</strong> — smart money classification + stealth-accumulation flag":
     "<strong>ADN de wallets</strong> — clasificación de smart money + alerta de acumulación sigilosa",
-  "<strong>Market-state</strong> — BTC/ETH consensus snapshot from proven voters":
-    "<strong>Estado de mercado</strong> — instantánea de consenso BTC/ETH de votantes probados",
+  "<strong>Market-state</strong> — BTC/ETH consensus snapshot from signal types that pass the 30-day test":
+    "<strong>Estado de mercado</strong> — instantánea de consenso BTC/ETH de los tipos de señal que pasan la prueba de 30 días",
   "<strong>Liquidation map</strong> — real-position DEX liq levels (HL + GMX)":
     "<strong>Mapa de liquidaciones</strong> — niveles de liq DEX de posiciones reales (HL + GMX)",
   "Email support": "Soporte por correo",

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.n0brains/mcp",
+  "version": "1.2.0",
+  "title": "n0brains",
+  "description": "Crypto trade checks, signals with a public record, positioning, levels and macro. Places no orders.",
+  "websiteUrl": "https://n0brains.com/agents/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.n0brains.com/mcp/"
+    }
+  ]
+}

@@ -16,6 +16,10 @@ jobs:
             "keyLocation": "https://n0brains.com/52bcdadf595e461ca20b772571d4fb94.txt",
             "urlList": [
               "https://n0brains.com/",
+              "https://n0brains.com/agents/",
+              "https://n0brains.com/check/",
+              "https://n0brains.com/data/",
+              "https://n0brains.com/agents.md",
               "https://n0brains.com/docs/",
               "https://n0brains.com/pricing/",
               "https://n0brains.com/proof/",

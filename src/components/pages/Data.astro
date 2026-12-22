@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { live } from "../../lib/live.js";
+import { summary, when } from "../../lib/proofview.js";
+const f = await live();
+const s = summary(f.types.value);
+const assets = f.assets.value.toLocaleString("en-US");
+const day = when(f.types.at).split(",")[0];
+---
+<BaseLayout look="agent" title="What data does n0brains use? Sources and analysis layers" exactTitle="What data does n0brains use? Sources and analysis layers" description="The 24 sources n0brains reads, from trader positions and liquidations to ETF flows, news and macro, and the ten layers that date, compare and measure every signal." >
+<div class="ag">
+<div class="top"><div class="wrap two" style="--min:460px;--gap:64px"><div class="col" style="gap:24px"><h1 class="q1">What data does n0brains use?</h1><p class="lead">24 sources in five groups: trader positions, money flows, news, the economy and price. Ten analysis layers then date, compare and measure every signal.</p>
+<div class="row"><a href="/check" class="b1">Check a trade</a><a href="/agents" class="b2">Connect an agent</a></div>
+<span class="m">Updated {day}</span></div>
+<div class="col" style="gap:16px"><div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:46%">Coverage</th><th scope="col" style="width:54%">On {day}</th></tr>
+</thead><tbody>
+<tr><th scope="row">Assets you can check</th><td>{assets}</td></tr>
+<tr><th scope="row">Kinds of asset</th><td>Crypto, stocks, metals, indices, commodities</td></tr>
+<tr><th scope="row">Signals measured, 30 days</th><td>{s.signals.toLocaleString("en-US")}</td></tr>
+<tr><th scope="row">Signal types measured</th><td>{s.types}</td></tr>
+<tr><th scope="row">Prices used for the record</th><td>Hyperliquid, 1 hour candles</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+<section id="sources" class="sec"><div class="wrap col" style="gap:28px"><h2 class="h2">Which sources are read?</h2>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:640px"><tbody><tr class="grp"><th scope="rowgroup" colspan="2">Positions and liquidity</th></tr>
+<tr><th scope="row">Top trader positions</th><td>Hyperliquid leaderboard: when large traders lean the same way</td></tr>
+<tr><th scope="row">Funding and liquidations</th><td>Funding and open interest across venues, plus OKX liquidation prints</td></tr>
+<tr><th scope="row">Forced selling</th><td>Price and open interest falling together</td></tr>
+<tr><th scope="row">DEX liquidation map</th><td>Real positions on Hyperliquid and GMX, with their liquidation prices</td></tr>
+<tr><th scope="row">Long and short ratios</th><td>Bybit, Binance and Gate.io</td></tr>
+<tr><th scope="row">Options</th><td>Deribit put and call interest, max pain and large trades, BTC and ETH</td></tr>
+<tr><th scope="row">Support and resistance</th><td>Order book zones, not single lines</td></tr>
+<tr class="grp"><th scope="rowgroup" colspan="2">Money flows</th></tr>
+<tr><th scope="row">ETF flows</th><td>US spot funds for BTC, ETH and SOL. Context, not a direction call</td></tr>
+<tr><th scope="row">Stablecoins</th><td>USDC and USDT mints, and net flow to exchanges</td></tr>
+<tr><th scope="row">Token unlocks</th><td>Scheduled supply from DeFiLlama</td></tr>
+<tr class="grp"><th scope="rowgroup" colspan="2">News and events</th></tr>
+<tr><th scope="row">News sites</th><td>CoinDesk, Decrypt, CoinTelegraph, Reddit, Tree of Alpha, Truth Social</td></tr>
+<tr><th scope="row">Telegram</th><td>WatcherGuru, ZachXBT and others. Fast, needs a second source</td></tr>
+<tr><th scope="row">X accounts</th><td>A selected list of analysts and on-chain trackers</td></tr>
+<tr><th scope="row">Farcaster</th><td>Crypto channels</td></tr>
+<tr><th scope="row">Hacks and exploits</th><td>DeFiLlama hack database and rekt.news</td></tr>
+<tr><th scope="row">Exchange listings</th><td>Binance, Bybit, Upbit and OKX</td></tr>
+<tr><th scope="row">Government</th><td>SEC, Treasury, Congress and agency releases</td></tr>
+<tr class="grp"><th scope="rowgroup" colspan="2">Economy</th></tr>
+<tr><th scope="row">Economic conditions</th><td>Net liquidity, dollar, real yields, the curve and VIX, with the CPI, FOMC, jobs and PPI calendar</td></tr>
+<tr><th scope="row">Traditional markets</th><td>Fed balance sheet, Treasury cash, reverse repo and CME futures gaps</td></tr>
+<tr><th scope="row">Market mood</th><td>CoinMarketCap alerts, fear and greed, DeFi deposits</td></tr>
+<tr class="grp"><th scope="rowgroup" colspan="2">Price and cycle</th></tr>
+<tr><th scope="row">Technical indicators</th><td>RSI, MACD, moving averages, stochastic, Fibonacci</td></tr>
+<tr><th scope="row">On-chain valuation</th><td>MVRV, exchange flows and active addresses, BTC and ETH</td></tr>
+<tr><th scope="row">Bitcoin cycle</th><td>Months since the halving and a valuation band</td></tr>
+<tr><th scope="row">DEX tokens</th><td>DexScreener trending and boosted tokens</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section id="layers" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">What happens to the data?</h2>
+<p class="p">Ten layers work on each event before and after it becomes a signal.</p>
+</div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:600px"><thead><tr><th scope="col" style="width:28%">Layer</th><th scope="col" style="width:72%">What it does</th></tr>
+</thead><tbody>
+<tr><th scope="row">Age</th><td>A signal loses weight as it gets older</td></tr>
+<tr><th scope="row">Source weight</th><td>Sources count more or less depending on measured results</td></tr>
+<tr><th scope="row">Agreement</th><td>Independent sources pointing the same way raise the score</td></tr>
+<tr><th scope="row">Narrative</th><td>How fast attention on a coin builds or fades over 1, 4 and 24 hours</td></tr>
+<tr><th scope="row">Manipulation check</th><td>Social bursts and coordinated pushes are marked</td></tr>
+<tr><th scope="row">Wallet labels</th><td>Known wallets are named by kind, such as exchange or market maker</td></tr>
+<tr><th scope="row">Token trust</th><td>Honeypot, minting, sell tax, ownership and liquidity checks</td></tr>
+<tr><th scope="row">Search by meaning</th><td>Find earlier signals that resemble this one</td></tr>
+<tr><th scope="row">Model score</th><td>Ranks signals. It is a ranking, not a chance of winning</td></tr>
+<tr><th scope="row">Past record</th><td>Each signal carries the record of its type, direction and market state</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">What does it not know?</h2>
+</div>
+<div class="col" style="gap:20px"><ul class="list"><li>News that no source has published yet.</li>
+<li>The size of your account or your other positions.</li>
+<li>What happens next. Readings describe conditions; they do not forecast.</li>
+<li>Large dashboards hold more raw history than n0brains does.</li>
+</ul></div>
+</div>
+</section>
+
+
+
+</div>
+</BaseLayout>

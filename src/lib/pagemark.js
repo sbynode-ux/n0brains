@@ -10,7 +10,7 @@
 // this module can produce always exists.
 
 export const PAGES = ["home", "check", "signup", "login", "pricing", "proof", "docs", "intel", "blog", "signals", "charts",
-  "podcast", "account", "dashboard", "status", "other"];
+  "podcast", "account", "dashboard", "status", "agents", "data", "other"];
 
 export const SOURCES = ["direct", "internal", "google", "bing", "search", "chatgpt", "claude", "perplexity", "gemini", "ai",
   "x", "telegram", "bluesky", "youtube", "instagram", "reddit", "github", "app", "ads", "campaign", "other"];
