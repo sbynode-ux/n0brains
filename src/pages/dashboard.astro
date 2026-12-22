@@ -224,9 +224,8 @@ import DashShell from "../components/DashShell.astro";
   .qc-run:hover { background: #fff; }
   .qc-run:disabled { opacity: 0.5; cursor: wait; }
   .qc-result { margin-top: 4px; border-top: 1px solid var(--border); padding-top: 10px; }
-  .qc-grade-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
-  .qc-grade { font-family: var(--font-display); font-size: 3.4rem; line-height: 1; color: var(--accent); }
-  .qc-grade.bad { color: var(--accent-secondary); }
+  .qc-head { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); margin: 8px 0 2px; }
+  .qc-changes { display: block; font-size: 0.72rem; color: var(--text-muted); }
   .qc-flag { font-size: 0.78rem; padding: 3px 0; color: var(--text); }
   .qc-flag b { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; }
   .qc-flag.sev-high b { color: var(--accent-secondary); }
@@ -263,6 +262,7 @@ import DashShell from "../components/DashShell.astro";
 </style>
 
 <script>
+  import { reasons } from "../lib/checkmap.js";
   const API = "https://api.n0brains.com";
   const token = localStorage.getItem("auth_token");
   if (!token) window.location.href = "/login";
@@ -299,7 +299,7 @@ import DashShell from "../components/DashShell.astro";
   // pro:true → rendered locked unless tier==='pro' (endpoint is server-gated anyway).
   // jwt:true → uses the login session, not the API key.
   const CARDS = {
-    quickcheck: { title: "ask n0brains first", desc: "Grade a trade idea A–F before you take it. The flagship.", size: "lg", form: true, render: renderQuickCheck },
+    quickcheck: { title: "ask n0brains first", desc: "See what works against a trade before you take it. The flagship.", size: "lg", form: true, render: renderQuickCheck },
     macro:      { title: "macro pulse", desc: "BTC + ETH bias, regime, conviction.", size: "md", render: renderMacro },
     signals:    { title: "signals", desc: "The live intel feed (15-min delayed on free).", size: "md", intel: true, render: renderSignals },
     levels:     { title: "levels", desc: "Nearest support / resistance zones per coin.", size: "md", render: renderLevels },
@@ -309,7 +309,7 @@ import DashShell from "../components/DashShell.astro";
     rotation:   { title: "rotation", desc: "Capital flow: into alts, into BTC, or neutral.", size: "sm", render: renderRotation },
     opens:      { title: "session opens", desc: "BTC price at Tokyo / London / New York opens.", size: "sm", render: renderOpens },
     performance:{ title: "type performance", desc: "Win rates by signal type (24h horizon).", size: "md", render: renderPerformance },
-    mychecks:   { title: "my checks", desc: "Your recent trade checks and grades.", size: "md", jwtKeyEither: true, render: renderMyChecks },
+    mychecks:   { title: "my checks", desc: "Your recent trade checks and how they ended.", size: "md", jwtKeyEither: true, render: renderMyChecks },
     account:    { title: "account", desc: "Plan, keys, credits at a glance.", size: "sm", jwt: true, render: renderAccount },
     usage:      { title: "api usage", desc: "Your request volume, last 7 days.", size: "sm", jwt: true, render: renderUsage },
     marketstate:{ title: "market state", desc: "Consensus + atmosphere composite per coin.", size: "md", pro: true, render: renderMarketState },
@@ -530,7 +530,7 @@ import DashShell from "../components/DashShell.astro";
         </details>
         <div class="qc-result" hidden></div>
       </form>
-      <div class="dg-foot">grades describe conditions, never a directive — <a href="/proof">calibration on /proof</a> · not financial advice</div>`;
+      <div class="dg-foot">conditions for and against, never a directive · Analytical content, not financial advice.</div>`;
   }
 
   function wireQuickCheck(body) {
@@ -558,22 +558,17 @@ import DashShell from "../components/DashShell.astro";
         if (!isNaN(v)) bodyObj[f] = v;
       }
       run.disabled = true; out.hidden = false;
-      out.innerHTML = '<div class="dg-loading">grading…</div>';
+      out.innerHTML = '<div class="dg-loading">checking…</div>';
       try {
         const d = await apiPost("/check", bodyObj);
-        const flags = (d.flags || []).map((f) => {
-          const sev = typeof f === "object" ? (f.severity || "low") : "low";
-          const note = typeof f === "object" ? f.note : f;
-          return `<div class="qc-flag sev-${esc(sev)}"><b>${esc(sev)}</b> ${esc(note)}</div>`;
-        }).join("");
-        const un = (d.unchecked || []).map((u) => `<div class="qc-flag"><b class="dim">unchecked</b> ${esc(u)}</div>`).join("");
-        const gradeCls = ["D", "F"].includes(d.grade) ? "bad" : "";
+        // Same reading as /check: reasons for and against, never the letter or score (ops #397).
+        const { against, favor } = reasons(d);
+        const row = (sev, label, f) => `<div class="qc-flag sev-${esc(sev)}"><b>${esc(label)}</b> ${esc(f.note)}${f.changes ? `<span class="qc-changes">changes if: ${esc(f.changes)}</span>` : ""}</div>`;
+        const un = (d.unchecked || []).map((u) => `<div class="qc-flag"><b class="dim">not checked</b> ${esc(u)}</div>`).join("");
         out.innerHTML = `
-          <div class="qc-grade-row">
-            <span class="qc-grade ${gradeCls}">${esc(d.grade || "?")}</span>
-            <span class="dim mono" style="font-size:0.66rem">score ${num(d.score, 2)} · engine ${esc(d.engine_version || "—")} · ${esc(bodyObj.asset)} ${esc(side)}</span>
-          </div>
-          ${flags || '<div class="qc-flag"><b class="dim">flags</b> none raised</div>'}${un}`;
+          <div class="qc-head">${esc(bodyObj.asset)} ${esc(side)} · working against this trade</div>
+          ${against.map((f) => row(f.severity, f.severity, f)).join("") || '<div class="qc-flag">No warning from what we measured. That is not a reason to enter.</div>'}
+          ${favor.length ? `<div class="qc-head">in its favor</div>${favor.map((f) => row("low", "for", f)).join("")}` : ""}${un}`;
       } catch (err) {
         out.innerHTML = `<div class="dg-err">${esc(err.message)}</div>`;
       }
@@ -648,7 +643,7 @@ import DashShell from "../components/DashShell.astro";
       <div class="big">${Math.round(top.win_rate * 100)}%</div>
       <div class="dim" style="font-size:0.78rem;margin-top:4px">${esc(top.signal_type)} · n=${top.n} · ${esc(top.horizon || d.horizon)}</div>
       <div class="dg-foot"><a href="/proof">every call, on the record →</a></div>`
-      : `<div class="dg-loading">no proven type in window</div><div class="dg-foot"><a href="/proof">/proof →</a></div>`;
+      : `<div class="dg-loading">no measured type in window</div><div class="dg-foot"><a href="/proof">/proof →</a></div>`;
   }
 
   async function renderCalendar() {
@@ -704,7 +699,7 @@ import DashShell from "../components/DashShell.astro";
       <div class="sig-row">
         <span class="sa">${esc(c.asset)}</span>
         <span class="st">${esc(c.side)}</span>
-        <span class="ch ${["A", "B+", "B"].includes(c.grade) ? "up" : ["D", "F"].includes(c.grade) ? "down" : ""}">${esc(c.grade || "?")}</span>
+        <span class="ch ${c.ret_pct > 0 ? "up" : c.ret_pct < 0 ? "down" : ""}">${c.ret_pct == null ? "pending" : `${c.ret_pct > 0 ? "+" : ""}${esc(c.ret_pct)}%`}</span>
         <span class="sage">${ago(c.created_at)}</span>
       </div>`).join("");
     const quota = d.free_checks_remaining_today != null ? ` · ${d.free_checks_remaining_today}/3 left today` : "";

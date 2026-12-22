@@ -8,7 +8,7 @@ n0brains is a crypto signal API built for autonomous trading agents and systemat
 
 ## What makes it different — we publish our win-rate
 
-Most signal services ask you to trust a backtest. n0brains publishes its real, live track record instead. At https://n0brains.com/proof every signal type is measured against actual post-signal price action (forward returns, not a backtest). A type is marked **proven** only when it beats holding Bitcoin AND is profitable on its own, with a 95% confidence interval above zero. We publish our **failures** next to our winners — and demote our own weak signals in public, with the reason each one didn't make the cut. That public, auditable win-rate is the whole brand: numbers rule, intel is everyone's right.
+Most signal services ask you to trust a backtest. n0brains publishes its real, live track record instead. At https://n0brains.com/proof every signal type is measured against actual post-signal price action (forward returns, not a backtest). A type is marked **passing** only when, over the last 30 days, it beat holding Bitcoin AND made money on its own, with a 95% confidence interval above zero. A pass describes those 30 days; it is not a promise about the next ones, and types move in and out. Slower types are tested at a 7–30 day horizon and labeled so. We publish our **failures** next to our winners — and demote our own weak signals in public, with the reason each one didn't make the cut. That public, auditable win-rate is the whole brand: numbers rule, intel is everyone's right.
 
 ## Key capabilities
 

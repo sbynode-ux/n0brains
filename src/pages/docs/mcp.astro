@@ -43,12 +43,12 @@ const claudeDesktopConfig = JSON.stringify({
 
     <h2>Ask n0brains First — <code>check_trade</code></h2>
     <p>The flagship tool. Your agent submits a trade idea (asset, side, and
-    optionally entry / stop / target / leverage / horizon) and gets back a graded
-    conditions assessment (<strong>A–F</strong>): positioning crowding, scheduled
+    optionally entry / stop / target / leverage / horizon) and gets back
+    the conditions for and against it: positioning crowding, scheduled
     event risk inside the horizon, liquidation distance vs realized volatility,
     stop sanity, conflicts with measured evidence — plus falsifiers your
     agent can monitor. Every verdict is logged before its outcome and resolved at
-    its horizon. Grade performance publishes on /proof once it clears the verification standard.
+    its horizon. Ignore the <code>grade</code> and <code>score</code> fields: they stay for older clients and do not measure how good a trade is.
     <code>get_check_history</code> returns your own past checks with resolved outcomes.</p>
 
     <h2>One-call briefs</h2>
@@ -93,7 +93,7 @@ Content-Type: application/json</code></pre>
     <table>
       <thead><tr><th>Name</th><th>Tier</th><th>What it answers</th></tr></thead>
       <tbody>
-        <tr><td><code>check_trade</code></td><td>Free (3/day)</td><td>"Should I take this trade?" — A–F conditions grade + falsifiers.</td></tr>
+        <tr><td><code>check_trade</code></td><td>Free (3/day)</td><td>"Should I take this trade?" — the conditions for and against it, and what would change them.</td></tr>
         <tr><td><code>get_actionable_signals</code></td><td>Pro</td><td>"Find me a trade" — only what the production trade-gate itself marked actionable, plus labeled swing outlooks.</td></tr>
         <tr><td><code>get_market_brief</code></td><td>Pro</td><td>"Brief me" — regime + liquidity + events + actionable reads + ranking, one call.</td></tr>
         <tr><td><code>get_state</code></td><td>Pro</td><td>"What's going on with this coin?" — whole snapshot.</td></tr>
@@ -107,7 +107,7 @@ Content-Type: application/json</code></pre>
     <table>
       <thead><tr><th>Name</th><th>Tier</th><th>What it answers</th></tr></thead>
       <tbody>
-        <tr><td><code>get_positioning</code></td><td>Pro</td><td>Who is crowded and which way — 8-leg synthesis with a coverage grade.</td></tr>
+        <tr><td><code>get_positioning</code></td><td>Pro</td><td>Who is crowded and which way — 8-leg synthesis with a data-coverage mark.</td></tr>
         <tr><td><code>get_long_short</code></td><td>Free</td><td>Real long/short by price point — DEX positions, CFTC COT, or exchange ratios, picked by the asset's primary source.</td></tr>
         <tr><td><code>get_liquidation_map</code></td><td>Pro</td><td>REAL on-chain liquidation clusters (Hyperliquid + GMX) with exact liquidation prices.</td></tr>
         <tr><td><code>get_levels</code></td><td>Free</td><td>Support/resistance with tested bounce/break win rates.</td></tr>
@@ -163,7 +163,7 @@ Content-Type: application/json</code></pre>
     <table>
       <thead><tr><th>Name</th><th>Tier</th><th>What it answers</th></tr></thead>
       <tbody>
-        <tr><td><code>get_proof</code></td><td>Free</td><td>The full public forward-return board — proven-gate badges, swing-horizon boards (7d/14d/30d), asset-class boards.</td></tr>
+        <tr><td><code>get_proof</code></td><td>Free</td><td>The full public forward-return board — 30-day test badges, swing-horizon boards (7d/14d/30d), asset-class boards.</td></tr>
         <tr><td><code>get_performance</code></td><td>Free</td><td>Live forward-return record by signal type over N days.</td></tr>
         <tr><td><code>get_asset_class_proof</code></td><td>Free</td><td>Stocks / indices / metals / commodities scoreboards.</td></tr>
         <tr><td><code>get_check_history</code></td><td>Free</td><td>Your own past checks with resolved outcomes + quota remaining.</td></tr>

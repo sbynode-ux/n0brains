@@ -72,8 +72,9 @@ curl -X POST https://api.n0brains.com/check \
   -d '{"asset":"BTC","side":"long","entry":65000,"stop":63500,"target":68000,"leverage":3,"horizon_hours":24}'
 ```
 
-On MCP, call `check_trade` with the same fields. Treat the grade as a conditions
-assessment, not permission to trade. Read the flags and falsifiers; the user or
+On MCP, call `check_trade` with the same fields. Report the flags, supports,
+falsifiers and what was unchecked. Do not report the `grade` or `score` fields: they
+do not measure how good a trade is. This is not permission to trade; the user or
 their execution agent keeps the decision.
 
 ## Core REST calls

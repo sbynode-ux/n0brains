@@ -8,8 +8,8 @@ export const tr: Record<string, string> = {
     "Piyasa farkındalıklı bir yapay zeka ajanına beş dakika. Adım adım: ücretsiz bir anahtar al, claude.ai (özel bağlayıcı), Claude Code, Claude Desktop, OpenClaw, Hermes, Cursor veya herhangi bir MCP istemcisini bağla — sonra ajanına prompt kütüphanesinden bir görev ver. SDK yok, kurulum yok.",
   "Five minutes to a": "Beş dakikada bir",
   "market-aware agent": "piyasa farkındalıklı ajan",
-  "n0brains is an intelligence layer your agent calls like a native tool — live signals, graded pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.":
-    "n0brains, ajanının yerel bir araç gibi çağırdığı bir zeka katmanıdır — canlı sinyaller, notlu işlem öncesi kontroller, seviyeler, makro rejim. SDK yok, kurulacak bir şey yok. Üç adım: bir anahtar al, zaten kullandığın ajanı bağla, ilk soruyu sor.",
+  "n0brains is an intelligence layer your agent calls like a native tool — live signals, pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.":
+    "n0brains, ajanının yerel bir araç gibi çağırdığı bir zeka katmanıdır — canlı sinyaller, işlem öncesi kontroller, seviyeler, makro rejim. SDK yok, kurulacak bir şey yok. Üç adım: bir anahtar al, zaten kullandığın ajanı bağla, ilk soruyu sor.",
   "get key": "anahtar al",
   "connect agent": "ajanı bağla",
   "ask": "sor",
@@ -179,16 +179,14 @@ export const tr: Record<string, string> = {
   "Ask the first question": "İlk soruyu sor",
   "Say this to your connected agent:": "Bağlı ajanına şunu söyle:",
   "Your agent calls": "Ajanın şunu çağırır:",
-  "and gets back a graded conditions read. Here's a real response (trimmed) from a free key:":
-    "ve notlu bir koşul okuması alır. İşte ücretsiz bir anahtardan gerçek bir yanıt (kırpılmış):",
-  "real response · 2026-07-17": "gerçek yanıt · 2026-07-17",
-  "How to read it: the": "Nasıl okunur:",
-  "describes conditions around the trade, never a directive.":
-    "işlem çevresindeki koşulları tanımlar, asla bir talimat değildir.",
+  "and gets back the conditions around the trade. Here's a real response (trimmed):":
+    "ve işlemin etrafındaki koşulları alır. İşte gerçek bir yanıt (kırpılmış):",
+  "real response · 2026-12-22": "gerçek yanıt · 2026-12-22",
+  "How to read it:": "Nasıl okunur:",
   "are what's working against it,": "ona karşı çalışan şeylerdir,",
   "are what to watch for the read to die,": "okumanın geçerliliğini yitirmesi için izlenecek şeylerdir,",
-  "is what it couldn't assess from your inputs (give it a stop and a target and it grades those too). Every check is logged before its outcome and resolved at its horizon; grade performance publishes on":
-    "girdilerinden değerlendiremediği şeydir (bir stop ve bir hedef ver, onları da notlandırır). Her kontrol, sonucundan önce kaydedilir ve ufkunda çözümlenir; not performansı şurada yayımlanır:",
+  "is what it couldn't assess from your inputs (give it a stop and a target and it checks those too). Every check is logged before its outcome and compared with the price at its horizon; results publish on":
+    "girdilerinden değerlendiremediği şeydir (bir stop ve bir hedef ver, onları da kontrol eder). Her kontrol, sonucundan önce kaydedilir ve ufkunda fiyatla karşılaştırılır; sonuçlar şurada yayımlanır:",
   "once it clears the same verification standard as every number we publish. Free keys get 3 checks a day.":
     "yayımladığımız her rakamla aynı doğrulama standardını geçtikten sonra. Ücretsiz anahtarlar günde 3 kontrol alır.",
 
@@ -197,8 +195,8 @@ export const tr: Record<string, string> = {
   "Connected? Now make it useful. Each prompt below is a complete standing instruction — copy one into your agent's system prompt / custom instructions. They're written for REST so they work on every agent (MCP-connected agents will simply use the matching tools).":
     "Bağlandın mı? Şimdi onu işe yarar hale getir. Aşağıdaki her prompt eksiksiz, kalıcı bir talimattır — birini ajanının system prompt'una / özel talimatlarına kopyala. REST için yazıldılar, bu yüzden her ajanda çalışırlar (MCP ile bağlı ajanlar yalnızca ilgili araçları kullanır).",
   "Ask n0brains first — pre-trade check": "Önce n0brains'e sor — işlem öncesi kontrol",
-  "Before any trade, POST /check and get a graded A–F read of the conditions — crypto and tokenized stocks. The flagship.":
-    "Herhangi bir işlemden önce POST /check yap ve koşulların A–F notlu bir okumasını al — kripto ve tokenleştirilmiş hisseler. Amiral gemisi.",
+  "Before any trade, POST /check and get what works against it, what supports it and what would change that — crypto and tokenized stocks. The flagship.":
+    "Herhangi bir işlemden önce POST /check yap; işlemin aleyhine olanları, lehine olanları ve bunu neyin değiştireceğini al — kripto ve tokenleştirilmiş hisseler. Amiral gemisi.",
   "Market-aware research assistant": "Piyasa farkındalıklı araştırma asistanı",
   "Makes an agent check signals, levels, and regime before answering any market question.":
     "Bir ajanın, herhangi bir piyasa sorusunu yanıtlamadan önce sinyalleri, seviyeleri ve rejimi kontrol etmesini sağlar.",

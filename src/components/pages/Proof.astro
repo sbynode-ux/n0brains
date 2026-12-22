@@ -28,7 +28,7 @@ try {
     seedBest = seedBestNum + "%";
     seedBestSub = best.signal_type + " · +" + (best.excess_pct ?? 0).toFixed(1) + "pts vs BTC";
   }
-  seedBanner = (proven.length + swingN) + " proven signal types"
+  seedBanner = (proven.length + swingN) + " signal types pass our test"
     + (swingN ? " (" + proven.length + " intraday · " + swingN + " swing 7–30d)" : "")
     + " · measured on real Hyperliquid prices";
 } catch (e) { /* leave placeholders; client JS fills on load */ }
@@ -42,49 +42,33 @@ const jsT = {
   avgReturn: t("avg return"),
   excessVsBtc: t("excess vs BTC"),
   ci95Low: t("95% CI low"),
-  proven: t("proven"),
+  proven: t("passes"),
   noTypeClears: t("no type currently clears the gate"),
   noneRightNow: t("none right now"),
   intelOnly: t("intel only"),
-  swingProven: t("swing-proven"),
-  swingBadgeTitle: t("proven at swing horizons (7–30d) — measured edge at days-scale; feeds the labeled swing outlook, never the intraday trade gate"),
-  bannerSwingSuffix: t("swing-proven at 7–30d"),
+  swingProven: t("passes 7–30d"),
+  swingBadgeTitle: t("passes at swing horizons (7–30d) — feeds the labeled swing outlook, never the intraday trade gate"),
+  bannerSwingSuffix: t("pass at 7–30d"),
   coinFlipLine: t("coin-flip line"),
   proofUnavailable: t("proof unavailable"),
   fetchFailed: t("fetch failed"),
-  bannerProvenOne: t("signal type forward-return proven"),
-  bannerProvenMany: t("signal types forward-return proven"),
+  bannerProvenOne: t("signal type passes our test"),
+  bannerProvenMany: t("signal types pass our test"),
   thType: t("type"),
   thSignals: t("signals"),
   winRate: t("win rate"),
   forwardReturn: t("forward return"),
-  provenLive: t("proven · live"),
-  swingProvenLive: t("swing-proven · live"),
+  provenLive: t("passes the 30-day test · live"),
+  swingProvenLive: t("passes at 7–30 days · live"),
   avgReturnTitle: t("mean return of the trade itself"),
   excessVsBtcTitle: t("mean return minus BTC over the same window"),
   excessCiLow: t("excess CI low"),
   excessCiLowTitle: t("95% confidence lower bound on excess return — the conservative edge"),
   lastUpdated: t("Last updated"),
-  cgCalibrating: t("every check is logged and resolved against real prices; grade performance publishes here once the deployed engine clears the verification standard"),
-  cgNoChecks: t("no checks logged yet"),
-  pending: t("pending"),
-  provLegend: t("rows are split by origin — <b>probe</b> = our own automated calibration account (hits the same public /check around the clock so every grade accumulates a scoreable record; disclosed, never blended into the customer rows) · <b>real</b> = customer checks"),
-  engine: t("engine"),
-  currentWeights: t("current · weights derived from measured outcomes · calibrating fresh since 2026-07-06"),
-  grade: t("grade"),
-  given: t("given"),
-  resolved: t("resolved"),
-  archivedSummary: t("archived engine versions — earlier weight sets and their full records (v1's top band measured INVERTED at n=60; we replaced the engine and kept the receipt — that is the point of this page)"),
-  archived: t("archived"),
-  reScoredOn: t("re-scored on"),
-  priorResolvedChecks: t("prior resolved crypto checks —"),
-  notLiveRecord: t("NOT a live record"),
-  nBacktest: t("n (backtest)"),
-  cgUnavailable: t("check-grade calibration unavailable"),
   equityUnavailable: t("equity curve unavailable"),
-  allProvenCombined: t("All proven (combined)"),
+  allProvenCombined: t("All passing types (combined)"),
   lines: t("Lines"),
-  provenSignalsOver: t("proven signals over"),
+  provenSignalsOver: t("signals of passing types over"),
   days: t("days"),
   index: t("index"),
   perSignal: t("per signal"),
@@ -115,7 +99,7 @@ const jsT = {
       </div>
       <!-- Rotating live stat — cycles through proven types, values from /proof -->
       <div class="ph-panel" id="ph-panel" aria-live="off">
-        <div class="ph-label" id="ph-label"><span class="live-dot-sm"></span>{t("proven · live")}</div>
+        <div class="ph-label" id="ph-label"><span class="live-dot-sm"></span>{t("passes the 30-day test · live")}</div>
         <div class="ph-body" id="ph-body">
           <div class="ph-num" id="ph-num">{seedBestNum || "··"}<span class="ph-pct">%</span></div>
           <div class="ph-sub" id="ph-sub">{seedBestSub || t("measuring…")}</div>
@@ -128,7 +112,7 @@ const jsT = {
     <div class="stat-band" id="stat-band">
       <div class="stat">
         <span class="stat-num" id="st-proven">{seedProven || "–"}</span>
-        <span class="stat-label">{t("proven signal types")}</span>
+        <span class="stat-label">{t("signal types pass our test")}</span>
         <span class="stat-sub" id="st-proven-sub">{seedProvenSub}</span>
       </div>
       <div class="stat">
@@ -137,11 +121,11 @@ const jsT = {
       </div>
       <div class="stat">
         <span class="stat-num" id="st-best">{seedBest || "–"}</span>
-        <span class="stat-label">{t("best proven win-rate")}</span>
+        <span class="stat-label">{t("best win rate among passing types")}</span>
       </div>
       <div class="stat">
         <span class="stat-num">1h–24h</span>
-        <span class="stat-label">{t("per-type proven horizon · real HL prices")}</span>
+        <span class="stat-label">{t("horizon each type is tested at · real HL prices")}</span>
       </div>
     </div>
 
@@ -180,11 +164,11 @@ const jsT = {
       </div>
       <div class="gate-col">
         <div class="gate-out pass">
-          <div class="gate-col-label pass">{t("proven")} → conviction: strong <span id="gate-n-pass"></span></div>
+          <div class="gate-col-label pass">{t("passes")} → conviction: strong <span id="gate-n-pass"></span></div>
           <div class="gate-pool" id="gate-pass"></div>
         </div>
         <div class="gate-out swing" id="gate-swing-lane" hidden>
-          <div class="gate-col-label swing">{t("swing-proven")} → 7–30d horizon <span id="gate-n-swing"></span></div>
+          <div class="gate-col-label swing">{t("passes 7–30d")} → 7–30d horizon <span id="gate-n-swing"></span></div>
           <div class="gate-pool" id="gate-swing"></div>
         </div>
         <div class="gate-out fail">
@@ -209,13 +193,13 @@ const jsT = {
     <div class="method-panel">
       <div class="method-head">{t("methodology")}</div>
       <p>
-        {t("Every directional signal is measured against real post-signal price action — Hyperliquid 1-hour candles — at the horizon where each type is proven (1h, 4h or 24h) over a rolling 30-day window. For each signal type we publish the win rate, the mean return of the trade itself, the mean")} <strong>{t("excess vs BTC over the same window")}</strong>{t(", and 95% confidence intervals. A type is marked")} <strong>{t("proven")}</strong> {t("only when it clears 30+ measured signals AND both beats BTC AND is profitable on its own — judged")} <strong>{t("per (type, direction) and regime")}</strong>{t(", not on the pooled blend. (So a type can read proven here while its")} <em>{t("pooled")}</em> {t("excess-return CI, shown in the table, still dips below zero — the pool mixes a winning direction with a losing one; the gate scores them separately.) Beating BTC alone isn't enough — a type that only looks good by being short in a downtrend, while still losing money, does not qualify. The live")} <code>trade_signal</code> {t("gate applies this same per-(type, direction), regime-aware test, and additionally downgrades any call whose expected move is too small to clear round-trip trading cost (fees + slippage) — a move you can't profit from after costs isn't a trade.")}
+        {t("Every directional signal is measured against real post-signal price action — Hyperliquid 1-hour candles — at the horizon each type is tested at (1h, 4h or 24h) over a rolling 30-day window. For each signal type we publish the win rate, the mean return of the trade itself, the mean")} <strong>{t("excess vs BTC over the same window")}</strong>{t(", and 95% confidence intervals. A type is marked")} <strong>{t("passes")}</strong> {t("only when it clears 30+ measured signals AND both beats BTC AND is profitable on its own — judged")} <strong>{t("per (type, direction) and regime")}</strong>{t(", not on the pooled blend. (So a type can pass here while its")} <em>{t("pooled")}</em> {t("excess-return CI, shown in the table, still dips below zero — the pool mixes a winning direction with a losing one; the gate scores them separately.) Beating BTC alone isn't enough — a type that only looks good by being short in a downtrend, while still losing money, does not qualify. The live")} <code>trade_signal</code> {t("gate applies this same per-(type, direction), regime-aware test, and additionally downgrades any call whose expected move is too small to clear round-trip trading cost (fees + slippage) — a move you can't profit from after costs isn't a trade.")}
       </p>
     </div>
 
     <h2 class="proof-h2">{t("Edge accumulation")}</h2>
     <p class="proof-sub">
-      {t("Does the per-signal edge above actually compound, or is it a few lucky outliers? Below is an illustrative account starting at index 100 that takes")} <strong>{t("every proven-type signal")}</strong>{t(", one at a time, risking")} <span id="eq-alloc">1%</span> {t("of equity per signal and compounding the realized 24h return — in fire-time order. Fixed fractional size, no leverage, no stacking.")} <strong>{t("Illustrative of edge accumulation on measured returns, not a live-traded or guaranteed account.")}</strong>
+      {t("Does the per-signal edge above actually compound, or is it a few lucky outliers? Below is an illustrative account starting at index 100 that takes")} <strong>{t("every signal of a passing type")}</strong>{t(", one at a time, risking")} <span id="eq-alloc">1%</span> {t("of equity per signal and compounding the realized 24h return — in fire-time order. Fixed fractional size, no leverage, no stacking.")} <strong>{t("Illustrative of edge accumulation on measured returns, not a live-traded or guaranteed account.")}</strong>
     </p>
     <div id="equity-wrap">
       <div id="equity-legend" class="equity-legend"></div>
@@ -223,20 +207,20 @@ const jsT = {
     </div>
     <p class="meta" id="equity-meta"></p>
 
-    <h2 class="proof-h2">{t("Grade performance: published only once proven")}</h2>
+    <h2 class="proof-h2">{t("Every check is logged before the outcome")}</h2>
     <p class="proof-sub">
-      {t("Every")} <a href={navHref("/check", locale)}>{t("pre-trade check")}</a> {t("verdict is logged the moment it is issued and resolved at its stated horizon against real prices. Grade-level performance publishes here under the same standard as every other number on this page: only after the deployed engine clears our weekly verification bar on consecutive weeks. Nothing less unlocks this section.")}
+      {t("Every")} <a href={navHref("/check", locale)}>{t("pre-trade check")}</a> {t("is logged the moment it is made and compared with real prices at the end of its horizon. A check lists the conditions for and against a trade; it gives no letter and no verdict. How checks turned out will be published here only after that measure clears our weekly verification on consecutive weeks.")}
     </p>
-    <p class="meta">{t("Until that standard is met, no grade-performance claim is made — by design.")}</p>
+    <p class="meta">{t("Until then we make no claim about how checks perform.")}</p>
 
     <p class="legal-updated" style="margin-top: 32px;">
-      {t("A type is shown as")} <strong>{t("forward-return proven")}</strong> {t("only when its live post-signal price record clears 30+ measured signals AND both beats BTC and is profitable on its own — evaluated per (type, direction) and regime, at a 95% confidence interval above zero. These are the types we flag")} <code>conviction: strong</code> {t("in the API. Measured on real prices for informational purposes only — not financial advice, and past performance does not guarantee future results. See")} <a href="/terms">{t("terms")}</a>.
+      {t("A type is shown as")} <strong>{t("passing the 30-day test")}</strong> {t("only when its live post-signal price record clears 30+ measured signals AND both beats BTC and is profitable on its own — evaluated per (type, direction) and regime, at a 95% confidence interval above zero. These are the types we flag")} <code>conviction: strong</code> {t("in the API. Measured on real prices for informational purposes only — not financial advice, and past performance does not guarantee future results. See")} <a href="/terms">{t("terms")}</a>.
     </p>
 
     <!-- Conversion path -->
     <div class="proof-cta" data-reveal>
       <h3>{t("These numbers update whether they flatter us or not.")}</h3>
-      <p>{t("Pipe the proven signals straight into your agent — REST, WebSocket, Webhook, MCP, or x402.")}</p>
+      <p>{t("Send the measured signals straight to your agent — REST, WebSocket, Webhook, MCP, or x402.")}</p>
       <div class="cta-row">
         <a href="/signup" class="btn btn-primary">{t("Start Free →")}</a>
         <a href="/docs/" class="btn btn-secondary">{t("API Docs ↗")}</a>
@@ -629,105 +613,6 @@ const jsT = {
 
   load();
   setInterval(load, 60_000);
-
-  // ── Pre-trade check grade calibration ("We grade our own grades") ──
-  const CG_COLOR = { "A": "#4ade80", "B+": "#7ac943", "B": "#c9b843", "C": "#e0983a", "D": "#e0663a", "F": "#e03a3a" };
-  async function loadCheckGrades() {
-    const wrap = document.getElementById("check-grades-table");
-    const meta = document.getElementById("check-grades-meta");
-    if (!wrap) return;
-    try {
-      const r = await fetch(ENDPOINT);
-      const d = await r.json();
-      const cg = d.check_grades;
-      if (!cg || !cg.grades || !cg.grades.length) {
-        const st = d.check_grade_status || {};
-        wrap.innerHTML = (st.claims_published === false || st.status === "calibration_in_progress")
-          ? `<span class='meta'>${T.cgCalibrating}</span>`
-          : `<span class='meta'>${T.cgNoChecks}</span>`;
-        if (meta) meta.textContent = "";
-        return;
-      }
-      // rows are split by ENGINE VERSION — each set of weights is its own
-      // claim and calibrates fresh; old versions stay published (that's the
-      // point of the record). Group them with labeled headers so the split
-      // reads as versions, not repetition.
-      const rowHtml = (g) => {
-        const c = CG_COLOR[g.grade] || "inherit";
-        const ret = g.avg_ret_pct == null ? "—"
-          : `<span style="color:${g.avg_ret_pct >= 0 ? "#4ade80" : "#e03a3a"}">${g.avg_ret_pct > 0 ? "+" : ""}${g.avg_ret_pct}%</span>`;
-        const wr = g.win_rate == null ? "—" : `${(g.win_rate * 100).toFixed(0)}%`;
-        const pending = g.n_total - g.n_resolved;
-        const prov = g.provenance
-          ? ` <span class="cg-prov">${g.provenance}</span>`
-          : "";
-        return `<tr>
-          <td><b style="color:${c}">${g.grade}</b>${prov}</td>
-          <td>${g.n_total}</td>
-          <td>${g.n_resolved}${pending ? ` <span class="meta">(+${pending} ${T.pending})</span>` : ""}</td>
-          <td>${wr}</td>
-          <td>${ret}</td>
-        </tr>`;
-      };
-      const byVer = {};
-      for (const g of cg.grades) (byVer[g.engine_version || "v1"] ||= []).push(g);
-      // provenance split (attribution honesty): every grade can appear twice
-      // per version — real customer checks vs our disclosed calibration probe.
-      // Sort real-first within each grade and say what the labels mean, or
-      // the table reads as duplicated letters.
-      const GRADE_ORDER = { "A": 0, "B+": 1, "B": 2, "C": 3, "D": 4, "F": 5 };
-      for (const v of Object.keys(byVer))
-        byVer[v].sort((a, b) => (GRADE_ORDER[a.grade] ?? 9) - (GRADE_ORDER[b.grade] ?? 9)
-          || String(a.provenance || "").localeCompare(String(b.provenance || "")));
-      const provLegend = cg.grades.some((g) => g.provenance)
-        ? `<p class="meta" style="margin:0.3rem 0 0.5rem;font-size:0.72rem">${T.provLegend}</p>`
-        : "";
-      const vers = Object.keys(byVer).sort().reverse();   // newest first
-      const cur = vers[0];
-      const THEAD = `<thead><tr><th>${T.grade}</th><th>${T.given}</th><th>${T.resolved}</th>
-        <th>${T.winRate}</th><th>${T.avgReturn}</th></tr></thead>`;
-      let html = `
-        <p class="meta" style="margin:0.4rem 0 0.3rem">${T.engine} ${cur} — ${T.currentWeights}</p>
-        ${provLegend}
-        <table class="cg-table">${THEAD}<tbody>${byVer[cur].map(rowHtml).join("")}</tbody></table>`;
-      const archived = vers.slice(1);
-      if (archived.length) {
-        html += `<details style="margin-top:0.8rem"><summary class="meta"
-          style="cursor:pointer">${T.archivedSummary}</summary>`
-          + archived.map((v) => `
-            <p class="meta" style="margin:0.8rem 0 0.3rem">${T.engine} ${v} — ${T.archived}</p>
-            <table class="cg-table">${THEAD}<tbody>${byVer[v].map(rowHtml).join("")}</tbody></table>`).join("")
-          + `</details>`;
-      }
-      // ── fenced BACKTEST block (explicitly not a live record) ──
-      const bt = d.check_grades_backtest;
-      if (bt && bt.grades && bt.grades.length) {
-        const btRows = bt.grades.map((g) => {
-          const c = CG_COLOR[g.grade] || "inherit";
-          const ret = g.avg_ret_pct == null ? "—"
-            : `<span style="color:${g.avg_ret_pct >= 0 ? "#4ade80" : "#e03a3a"}">${g.avg_ret_pct > 0 ? "+" : ""}${g.avg_ret_pct}%</span>`;
-          const wr = g.win_rate == null ? "—" : `${(g.win_rate * 100).toFixed(0)}%`;
-          return `<tr><td><b style="color:${c}">${g.grade}</b></td>
-            <td>${g.n}</td><td>${wr}</td><td>${ret}</td></tr>`;
-        }).join("");
-        html += `<div style="margin-top:1.4rem;border:1px dashed var(--border);
-            padding:0.9rem 1rem;border-radius:6px;opacity:0.92">
-          <p class="meta" style="margin:0 0 0.5rem;letter-spacing:0.05em">
-            ⎇ BACKTEST · ${T.engine} ${bt.engine_version} ${T.reScoredOn} ${bt.n.toLocaleString()}
-            ${T.priorResolvedChecks} <b>${T.notLiveRecord}</b></p>
-          <table class="cg-table"><thead><tr><th>${T.grade}</th><th>${T.nBacktest}</th><th>${T.winRate}</th>
-            <th>${T.avgReturn}</th></tr></thead><tbody>${btRows}</tbody></table>
-          <p class="meta" style="margin:0.6rem 0 0;font-size:0.72rem">${bt.note}</p>
-        </div>`;
-      }
-      wrap.innerHTML = html;
-      meta.textContent = cg.note || "";
-    } catch (e) {
-      wrap.innerHTML = `<span class='meta'>${T.cgUnavailable}</span>`;
-    }
-  }
-  loadCheckGrades();
-  setInterval(loadCheckGrades, 120_000);
 
   // ── Equity curve (illustrative edge accumulation) ──────────────────
   const EQUITY_ENDPOINT = "https://api.n0brains.com/proof/equity";
@@ -1269,25 +1154,4 @@ const jsT = {
   .btn-primary:hover { background: #fff; }
   .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
   .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* check-grades tables are built client-side — style via :global */
-  :global(.cg-table) { border-collapse: collapse; margin: 0.5rem 0 0.3rem; }
-  :global(.cg-table th) {
-    text-align: left; padding: 0.3rem 1.4rem 0.35rem 0;
-    font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase;
-    color: var(--muted, #8b95a1); border-bottom: 1px solid var(--border);
-    white-space: nowrap; font-weight: 600;
-  }
-  :global(.cg-table td) {
-    padding: 0.38rem 1.4rem 0.38rem 0; white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    border-bottom: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
-  }
-  :global(.cg-table tr:last-child td) { border-bottom: none; }
-  :global(.cg-table td:first-child) { min-width: 6rem; }
-  :global(.cg-prov) {
-    font-size: 0.6rem; letter-spacing: 0.05em; opacity: 0.75;
-    border: 1px solid var(--border); border-radius: 999px;
-    padding: 0.06rem 0.45rem; margin-left: 0.4rem; vertical-align: 2px;
-  }
 </style>
