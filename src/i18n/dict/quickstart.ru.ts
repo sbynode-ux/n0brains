@@ -204,8 +204,7 @@ export const ru: Record<string, string> = {
   "A morning routine: regime, calendar risk, rotation, and any supported asset bias.":
     "Утренняя рутина: режим, календарный риск, ротация и любой подтверждённый уклон по активу.",
   "Token safety screen": "Проверка безопасности токена",
-  "Screen any token for honeypot / rug risk before touching it.":
-    "Проверяйте любой токен на риск honeypot / rug, прежде чем его трогать.",
+  "Screen any token for honeypot / rug risk before touching it. Needs Pro.": "Проверяйте любой токен на риск honeypot / rug, прежде чем его трогать. Нужен Pro.",
   "Liquidation-magnet hunter": "Охотник за магнитами ликвидаций",
   "Find where leveraged positions get flushed — which side is heavier and pulls price.":
     "Найдите, где сносит позиции с плечом — какая сторона тяжелее и тянет цену.",
@@ -285,4 +284,5 @@ export const ru: Record<string, string> = {
   "Everything n0brains returns is analytical data on public markets — not financial advice. Keep a human in the loop; an agent should never be told to place trades unattended. See":
     "Всё, что возвращает n0brains, — это аналитические данные о публичных рынках, а не финансовый совет. Держите человека в контуре; агенту нельзя поручать совершать сделки без присмотра. См.",
   "terms": "условия",
+  "Pay per call, no account:": "Оплата за вызов, без аккаунта:",
 };

@@ -201,7 +201,7 @@ const promptCards = [
   { id: "job-checkfirst", title: "Ask n0brains first — pre-trade check", sub: "Before any trade, POST /check and get what works against it, what supports it and what would change that — crypto and tokenized stocks. The flagship.", code: checkFirst },
   { id: "job-research",   title: "Market-aware research assistant", sub: "Makes an agent check signals, levels, and regime before answering any market question.", code: tradeAware },
   { id: "job-macro",      title: "Daily macro brief", sub: "A morning routine: regime, calendar risk, rotation, and any supported asset bias.", code: macroBrief },
-  { id: "job-safety",     title: "Token safety screen", sub: "Screen any token for honeypot / rug risk before touching it.", code: tokenSafety },
+  { id: "job-safety",     title: "Token safety screen", sub: "Screen any token for honeypot / rug risk before touching it. Needs Pro.", code: tokenSafety },
   { id: "job-liqhunt",    title: "Liquidation-magnet hunter", sub: "Find where leveraged positions get flushed — which side is heavier and pulls price.", code: liqHunt },
   { id: "job-rotation",   title: "Rotation / rebalance scout", sub: "Is capital flowing into alts or into BTC? Surface the rotation candidates.", code: rotationRebal },
   { id: "job-sentiment",  title: "Sentiment-divergence finder", sub: "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other.", code: sentDivergence },
@@ -494,7 +494,7 @@ const howToJsonLd = JSON.stringify({
           <ul>
             <li><strong>{t("Every tool + error code:")}</strong> <a href="/docs/mcp">{t("MCP reference")}</a> · <strong>{t("every REST endpoint:")}</strong> <a href="/docs">{t("API docs")}</a>.</li>
             <li><strong>{t("Agent skill file:")}</strong> <a href="/openclaw/n0brains-signals.md" download>n0brains-signals.md</a> {t("— tools, auth, and behaviour rules in one Markdown drop-in.")}</li>
-            <li><strong>{t("Shell pipelines:")}</strong> {t("the")} <a href="/docs/cli">CLI</a>. <strong>{t("Walletless pay-per-call:")}</strong> <a href="/docs/x402">x402</a>.</li>
+            <li><strong>{t("Shell pipelines:")}</strong> {t("the")} <a href="/docs/cli">CLI</a>. <strong>{t("Pay per call, no account:")}</strong> <a href="/docs/x402">x402</a>.</li>
             <li><strong>{t("Is any of this real?")}</strong> {t("The live, public track record:")} <a href={navHref("/proof", locale)}>/proof</a>.</li>
           </ul>
           <p class="docs-tip">{t("Everything n0brains returns is analytical data on public markets — not financial advice. Keep a human in the loop; an agent should never be told to place trades unattended. See")} <a href="/terms">{t("terms")}</a> §8.</p>

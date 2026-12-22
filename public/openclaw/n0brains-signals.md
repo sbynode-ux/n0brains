@@ -226,7 +226,7 @@ async def consume():
 asyncio.run(consume())
 ```
 
-Pitfalls: `403` means Free tier — don't retry. Fire-and-forget — no replay; pair with periodic `get_signals` polling for catch-up. No query params on `/stream` — filter in code on `data.score` / `data.asset` / `data.signal_type`.
+Pitfalls: `403` means Free tier — don't retry. Fire-and-forget — no replay; pair with periodic `get_signals` polling for catch-up. The key can also go in the `X-API-Key` header. There are no filters on `/stream` — filter in code on `data.score` / `data.asset` / `data.signal_type`.
 
 ---
 
