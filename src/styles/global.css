@@ -205,6 +205,15 @@ select:focus-visible {
   .banner-rotator:focus-within .br-slide-2 { opacity: 1; position: relative; }
 }
 
+/* Phones: one line per slide. The sentence wrapped to four lines inside a fixed-height bar and ran over the header. */
+@media (max-width: 700px) {
+  .banner-rotator .br-slide { justify-content: flex-start; padding: 9px 12px; overflow: hidden; }
+  .banner-rotator .br-line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; margin-inline: auto; }
+  .banner-rotator .br-wide { display: none; }
+}
+@media (min-width: 701px) { .banner-rotator .br-short { display: none; } }
+@media (max-width: 600px) { footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; } }
+
 /* ─── Scroll progress (top hairline, scaleX-driven — compositor only) ─── */
 #scroll-progress {
   position: fixed;

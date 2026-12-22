@@ -18,6 +18,8 @@ export const es: Record<string, string> = {
   "// every call. on the record.": "// cada señal. en acta.",
   // announcement banner
   "— code": "— código",
+  "= 1 month Pro free →": "= 1 mes de Pro gratis →",
+  "For AI agents: pay per call in USDC →": "Para agentes de IA: pago por llamada →",
   "at checkout = 1 month Pro free, in exchange for honest feedback. 20 seats, then it's gone →":
     "al pagar = 1 mes de Pro gratis, a cambio de tu opinión honesta. 20 plazas, luego se acaba →",
   "n0brains is live on the": "n0brains ya está en",

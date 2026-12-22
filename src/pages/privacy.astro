@@ -54,7 +54,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p>
       To see which pages are opened and what kind of site links to us, each page load requests one tiny
       static file (a page-load mark) whose name holds only a page group and a source class — for example
-      <code>/m/check/google.txt</code>. The mark sets no cookie, stores nothing in your browser, carries no
+      <code>/m/check/google.txt</code>. The check page asks for three more such files, one per step: an example result
+      opened, a check sent, a result shown (never which trade). A mark sets no cookie, stores nothing in your browser, carries no
       identifier and goes to no third party; we read only daily totals per name.
     </p>
 
