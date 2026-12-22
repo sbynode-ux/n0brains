@@ -308,7 +308,7 @@ export const tr: Record<string, string> = {
   "When this signal expires": "Bu sinyalin ne zaman sona ereceği",
   "When you're out of credits and over your rate limit, data endpoints return <code>402</code> with a link to buy more. Within your rate limit, nothing is charged.": "Kredileriniz bittiğinde ve oran limitinizi aştığınızda, veri endpoint'leri daha fazla satın almak için bir bağlantıyla <code>402</code> döndürür. Oran limitiniz dahilinde hiçbir ücret alınmaz.",
   "Where it goes": "Nereye gider",
-  "wraps every endpoint as a zero-dependency command that prints JSON — built for trading agents and shell pipelines. Agents without an account can also": "her endpoint'i JSON yazdıran, bağımlılığı olmayan bir komut olarak sarar — işlem ajanları ve shell pipeline'ları için yapıldı. Hesabı olmayan ajanlar da şunu yapabilir:",
+  "wraps the main endpoints as a zero-dependency command that prints JSON — built for trading agents and shell pipelines. Agents without an account can also": "ana endpoint'leri JSON yazdıran, bağımlılığı olmayan bir komut olarak sarar — işlem ajanları ve shell pipeline'ları için yapıldı. Hesabı olmayan ajanlar da şunu yapabilir:",
   "wraps every endpoint. Or the": "her endpoint'i sarar. Veya",
   "(x402) — no key, no signup.": "(x402) — anahtar yok, kayıt yok.",
   "Yahoo Finance (free): CME BTC/ETH futures gap (weekend gaps tend to fill — a recurring level read) plus SPX/gold cross-asset correlation context.": "Yahoo Finance (ücretsiz): CME BTC/ETH vadeli işlem gap'i (hafta sonu gap'leri dolma eğilimindedir — yinelenen bir seviye okuması) artı SPX/altın varlıklar-arası korelasyon bağlamı.",

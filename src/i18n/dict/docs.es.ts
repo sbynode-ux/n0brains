@@ -308,7 +308,7 @@ export const es: Record<string, string> = {
   "When this signal expires": "Cuándo expira esta señal",
   "When you're out of credits and over your rate limit, data endpoints return <code>402</code> with a link to buy more. Within your rate limit, nothing is charged.": "Cuando te quedas sin créditos y superas tu límite de tasa, los endpoints de datos devuelven <code>402</code> con un enlace para comprar más. Dentro de tu límite de tasa, no se cobra nada.",
   "Where it goes": "Dónde va",
-  "wraps every endpoint as a zero-dependency command that prints JSON — built for trading agents and shell pipelines. Agents without an account can also": "envuelve cada endpoint como un comando sin dependencias que imprime JSON — hecho para agentes de trading y pipelines de shell. Los agentes sin cuenta también pueden",
+  "wraps the main endpoints as a zero-dependency command that prints JSON — built for trading agents and shell pipelines. Agents without an account can also": "envuelve los endpoints principales como un comando sin dependencias que imprime JSON — hecho para agentes de trading y pipelines de shell. Los agentes sin cuenta también pueden",
   "wraps every endpoint. Or the": "envuelve cada endpoint. O la",
   "(x402) — no key, no signup.": "(x402) — sin clave, sin registro.",
   "Yahoo Finance (free): CME BTC/ETH futures gap (weekend gaps tend to fill — a recurring level read) plus SPX/gold cross-asset correlation context.": "Yahoo Finance (gratis): gap de futuros de BTC/ETH de CME (los gaps de fin de semana tienden a rellenarse — una lectura de nivel recurrente) más contexto de correlación entre activos SPX/oro.",
