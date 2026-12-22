@@ -254,18 +254,23 @@ const jsT = {
     }
 
     $("ck-gate").hidden = mode !== "anon";
-    if (mode === "anon") {
-      // the bot check runs by itself and takes screen space only when it needs the visitor
+    // The bot check loads with the first touch of the form, not with the page: a visitor who only looks at an example never
+    // meets it, and by the time a coin is typed it has usually finished. It takes screen space only when it needs the visitor.
+    let botLoaded = mode !== "anon";
+    function loadBot() {
+      if (botLoaded) return;
+      botLoaded = true;
       const s = document.createElement("script");
       s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ckTsInit";
       s.async = true; s.defer = true;
       window.ckTsInit = () => window.turnstile.render("#ck-turnstile", { sitekey: TURNSTILE_SITEKEY, appearance: "interaction-only", theme: "dark" });
       document.head.appendChild(s);
-    } else {
-      $("ck-quota").textContent = "";
-      loadHistory();
     }
+    $("ck-form").addEventListener("focusin", loadBot);
+    $("ck-form").addEventListener("pointerdown", loadBot);
+    if (mode !== "anon") { $("ck-quota").textContent = ""; loadHistory(); }
     async function botToken() {
+      loadBot();
       for (let i = 0; i < 40; i++) {           // the token usually exists before the button is pressed; wait 10 s at most
         const ts = window.turnstile && window.turnstile.getResponse();
         if (ts) return ts;
