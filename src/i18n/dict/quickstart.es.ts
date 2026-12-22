@@ -204,8 +204,7 @@ export const es: Record<string, string> = {
   "A morning routine: regime, calendar risk, rotation, and any supported asset bias.":
     "Una rutina matinal: régimen, riesgo de calendario, rotación y cualquier sesgo de activo respaldado.",
   "Token safety screen": "Filtro de seguridad de tokens",
-  "Screen any token for honeypot / rug risk before touching it.":
-    "Analiza cualquier token en busca de riesgo de honeypot / rug antes de tocarlo.",
+  "Screen any token for honeypot / rug risk before touching it. Needs Pro.": "Analiza cualquier token en busca de riesgo de honeypot / rug antes de tocarlo. Requiere Pro.",
   "Liquidation-magnet hunter": "Cazador de imanes de liquidación",
   "Find where leveraged positions get flushed — which side is heavier and pulls price.":
     "Encuentra dónde se barren las posiciones apalancadas — qué lado pesa más y arrastra el precio.",
@@ -285,4 +284,5 @@ export const es: Record<string, string> = {
   "Everything n0brains returns is analytical data on public markets — not financial advice. Keep a human in the loop; an agent should never be told to place trades unattended. See":
     "Todo lo que devuelve n0brains son datos analíticos sobre mercados públicos — no es asesoramiento financiero. Mantén a una persona en el circuito; nunca se le debe decir a un agente que opere sin supervisión. Consulta los",
   "terms": "términos",
+  "Pay per call, no account:": "Pago por llamada, sin cuenta:",
 };

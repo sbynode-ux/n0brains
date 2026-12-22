@@ -1,0 +1,8 @@
+{
+  "x402Version": 2,
+  "provider": "n0brains",
+  "description": "Pay-per-call crypto market data for AI agents, USDC on Base, no account. The routes, prices and payment terms are in the catalog.",
+  "catalog": "https://api.n0brains.com/.well-known/x402.json",
+  "docs": "https://n0brains.com/docs/x402/",
+  "free": "https://n0brains.com/agents.md"
+}

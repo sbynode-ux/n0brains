@@ -204,8 +204,7 @@ export const tr: Record<string, string> = {
   "A morning routine: regime, calendar risk, rotation, and any supported asset bias.":
     "Bir sabah rutini: rejim, takvim riski, rotasyon ve desteklenen her varlık eğilimi.",
   "Token safety screen": "Token güvenlik taraması",
-  "Screen any token for honeypot / rug risk before touching it.":
-    "Herhangi bir tokene dokunmadan önce honeypot / rug riski için tara.",
+  "Screen any token for honeypot / rug risk before touching it. Needs Pro.": "Herhangi bir tokene dokunmadan önce honeypot / rug riski için tara. Pro gerekir.",
   "Liquidation-magnet hunter": "Likidasyon mıknatısı avcısı",
   "Find where leveraged positions get flushed — which side is heavier and pulls price.":
     "Kaldıraçlı pozisyonların nerede süpürüldüğünü bul — hangi taraf daha ağır ve fiyatı çekiyor.",
@@ -285,4 +284,5 @@ export const tr: Record<string, string> = {
   "Everything n0brains returns is analytical data on public markets — not financial advice. Keep a human in the loop; an agent should never be told to place trades unattended. See":
     "n0brains'in döndürdüğü her şey, halka açık piyasalara dair analitik veridir — finansal tavsiye değildir. Döngüde bir insan tut; bir ajana asla gözetimsiz işlem yapması söylenmemelidir. Bkz.",
   "terms": "şartlar",
+  "Pay per call, no account:": "Çağrı başına ödeme, hesap gerekmez:",
 };
