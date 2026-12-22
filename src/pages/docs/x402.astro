@@ -2,14 +2,24 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const title = "x402 Pay-Per-Call — n0brains";
 const routes = [
-  ["GET /x402/signals", "$0.005", "Classified signals"],
-  ["GET /x402/rotation", "$0.002", "Altseason/rotation read"],
+  ["GET /x402/signals", "$0.01", "Classified signals"],
+  ["GET /x402/rotation", "$0.005", "Altseason/rotation read"],
   ["GET /x402/correlation/{coin}", "$0.005", "Correlation + beta to BTC/ETH"],
-  ["GET /x402/liquidation-map/{coin}", "$0.005", "Estimated liquidation zones"],
-  ["GET /x402/levels/{coin}", "$0.002", "Support/resistance"],
-  ["GET /x402/macro", "$0.002", "Macro conditions; asset bias withheld when unsupported"],
-  ["GET /x402/plan/{coin}", "$0.01", "Assembled trade plan — direction, entry, target, stop, R:R, options + warnings"],
-  ["GET /x402/rank", "$0.015", "Cross-asset ranking — which coin is the best trade now"],
+  ["GET /x402/liquidation-map/{coin}", "$0.01", "Estimated liquidation zones"],
+  ["GET /x402/levels/{coin}", "$0.005", "Support/resistance"],
+  ["GET /x402/macro", "$0.005", "Macro conditions; asset bias withheld when unsupported"],
+  ["GET /x402/regime", "$0.01", "Risk-on or risk-off score with its components"],
+  ["GET /x402/liquidity", "$0.005", "Fed net liquidity, stablecoins, open interest, taker flow"],
+  ["GET /x402/flows", "$0.005", "Capital flows across crypto and traditional markets"],
+  ["GET /x402/market-map", "$0.02", "Regime, liquidity and flows in one call"],
+  ["GET /x402/discovery", "$0.02", "Signal combinations under test, with their measured results"],
+  ["GET /x402/plan/{coin}", "$0.02", "Assembled trade plan — direction, entry, target, stop, R:R, options + warnings"],
+  ["GET /x402/rank", "$0.03", "Cross-asset ranking of the assembled plans for BTC, ETH and SOL"],
+  ["GET /x402/calendar", "$0.005", "Upcoming US macro releases and tracked earnings"],
+  ["GET /x402/analogs", "$0.01", "Similar past market states and what followed"],
+  ["GET /x402/event-outlook", "$0.005", "Upcoming events with their measured past reactions"],
+  ["GET /x402/positioning/{coin}", "$0.01", "Who is crowded: funding, taker flow, open interest, options, whales"],
+  ["GET /x402/check", "$0.02", "Pre-trade check: crowding, event risk, liquidation distance, stop noise"],
 ];
 const flow = `# 1. Agent requests a resource (no key, no account)
 GET https://api.n0brains.com/x402/rotation
