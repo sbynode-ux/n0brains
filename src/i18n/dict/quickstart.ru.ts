@@ -55,8 +55,8 @@ export const ru: Record<string, string> = {
   "Connect your agent": "Подключите вашего агента",
   "Pick the agent you already use. Every path below points at the same MCP server —":
     "Выберите агента, которым уже пользуетесь. Каждый путь ниже ведёт к одному и тому же MCP-серверу —",
-  "— and a free key already unlocks 20 tools, including the flagship":
-    "— и бесплатный ключ уже открывает 20 инструментов, включая флагманский",
+  "— and a free key already unlocks 21 tools, including the flagship":
+    "— и бесплатный ключ уже открывает 21 инструмент, включая флагманский",
   "start here": "начните здесь",
   "web + mobile app — no install at all": "веб + мобильное приложение — вообще без установки",
   "one command in your terminal": "одна команда в терминале",

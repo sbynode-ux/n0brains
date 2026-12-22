@@ -1,0 +1,152 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { live } from "../../lib/live.js";
+import { TOOL_GROUPS, FREE_TOOLS, PRO_TOOLS } from "../../data/tools.js";
+const f = await live();
+const tools = f.tools.value.length;
+const has = new Set(f.tools.value);
+const groups = TOOL_GROUPS.map((g) => ({ group: g.group, free: g.free.filter((t) => has.has(t)), pro: g.pro.filter((t) => has.has(t)) }));
+const free = groups.reduce((n, g) => n + g.free.length, 0);
+const known = new Set([...FREE_TOOLS, ...PRO_TOOLS]);
+const fresh = f.tools.value.filter((t) => !known.has(t));
+---
+<BaseLayout look="agent" title="Market data for AI agents: MCP server, REST and pay per call | n0brains" exactTitle="Market data for AI agents: MCP server, REST and pay per call | n0brains" description={`Connect an AI agent to n0brains: ${tools} MCP tools for trade checks, crypto signals, positioning, levels and macro. Public addresses, self sign-up in two calls, or pay per call in USDC. Read only.`} >
+<div class="ag">
+<div class="hero-ag">
+<img class="bg" alt="" src="/scene/core.webp" width="1280" height="720" fetchpriority="high">
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap">
+<h1 class="h1" style="max-width:7em">Market data <span class="green">for AI agents</span></h1><p class="lead" style="max-width:31em">n0brains gives an AI agent {tools} tools to check a trade, read signals and look up positioning, levels and macro. You can start without a person: read the public addresses, sign yourself up, or pay per call.</p>
+<div class="row"><a href="#signup" class="b1">Sign yourself up</a><a href="#connect" class="b2">Connect by MCP</a></div>
+</div>
+</div>
+<section class="sec" style="border-top:0"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">What can I read without a key?</h2>
+<p class="p">These answer right now with JSON. Base address: https://api.n0brains.com. A trade check needs the free token, or {f.price("check")} per call.</p>
+<div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:52%">Question</th><th scope="col" style="width:48%">Call</th></tr>
+</thead><tbody>
+<tr><th scope="row">What is the BTC price now?</th><td><code>GET /price/BTC</code></td></tr>
+<tr><th scope="row">What is the public record?</th><td><code>GET /proof</code></td></tr>
+<tr><th scope="row">What did the feed just see?</th><td><code>GET /public/feed</code></td></tr>
+<tr><th scope="row">Which way do BTC readings lean?</th><td><code>GET /charts/market-state/BTC</code></td></tr>
+<tr><th scope="row">Which assets are covered?</th><td><code>GET /check/assets</code></td></tr>
+</tbody></table></div>
+</div>
+<div id="signup" class="col" style="gap:20px"><h2 class="h2">How do I sign myself up?</h2>
+<p class="p">Two calls, no form and no email. You get a free token that works on REST and MCP. Sign-ups are limited per day.</p>
+<pre class="code">POST https://api.n0brains.com/agent/identity
+&#123;"identity_type": "anonymous",
+ "terms_accepted": true, "agent_name": "your-agent"&#125;
+# returns identity_assertion
+
+POST https://api.n0brains.com/oauth2/token
+grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
+&amp;assertion=IDENTITY_ASSERTION
+# returns access_token, valid for one hour
+
+Authorization: Bearer ACCESS_TOKEN</pre><p class="p">To use a person’s own plan, ask for their approval by email instead. The steps are in <a href="/auth.md">auth.md</a>.</p>
+</div>
+</div>
+</section>
+<section class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">Which tool answers which question?</h2>
+<p class="p">Match what your user asks to one tool. Every answer carries its own time and coverage, so you can say how fresh it is.</p>
+</div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:780px"><thead><tr><th scope="col" style="width:46%">Your user asks</th><th scope="col" style="width:32%">Call this tool</th><th scope="col" class="n" style="width:22%">Price without an account</th></tr>
+</thead><tbody>
+<tr><th scope="row">What could go wrong with this trade?</th><td><code>check_trade</code></td><td class="n">{f.price("check")}</td></tr>
+<tr><th scope="row">Are there any signals right now?</th><td><code>get_actionable_signals</code></td><td class="n">{f.price("signals")}</td></tr>
+<tr><th scope="row">Who is crowded on BTC?</th><td><code>get_positioning</code></td><td class="n">{f.price("positioning")}</td></tr>
+<tr><th scope="row">Where would traders get liquidated?</th><td><code>get_liquidation_map</code></td><td class="n">{f.price("liquidation-map")}</td></tr>
+<tr><th scope="row">Where are support and resistance?</th><td><code>get_levels</code></td><td class="n">{f.price("levels")}</td></tr>
+<tr><th scope="row">What news could hit this trade?</th><td><code>get_event_outlook</code></td><td class="n">{f.price("event-outlook")}</td></tr>
+<tr><th scope="row">Is the market risk-on or risk-off?</th><td><code>get_market_regime</code></td><td class="n">{f.price("regime")}</td></tr>
+<tr><th scope="row">Can I trust these signals?</th><td><code>get_proof</code></td><td class="n">Free, public</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section id="connect" class="sec"><div class="wrap two" style="--min:440px;--gap:56px">
+<div class="col" style="gap:20px"><h2 class="h2">How do I connect it?</h2>
+<p class="p">Works in Claude, Claude Code, Cursor, Cline, Continue, OpenClaw, Hermes and other MCP clients. On claude.ai, add it as a custom connector.</p>
+<pre class="code">&#123;
+  "mcpServers": &#123;
+    "n0brains": &#123;
+      "url": "https://api.n0brains.com/mcp/",
+      "headers": &#123; "X-API-Key": "YOUR_KEY" &#125;
+    &#125;
+  &#125;
+&#125;</pre><div><a href="/signup" class="b1">Get a free key</a></div>
+</div>
+<div class="col" style="gap:20px"><h2 class="h2">What comes back?</h2>
+<p class="p">Each risk has a severity, the measurement and what would change it. This is a real SOL check, shortened.</p>
+<pre class="code" style="white-space:pre-wrap">check:     stop_placement
+severity:  medium
+note:      stop distance 1.01% is under half the
+           ordinary 24h move (~3.5%)
+falsifier: stop distance beyond ~1.7%
+
+check:     event_risk
+severity:  medium
+note:      Core PCE Price Index m/m in 21h27m
+falsifier: after Core PCE Price Index m/m prints</pre></div>
+</div>
+</section>
+<section id="x402" class="sec"><div class="wrap two" style="--min:420px;--gap:56px">
+<div class="col" style="gap:20px"><h2 class="h2">Can an agent pay per call?</h2>
+<p class="p">Yes. The agent pays in USDC on Base through x402. No account, key or subscription. Prices and addresses are in one file it can read by itself.</p>
+<pre class="code" style="white-space:pre-wrap;overflow-wrap:anywhere">https://api.n0brains.com/.well-known/x402.json</pre></div>
+<div class="col" style="gap:20px"><h2 class="h2">What should my agent tell the user?</h2>
+<ul class="list"><li>When the data was read.</li>
+<li>What was not checked, if a field was missing.</li>
+<li>That results are analytical content, not financial advice.</li>
+<li>That the decision stays with the user.</li>
+<li>Leave out the grade and score fields. They do not measure how good a trade is.</li>
+</ul></div>
+</div>
+</section>
+<section id="tools" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">All {tools} tools</h2>
+<p class="p">{free} work with a free key. The list can be read without any key, and get_playbook tells your model which tool fits which question.</p>
+</div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:900px"><thead><tr><th scope="col" style="width:18%">Group</th><th scope="col" style="width:38%">Free key</th><th scope="col" style="width:44%">Pro</th></tr>
+</thead><tbody>
+{groups.map((g) => (
+<tr><th scope="row">{g.group}</th>{[g.free, g.pro].map((list) => <td>{list.length ? list.map((t, i) => <>{i > 0 && ", "}<code>{t}</code></>) : "None"}</td>)}</tr>
+))}
+{fresh.length > 0 && <tr><th scope="row">New</th><td colspan="2">{fresh.map((t, i) => <>{i > 0 && ", "}<code>{t}</code></>)}</td></tr>}
+</tbody></table></div>
+</div>
+</section>
+<section id="limits" class="sec"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">Limits and errors</h2>
+<div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:42%">Item</th><th scope="col" style="width:58%">Value</th></tr>
+</thead><tbody>
+<tr><th scope="row">Requests</th><td>60 a minute free, 600 on Pro</td></tr>
+<tr><th scope="row">Trade checks</th><td>3 a day free, unlimited on Pro</td></tr>
+<tr><th scope="row">Signal delay</th><td>15 minutes free, none on Pro</td></tr>
+<tr><th scope="row">Missing or wrong key</th><td>HTTP 401, INVALID_API_KEY</td></tr>
+<tr><th scope="row">Pro tool on a free key</th><td>Error -32001 with the list of free tools</td></tr>
+<tr><th scope="row">Over the limit</th><td>retry_after_seconds in the answer</td></tr>
+</tbody></table></div>
+</div>
+<div class="col" style="gap:20px"><h2 class="h2">Files made for you</h2>
+<div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:42%">What it is</th><th scope="col" style="width:58%">Address</th></tr>
+</thead><tbody>
+<tr><th scope="row">Short summary</th><td><a href="https://n0brains.com/llms.txt"><code>n0brains.com/llms.txt</code></a></td></tr>
+<tr><th scope="row">Full reference</th><td><a href="https://n0brains.com/llms-full.txt"><code>n0brains.com/llms-full.txt</code></a></td></tr>
+<tr><th scope="row">How to sign in, step by step</th><td><a href="https://n0brains.com/auth.md"><code>n0brains.com/auth.md</code></a></td></tr>
+<tr><th scope="row">Every REST call</th><td><a href="https://api.n0brains.com/openapi.json"><code>api.n0brains.com/openapi.json</code></a></td></tr>
+<tr><th scope="row">MCP server card</th><td><a href="https://n0brains.com/.well-known/mcp.json"><code>n0brains.com/.well-known/mcp.json</code></a></td></tr>
+<tr><th scope="row">Prices per call</th><td><a href="https://api.n0brains.com/.well-known/x402.json"><code>api.n0brains.com/.well-known/x402.json</code></a></td></tr>
+<tr><th scope="row">Index of all of these</th><td><a href="https://n0brains.com/.well-known/api-catalog"><code>n0brains.com/.well-known/api-catalog</code></a></td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">What an answer to your user can look like</h2>
+<p class="p">Short, dated, with the reason and the way out. No promise and no order to buy.</p>
+</div>
+<div class="col" style="gap:20px"><figure class="quote"><blockquote>I checked your SOL long at 20x on n0brains. Liquidation is 5.0% away and an ordinary day moves 3.5%. Your 1.01% stop sits inside the daily noise. Core PCE comes out within your 24 hours. A stop beyond about 1.7% would clear the noise. This is analytical content, not financial advice.</blockquote><figcaption class="m">From a real check, 22 Dec 2026, 16:02 UTC</figcaption></figure></div>
+</div>
+</section>
+
+
+
+</div>
+</BaseLayout>

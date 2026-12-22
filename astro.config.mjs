@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://n0brains.com",
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => page !== "https://n0brains.com/home/" })],
   // EN stays at the root; es/tr/ru live under /es, /tr, /ru. Only the core
   // funnel pages have localized routes (see src/i18n/ui.ts TRANSLATED_PATHS).
   i18n: {
@@ -17,9 +17,5 @@ export default defineConfig({
   },
   build: {
     format: "directory",
-  },
-  // /agents was folded into the docs page. Keep old links alive.
-  redirects: {
-    "/agents": "/docs/#agents",
   },
 });

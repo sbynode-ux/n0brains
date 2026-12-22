@@ -20,7 +20,7 @@ This is a plain Markdown file. To use it in an agent runtime:
 - **Claude Code** — copy this file into `~/.claude/skills/n0brains-signals/SKILL.md`. Set `NB_API_KEY` in your environment.
 - **Custom orchestrator** — load this file as system context. Read the key from `NB_API_KEY` or your secret store.
 
-Get a free key at https://n0brains.com/signup — free tier is 60 req/min, 15-minute delay, REST only.
+Get a free key at https://n0brains.com/signup — free tier is 60 req/min, 15-minute delay, REST and the free MCP tools.
 
 ---
 

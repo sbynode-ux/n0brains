@@ -55,8 +55,8 @@ export const es: Record<string, string> = {
   "Connect your agent": "Conecta tu agente",
   "Pick the agent you already use. Every path below points at the same MCP server —":
     "Elige el agente que ya usas. Cada ruta de abajo apunta al mismo servidor MCP —",
-  "— and a free key already unlocks 20 tools, including the flagship":
-    "— y una clave gratuita ya desbloquea 20 herramientas, incluida la insignia",
+  "— and a free key already unlocks 21 tools, including the flagship":
+    "— y una clave gratuita ya desbloquea 21 herramientas, incluida la insignia",
   "start here": "empieza aquí",
   "web + mobile app — no install at all": "web + app móvil — sin instalar nada",
   "one command in your terminal": "un comando en tu terminal",

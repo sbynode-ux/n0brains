@@ -55,8 +55,8 @@ export const tr: Record<string, string> = {
   "Connect your agent": "Ajanını bağla",
   "Pick the agent you already use. Every path below points at the same MCP server —":
     "Zaten kullandığın ajanı seç. Aşağıdaki her yol aynı MCP sunucusuna işaret eder —",
-  "— and a free key already unlocks 20 tools, including the flagship":
-    "— ve ücretsiz bir anahtar zaten 20 aracın kilidini açar, amiral gemisi olan",
+  "— and a free key already unlocks 21 tools, including the flagship":
+    "— ve ücretsiz bir anahtar zaten 21 aracın kilidini açar, amiral gemisi olan",
   "start here": "buradan başla",
   "web + mobile app — no install at all": "web + mobil uygulama — hiç kurulum yok",
   "one command in your terminal": "terminalinde tek komut",

@@ -12,8 +12,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const SRC = new URL('../src/', import.meta.url).pathname;
+const SRC = fileURLToPath(new URL('../src/', import.meta.url));   // a plain path on Windows too
 
 function walk(dir) {
   const out = [];
@@ -32,7 +33,7 @@ const CALL = /(?:fetch|api)\(\s*[`'"][^`'"\n]*\/billing\/checkout/;
 const callSites = walk(SRC).filter((p) => CALL.test(readFileSync(p, 'utf8')));
 
 test('the checkout call sites are the two we know about', () => {
-  const rel = callSites.map((p) => p.slice(SRC.length)).sort();
+  const rel = callSites.map((p) => p.slice(SRC.length).replace(/\\/g, '/')).sort();
   assert.deepEqual(rel, ['components/pages/Signup.astro', 'pages/account.astro']);
 });
 

@@ -1,8 +1,10 @@
 ---
 import PageMark from "../components/PageMark.astro";
 import "../styles/global.css";
+import "../styles/agent.css";
 import DocsSidebar from "../components/DocsSidebar.astro";
 import LangSwitcher from "../components/LangSwitcher.astro";
+import FooterEn from "../components/FooterEn.astro";
 import {
   useTranslations,
   toLocale,
@@ -24,6 +26,10 @@ export interface Props {
   ogImage?: string;        // absolute or /-rooted path
   noIndex?: boolean;
   keywords?: string[];
+  /** "agent" = the answer-first look: full-width page under a clear header, no announcement bar. */
+  look?: "classic" | "agent";
+  /** The whole <title>, for pages named by the question they answer. */
+  exactTitle?: string;
 }
 
 const {
@@ -35,6 +41,8 @@ const {
   ogImage = "/og-default.png",
   noIndex = false,
   keywords = [],
+  look = "classic",
+  exactTitle,
 } = Astro.props;
 
 const url        = canonicalURL ?? Astro.url;
@@ -47,10 +55,16 @@ const navBase      = stripLocale(navPath);
 const t            = useTranslations(locale);
 const nav          = (p: string) => navHref(p, locale);
 const baseNoSlash  = navBase !== "/" ? navBase.replace(/\/$/, "") : "/";
-const isTranslated = TRANSLATED_PATHS.has(baseNoSlash);
-const fullTitle  = homepage ? "n0brains — Check the trade before you take it" : `${title} — n0brains`;
+const isTranslated = baseNoSlash === "/" || TRANSLATED_PATHS.has(baseNoSlash);
+const en         = locale === DEFAULT_LOCALE;
+const agentLook  = look === "agent";
+const fullTitle  = exactTitle ? exactTitle : homepage ? "n0brains — Check the trade before you take it" : `${title} — n0brains`;
 const absoluteOg = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
 const year       = new Date().getFullYear();
+
+// English pages share one short menu. Charts, intel, blog and the rest live in the footer and the phone menu.
+const EN_NAV = [["/check", "Check a trade"], ["/signals", "Signals"], ["/agents", "For AI agents"], ["/pricing", "Pricing"], ["/proof", "Record"], ["/docs/", "Docs"]];
+const isHere = (href: string) => navBase.startsWith(href.replace(/\/$/, ""));
 
 // JSON-LD: site-wide on home, article on blog posts (via ogType)
 const orgLd = {
@@ -161,7 +175,7 @@ const softwareAppLd = homepage ? {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap"
       rel="stylesheet"
     />
 
@@ -196,13 +210,14 @@ const softwareAppLd = homepage ? {
       })();
     </script>
   </head>
-  <body>
+  <body class={agentLook ? "ag-page" : undefined}>
     <a href="#main" class="skip-link">{t("Skip to content")}</a>
     <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Rotating announcement bar: alternates the Founding-20 promo and the
          Coinbase-Bazaar / agentic.market listing. One bar (no stacking); the two
          slides cross-fade on a CSS timer. -->
+    {!agentLook && (
     <div class="founding-banner banner-rotator" role="region" aria-label="Announcements">
       <a class="br-slide br-slide-1" href={`${nav("/pricing")}?utm_source=site&utm_medium=banner&utm_campaign=founding20`}>
         <span class="br-line"><span class="br-wide">🏁 </span><strong>Founding&nbsp;20</strong> {t("— code")} <span class="fb-code">RACE</span> <span class="br-wide">{t("at checkout = 1 month Pro free, in exchange for honest feedback. 20 seats, then it's gone →")}</span><span class="br-short">{t("= 1 month Pro free →")}</span></span>
@@ -211,17 +226,25 @@ const softwareAppLd = homepage ? {
         <span class="br-line"><span class="br-wide">🤖 {t("n0brains is live on the")} <strong>Coinbase x402 Bazaar</strong> &amp; <strong>agentic.market</strong> — {t("your AI agent can pay-per-call in USDC, no signup →")}</span><span class="br-short">{t("For AI agents: pay per call in USDC →")}</span></span>
       </a>
     </div>
+    )}
 
     <header id="site-header">
       <div class="inner">
         <a href={nav("/home")} class="logo" id="header-logo" aria-label="n0brains home">
           &lt;<span>n0</span>brains /&gt;
         </a>
-        {homepage && (
+        {homepage && !agentLook && (
           <span class="header-hero-text" id="header-hero-text" aria-hidden="true">
             {t("// Every call. On the record.")}
           </span>
         )}
+        {en ? (
+        <nav class="rail rail-en" aria-label="Primary">
+          {EN_NAV.map(([href, label]) => <a href={href} class={isHere(href) ? "active" : ""}>{label}</a>)}
+          <a href="/login" class={navBase.startsWith("/login") ? "active" : ""} data-nav-login data-dash-label="Dashboard">Log in</a>
+          <a href="/signup" class="rail-cta" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a>
+        </nav>
+        ) : (
         <nav class="rail" aria-label="Primary">
           <div class="rail-cluster">
             <span class="rail-label">{t("product")}</span>
@@ -249,6 +272,7 @@ const softwareAppLd = homepage ? {
             <a href="/signup" class="rail-cta" data-nav-cta data-logout-label={t("log out")} data-login-href={nav("/login")}>{t("start free →")}</a>
           </div>
         </nav>
+        )}
         <LangSwitcher variant="header" />
         <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
           <span></span><span></span><span></span>
@@ -258,7 +282,11 @@ const softwareAppLd = homepage ? {
 
     <div id="nav-sheet" class="nav-sheet" hidden>
       <nav aria-label="Mobile">
-        {[
+        {en ? [...EN_NAV, ["/charts", "Charts"], ["/intel", "Market intel"], ["/blog", "Blog"], ["/podcast", "Podcast"]].map(([href, label], i) => (
+          <a href={href} class={`sheet-link ${isHere(href) ? "active" : ""}`}>
+            <span class="sheet-name">{label}</span><span class="sheet-idx">{String(i + 1).padStart(2, "0")}</span>
+          </a>
+        )) : [
           ["/check", "check", "01"],
           ["/docs/", "docs", "02"],
           ["/docs/quickstart", "quickstart", "03"],
@@ -290,10 +318,11 @@ const softwareAppLd = homepage ? {
     {navBase.startsWith("/docs") && !navBase.startsWith("/docs/quickstart") && (
       <DocsSidebar current={navBase} locale={locale} />
     )}
-    <main id="main">
+    <main id="main" class={agentLook ? "ag-main" : undefined}>
       <slot />
     </main>
 
+    {en ? <FooterEn /> : (
     <footer>
       <div class="inner">
         <p>© {year} <a href="https://n0brains.com">n0brains.com</a> — {t("Every call. On the record.")}</p>
@@ -326,6 +355,7 @@ const softwareAppLd = homepage ? {
         </p>
       </div>
     </footer>
+    )}
 
     <script>
       (() => {

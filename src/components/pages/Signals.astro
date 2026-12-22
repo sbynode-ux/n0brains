@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { live } from "../../lib/live.js";
+import { summary, word, when } from "../../lib/proofview.js";
+const f = await live();
+const s = summary(f.types.value);
+const day = when(f.types.at).split(",")[0];
+---
+<BaseLayout look="agent" title="Where can I get crypto signals with a public record? | n0brains" exactTitle="Where can I get crypto signals with a public record? | n0brains" description={`Crypto signals from n0brains: ${s.types} types measured against real prices over 30 days, with the types that fail published next to the ones that pass. Free delayed feed, real time on Pro, or pay per call.`} >
+<div class="ag">
+<div class="top"><div class="wrap two" style="--min:460px;--gap:64px"><div class="col" style="gap:24px"><h1 class="q1">Where can I get crypto signals with a public record?</h1><p class="lead">You can get them on n0brains. {s.types} signal types are measured against real prices over 30 days, and the types that fail are published next to the ones that pass. Reading the delayed feed is free.</p>
+<div class="row"><a href="/proof" class="b1">See the record</a><a href="/agents" class="b2">Get signals in my agent</a></div>
+<span class="m">Updated {day}</span></div>
+<div class="col" style="gap:16px"><h2 class="h3">The public feed, no key needed</h2>
+<pre class="code">GET https://api.n0brains.com/public/feed
+
+&#123;"delayed_seconds": 900, "items": [
+  &#123;"signal_type": "price",
+   "asset": "ETH", "direction": "bearish",
+   "summary": "EXTREME long CROWDING on
+               Binance top traders"&#125;,
+  &#123;"signal_type": "dex_flow",
+   "asset": "XRP", "direction": "bullish",
+   "summary": "XRP DEX shows bullish
+               demand imbalance"&#125;]&#125;</pre><span class="m">Two items from the real feed, 22 Dec 2026, shortened</span></div>
+</div>
+</div>
+<section id="ways" class="sec"><div class="wrap col" style="gap:28px"><h2 class="h2">How can I receive the signals?</h2>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:640px"><thead><tr><th scope="col" style="width:48%">Way</th><th scope="col" style="width:22%">Delay</th><th scope="col" style="width:30%">Price</th></tr>
+</thead><tbody>
+<tr><th scope="row">Public feed on the site</th><td>15 minutes</td><td>Free, no account</td></tr>
+<tr><th scope="row">REST or MCP with a free key</th><td>15 minutes</td><td>Free</td></tr>
+<tr><th scope="row">REST, MCP, WebSocket or webhook on Pro</th><td>None</td><td>$39.99 a month</td></tr>
+<tr><th scope="row">Pay per call with x402</th><td>None</td><td>{f.price("signals")} a call, no account</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section id="fields" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">What is inside a signal?</h2>
+<p class="p">A signal is a dated observation with its evidence. It is not an order to trade.</p>
+</div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:640px"><thead><tr><th scope="col" style="width:30%">Field</th><th scope="col" style="width:70%">What it tells you</th></tr>
+</thead><tbody>
+<tr><th scope="row">Type, asset and direction</th><td>What happened, where, and which way it leans</td></tr>
+<tr><th scope="row">Confidence</th><td>How strong the evidence was, reduced as the signal ages</td></tr>
+<tr><th scope="row">Conviction</th><td>strong, notable, watch or none. Strong is only for types that pass our test</td></tr>
+<tr><th scope="row">Agreement</th><td>How many independent sources saw the same thing</td></tr>
+<tr><th scope="row">Past record</th><td>How this type did before, with the number of cases</td></tr>
+<tr><th scope="row">Time</th><td>When it was seen and how late it reached you</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">How do I know they work?</h2>
+<p class="p">Read the test, not a promise. A type passes only with 30 or more signals, a better result than holding Bitcoin, and a profit of its own, at 95% confidence. On {day}, {word(s.pass)} types passed and {word(s.fail)} did not.</p>
+<div class="row"><a href="/proof" class="b1">Read all {s.types} results</a></div>
+</div>
+<div class="col" style="gap:20px"><h2 class="h2">What should I be careful about?</h2>
+<ul class="list"><li>A pass describes the last 30 days, not the next ones.</li>
+<li>Types move in and out of the passing list.</li>
+<li>The free feed is 15 minutes late. Do not use it for fast trades.</li>
+<li>Trading costs can be larger than a small average gain.</li>
+</ul></div>
+</div>
+</section>
+<section id="others" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">What are the other places to get signals?</h2>
+<p class="p">Each suits a different need. Whichever you use, ask for its full record, including the losses.</p>
+</div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:760px"><thead><tr><th scope="col" style="width:28%">Where</th><th scope="col" style="width:38%">Good for</th><th scope="col" style="width:34%">Check first</th></tr>
+</thead><tbody>
+<tr><th scope="row">n0brains</th><td>Measured signals an agent can read, with the failures shown</td><td>Which types pass today</td></tr>
+<tr><th scope="row">Paid Telegram or Discord groups</th><td>A person’s view and a community</td><td>Whether losing calls stay visible</td></tr>
+<tr><th scope="row">Copy trading on an exchange</th><td>Following a trader automatically</td><td>Drawdown, fees and how long the record is</td></tr>
+<tr><th scope="row">Raw data platforms</th><td>Building your own signals</td><td>The work needed to turn data into a decision</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sec"><div class="wrap two" style="--min:300px;--gap:48px"><h2 class="h2" style="grid-column:1/-1">Related questions</h2>
+<div class="col" style="gap:10px"><h3 class="h3">Are the signals financial advice?</h3><p class="p" style="font-size:16px">No. They are analytical content. The decision stays with you.</p>
+</div>
+<div class="col" style="gap:10px"><h3 class="h3">Can it trade for me?</h3><p class="p" style="font-size:16px">No. n0brains never places an order.</p>
+</div>
+<div class="col" style="gap:10px"><h3 class="h3">Do they cover stocks?</h3><p class="p" style="font-size:16px">Yes, for stocks, metals, indices and commodities that trade on Hyperliquid.</p>
+</div>
+</div>
+</section>
+
+
+
+</div>
+</BaseLayout>

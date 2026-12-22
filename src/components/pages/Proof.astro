@@ -1,4 +1,5 @@
 ---
+import EquityChart from "../EquityChart.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { useTranslations, toLocale, navHref } from "../../i18n/ui";
 
@@ -65,14 +66,6 @@ const jsT = {
   excessCiLow: t("excess CI low"),
   excessCiLowTitle: t("95% confidence lower bound on excess return — the conservative edge"),
   lastUpdated: t("Last updated"),
-  equityUnavailable: t("equity curve unavailable"),
-  allProvenCombined: t("All passing types (combined)"),
-  lines: t("Lines"),
-  provenSignalsOver: t("signals of passing types over"),
-  days: t("days"),
-  index: t("index"),
-  perSignal: t("per signal"),
-  illustrative: t("illustrative, not a live account"),
 };
 ---
 
@@ -201,11 +194,7 @@ const jsT = {
     <p class="proof-sub">
       {t("Does the per-signal edge above actually compound, or is it a few lucky outliers? Below is an illustrative account starting at index 100 that takes")} <strong>{t("every signal of a passing type")}</strong>{t(", one at a time, risking")} <span id="eq-alloc">1%</span> {t("of equity per signal and compounding the realized 24h return — in fire-time order. Fixed fractional size, no leverage, no stacking.")} <strong>{t("Illustrative of edge accumulation on measured returns, not a live-traded or guaranteed account.")}</strong>
     </p>
-    <div id="equity-wrap">
-      <div id="equity-legend" class="equity-legend"></div>
-      <div id="equity-chart" class="equity-chart">{t("loading…")}</div>
-    </div>
-    <p class="meta" id="equity-meta"></p>
+    <EquityChart t={t} />
 
     <h2 class="proof-h2">{t("Every check is logged before the outcome")}</h2>
     <p class="proof-sub">
@@ -613,126 +602,6 @@ const jsT = {
 
   load();
   setInterval(load, 60_000);
-
-  // ── Equity curve (illustrative edge accumulation) ──────────────────
-  const EQUITY_ENDPOINT = "https://api.n0brains.com/proof/equity";
-  const TYPE_COLORS = ["#4ade80", "#60a5fa", "#f59e0b", "#c084fc", "#f472b6"];
-
-  function buildPath(points, x0, y0, w, h, tMin, tMax, eqMin, eqMax) {
-    if (!points.length) return "";
-    const sx = (t) => x0 + ((t - tMin) / (tMax - tMin || 1)) * w;
-    const sy = (e) => y0 + h - ((e - eqMin) / (eqMax - eqMin || 1)) * h;
-    // Downsample to ~300 points so the SVG path stays light.
-    const step = Math.max(1, Math.floor(points.length / 300));
-    let d = "";
-    for (let i = 0; i < points.length; i += step) {
-      const p = points[i];
-      d += (d ? "L" : "M") + sx(p.t).toFixed(1) + "," + sy(p.equity).toFixed(1) + " ";
-    }
-    const last = points[points.length - 1];
-    d += "L" + sx(last.t).toFixed(1) + "," + sy(last.equity).toFixed(1);
-    return d;
-  }
-
-  function renderEquity(d) {
-    const chart = document.getElementById("equity-chart");
-    const legend = document.getElementById("equity-legend");
-    const meta = document.getElementById("equity-meta");
-    const allocEl = document.getElementById("eq-alloc");
-    if (!d || d.error || !d.combined || !d.combined.length) {
-      chart.innerHTML = `<div class='tier-err'>${T.equityUnavailable}</div>`;
-      return;
-    }
-    if (allocEl && d.alloc_frac_per_signal != null) {
-      allocEl.textContent = (d.alloc_frac_per_signal * 100).toFixed(d.alloc_frac_per_signal < 0.01 ? 1 : 0) + "%";
-    }
-
-    const W = 720, H = 300, padL = 48, padR = 16, padT = 16, padB = 28;
-    const w = W - padL - padR, h = H - padT - padB;
-
-    // Series: combined + each proven type. "All proven" gets a bright, thick
-    // white line so it reads as the headline series vs the thinner per-type lines.
-    const COMBINED_COLOR = "#ffffff";
-    const COMBINED_NAME = T.allProvenCombined;
-    const series = [{ name: COMBINED_NAME, points: d.combined, color: COMBINED_COLOR, width: 2.6 }];
-    const types = Object.keys(d.by_type || {});
-    types.forEach((t, i) => {
-      series.push({ name: t, points: d.by_type[t], color: TYPE_COLORS[i % TYPE_COLORS.length], width: 1.6 });
-    });
-
-    let tMin = Infinity, tMax = -Infinity, eqMin = Infinity, eqMax = -Infinity;
-    for (const s of series) for (const p of s.points) {
-      if (p.t < tMin) tMin = p.t; if (p.t > tMax) tMax = p.t;
-      if (p.equity < eqMin) eqMin = p.equity; if (p.equity > eqMax) eqMax = p.equity;
-    }
-    // Pad the y-range a touch and always include the 100 baseline.
-    eqMin = Math.min(eqMin, 100); eqMax = Math.max(eqMax, 100);
-    const yPad = (eqMax - eqMin) * 0.08 || 1; eqMin -= yPad; eqMax += yPad;
-
-    const yBase = padT + h - ((100 - eqMin) / (eqMax - eqMin || 1)) * h;
-    const gridVals = [eqMin, (eqMin + eqMax) / 2, eqMax];
-    let grid = "";
-    for (const gv of gridVals) {
-      const gy = padT + h - ((gv - eqMin) / (eqMax - eqMin || 1)) * h;
-      grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" class="eq-grid"/>`;
-      grid += `<text x="${padL - 6}" y="${(gy + 3).toFixed(1)}" class="eq-axis" text-anchor="end">${gv.toFixed(0)}</text>`;
-    }
-
-    let paths = "";
-    for (const s of series) {
-      const dPath = buildPath(s.points, padL, padT, w, h, tMin, tMax, eqMin, eqMax);
-      paths += `<path d="${dPath}" fill="none" stroke="${s.color}" stroke-width="${s.width}"/>`;
-    }
-
-    chart.innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" class="eq-svg" preserveAspectRatio="xMidYMid meet">
-        ${grid}
-        <line x1="${padL}" y1="${yBase.toFixed(1)}" x2="${W - padR}" y2="${yBase.toFixed(1)}" class="eq-base"/>
-        ${paths}
-      </svg>`;
-
-    // Legend built straight from `series` so colors + labels always match the
-    // chart lines exactly. Swatch is a short line segment (matching the drawn
-    // line), not a square, so "this color = this line" is unambiguous. Each
-    // entry shows the series' final return.
-    const byRet = d.by_type_return_pct || {};
-    const retFor = (s) => s.name === COMBINED_NAME
-      ? d.combined_return_pct
-      : byRet[s.name];
-    legend.innerHTML =
-      `<span class="eq-leg-title">${T.lines}</span>` +
-      series.map((s) => {
-        const r = retFor(s);
-        const rv = (r === null || r === undefined) ? "" :
-          `<b class="${r >= 0 ? "pos" : "neg"}">${pctRaw(r)}</b>`;
-        // Fully inline the swatch styles: this span is injected via innerHTML, so
-        // Astro's SCOPED CSS (.eq-swatch[data-astro-cid-…]) never matches it —
-        // the dimensions/border must live on the element itself, not in <style>.
-        const sw = `display:inline-block;width:14px;height:14px;border-radius:3px;`
-          + `flex:0 0 auto;border:1px solid rgba(255,255,255,0.25);background:${s.color};`;
-        return `<span class="eq-leg-item">` +
-          `<span class="eq-swatch" style="${sw}"></span>` +
-          `<span class="eq-leg-name">${s.name}</span>${rv}</span>`;
-      }).join("");
-
-    if (meta) {
-      meta.textContent =
-        `${d.n_signals} ${T.provenSignalsOver} ${d.window_days} ${T.days} (~${d.signals_per_day}/day) · ` +
-        `${T.index} 100 → ${d.combined_final_index} · ${d.alloc_frac_per_signal != null ? (d.alloc_frac_per_signal * 100).toFixed(d.alloc_frac_per_signal < 0.01 ? 1 : 0) + "% " + T.perSignal : ""} · ` +
-        `${T.illustrative}`;
-    }
-  }
-
-  async function loadEquity() {
-    try {
-      const r = await fetch(EQUITY_ENDPOINT, { cache: "no-store" });
-      renderEquity(await r.json());
-    } catch (e) {
-      renderEquity({ error: String(e) });
-    }
-  }
-  loadEquity();
-  setInterval(loadEquity, 120_000);
 </script>
 
 <style>
@@ -1099,35 +968,6 @@ const jsT = {
   .tier-err { color: #ef4444; font-size: 0.8rem; }
 
   /* Equity curve */
-  #equity-wrap {
-    border: 1px solid var(--border); border-radius: 6px;
-    padding: 1rem 1.1rem 0.6rem; background: rgba(255,255,255,0.02);
-    margin-top: 1rem;
-  }
-  .equity-chart { width: 100%; }
-  /* SVG injected via chart.innerHTML -> :global (scoped selectors miss it). */
-  :global(.eq-svg) { width: 100%; height: auto; display: block; }
-  :global(.eq-grid) { stroke: var(--border); stroke-width: 1; opacity: 0.35; }
-  :global(.eq-base) { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.6; }
-  :global(.eq-axis) { fill: var(--text-muted); font-family: var(--font-mono); font-size: 10px; }
-  .equity-legend {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
-    font-family: var(--font-mono); font-size: 0.82rem;
-    margin-bottom: 0.9rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border);
-  }
-  /* These elements are injected via innerHTML at runtime, so they must be
-     styled with :global() — Astro's default scoped selectors (which add a
-     data-astro-cid attribute) never match JS-created nodes. Swatch size/color
-     is also inlined in the JS as a belt-and-suspenders. */
-  :global(.eq-leg-title) { color: var(--text-muted); text-transform: uppercase;
-    font-size: 0.7rem; letter-spacing: 0.06em; margin-right: 2px; }
-  :global(.eq-leg-item) { display: inline-flex; align-items: center; gap: 7px; }
-  :global(.eq-swatch) { width: 14px; height: 14px; border-radius: 3px;
-    display: inline-block; flex: 0 0 auto; border: 1px solid rgba(255,255,255,0.25); }
-  :global(.eq-leg-name) { color: var(--text); }
-  :global(.equity-legend b) { font-weight: 600; }
-  :global(.equity-legend .pos) { color: #4ade80; }
-  :global(.equity-legend .neg) { color: #ef4444; }
 
   /* Conversion */
   .proof-cta {

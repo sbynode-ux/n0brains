@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { live } from '../../lib/live.js';
+import { FREE_TOOLS } from '../../data/tools.js';
+const tools = (await live()).tools.value.length;
+const free = FREE_TOOLS.length;
 const title = "MCP Server — n0brains";
 const claudeDesktopConfig = JSON.stringify({
   mcpServers: {
@@ -11,7 +15,7 @@ const claudeDesktopConfig = JSON.stringify({
 }, null, 2);
 ---
 
-<BaseLayout title={title} description="n0brains MCP server for Claude Desktop, Cursor, Cline, Continue. 52 tools with a built-in agent playbook. Free tier: 20 tools including check_trade and the full proof board. Listed on the official MCP Registry as com.n0brains/mcp.">
+<BaseLayout title={title} description={`n0brains MCP server for Claude Desktop, Cursor, Cline, Continue. ${tools} tools with a built-in agent playbook. Free tier: ${free} tools including check_trade and the full proof board. Listed on the official MCP Registry as com.n0brains/mcp.`}>
   <main class="docs-page">
     <h1>MCP Server</h1>
     <p class="lead">
@@ -21,11 +25,11 @@ const claudeDesktopConfig = JSON.stringify({
     </p>
 
     <div class="card">
-      <strong>Free tier works here.</strong> Any valid API key can call 20 tools —
+      <strong>Free tier works here.</strong> Any valid API key can call {free} tools —
       including <code>check_trade</code> (3/day), the full <code>get_proof</code>
       board with swing horizons, real long/short positioning, delayed signals,
       levels, regime, and your own check history with resolved outcomes.
-      Pro unlocks all 52 tools in real time plus the private trade journal.
+      Pro unlocks all {tools} tools in real time plus the private trade journal.
       <a href="/signup">Get a free key →</a> · Listed on the official
       <a href="https://registry.modelcontextprotocol.io/v0/servers?search=n0brains">MCP Registry</a>
       as <code>com.n0brains/mcp</code>.
@@ -68,7 +72,7 @@ Authorization: Bearer &lt;your_api_key&gt;
 Content-Type: application/json</code></pre>
 
     <p>Get your API key when you <a href="/signup">sign up</a> — it is shown once,
-    so copy it then. Free keys call the 20 free tools; a Pro-only tool called
+    so copy it then. Free keys call the {free} free tools; a Pro-only tool called
     with a free key returns JSON-RPC error <code>-32001</code> whose
     <code>error.data.free_tools</code> lists everything that works on your tier.</p>
 
@@ -87,7 +91,7 @@ Content-Type: application/json</code></pre>
     <p>Both honor the same <code>mcpServers</code> shape as Claude Desktop.
     Add the block to their respective config files.</p>
 
-    <h2>Tools — 52, grouped the way the playbook routes them</h2>
+    <h2>Tools — {tools}, grouped the way the playbook routes them</h2>
 
     <h3>Decide</h3>
     <table>
@@ -123,6 +127,7 @@ Content-Type: application/json</code></pre>
       <thead><tr><th>Name</th><th>Tier</th><th>What it answers</th></tr></thead>
       <tbody>
         <tr><td><code>get_market_regime</code></td><td>Free</td><td>Do conditions favor risk right now?</td></tr>
+        <tr><td><code>get_trend_reading</code></td><td>Free</td><td>The daily trend reading for BTC, ETH and SOL, with its forward record.</td></tr>
         <tr><td><code>get_macro</code></td><td>Free</td><td>Macro regime + BTC/ETH bias with reasons and invalidation.</td></tr>
         <tr><td><code>get_liquidity_map</code></td><td>Pro</td><td>Fed net liquidity, stablecoin dry-powder, OI, taker flow.</td></tr>
         <tr><td><code>get_cross_asset_flows</code></td><td>Pro</td><td>Where funds are going — crypto vs tradfi, ETF/COT/13F posture.</td></tr>
@@ -181,7 +186,7 @@ Content-Type: application/json</code></pre>
 
     <h3>Utility</h3>
     <p><code>get_playbook</code> (the routing guide) ·
-    <code>get_checkable_assets</code> (the 250+ asset universe check_trade can
+    <code>get_checkable_assets</code> (the full asset universe check_trade can
     price — crypto plus tokenized stocks, metals and indices) ·
     <code>get_usage</code> (your call budget) · <code>health</code> — all free.</p>
 

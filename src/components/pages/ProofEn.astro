@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { live } from "../../lib/live.js";
+import EquityChart from "../EquityChart.astro";
+import { summary, fullRows, word, cap, when } from "../../lib/proofview.js";
+const f = await live();
+const s = summary(f.types.value);
+---
+<BaseLayout look="agent" title="Do n0brains signals have a public track record? Every type, failures included" exactTitle="Do n0brains signals have a public track record? Every type, failures included" description={`${s.signals.toLocaleString("en-US")} signals of ${s.types} types measured against real prices over 30 days. ${cap(word(s.pass))} types pass, ${word(s.fail)} do not, and all are listed.`} ogImage="/og-proof.png">
+<div class="ag">
+<div class="top"><div class="wrap two" style="--min:460px;--gap:64px;align-items:end">
+<h1 class="h1">Every call. <span class="green" style="display:block">On the record.</span></h1>
+<div class="col" style="gap:20px"><h2 class="h3" style="font-size:22px">Do n0brains signals have a public track record?</h2>
+<p class="lead">Yes. <span id="rec-signals">{s.signals.toLocaleString("en-US")}</span> signals of <span id="rec-types">{s.types}</span> types were measured against real prices in the last 30 days. <span id="rec-pass">{cap(word(s.pass))}</span> types pass our test. <span id="rec-fail">{cap(word(s.fail))}</span> do not, and all of them are listed here. A pass describes those 30 days. It is not a promise about the next ones.</p>
+<div class="row"><a href="https://api.n0brains.com/proof" class="b2">Read it as JSON</a><span class="m" id="rec-at">{when(s.at)}</span></div>
+</div>
+</div>
+</div>
+<section class="wrap" style="padding-bottom:clamp(52px,6vw,88px)"><div class="scroll" tabindex="0"><table class="t" style="--mw:980px"><thead><tr><th scope="col" style="width:22%">Signal type</th><th scope="col" class="n" style="width:9%">Signals</th><th scope="col" class="wr" style="width:27%">Win rate (line marks 50%)</th><th scope="col" class="n" style="width:12%">Average after cost</th><th scope="col" class="n" style="width:12%">vs BTC</th><th scope="col" style="width:18%;padding-left:32px">Status</th></tr>
+</thead><tbody id="rec-rows" set:html={fullRows(f.types.value)} /></table></div>
+<p class="p" style="font-size:15px;padding-top:18px">Average is the mean move of the trade itself after an assumed 0.13% trading cost. vs BTC is the mean move minus holding BTC over the same hours. A row with a direction, such as “bearish”, shows that direction alone, because only that side passes. Seven-day results overlap in time, so those rows hold fewer independent cases than their count suggests.</p>
+</section>
+<section class="sec"><div class="wrap two" style="--min:300px;--gap:48px"><h2 class="h2" style="grid-column:1/-1">How is a signal type judged?</h2>
+<div class="col" style="gap:10px"><h3 class="h3">Enough signals</h3><p class="p" style="font-size:16px">At least 30 measured signals, judged for each direction on its own.</p>
+</div>
+<div class="col" style="gap:10px"><h3 class="h3">Better than Bitcoin, and profitable</h3><p class="p" style="font-size:16px">It must beat holding BTC over the same window and make money on its own.</p>
+</div>
+<div class="col" style="gap:10px"><h3 class="h3">Bigger than the cost</h3><p class="p" style="font-size:16px">A call is downgraded when the expected move is too small to cover trading cost.</p>
+</div>
+</div>
+</section>
+<section class="sec"><div class="wrap col" style="gap:24px"><div class="two"><h2 class="h2">Does the result add up over time?</h2>
+<p class="p">An illustration, not an account. Each line starts at 100 and takes every signal of its type with a fixed <span id="eq-alloc">1%</span> of equity, before trading cost and without leverage. The white line takes them all together, and its result is written under the chart. The types come from a wider list than the table above, in both directions and over the whole history, so some of them do not pass today.</p></div>
+<EquityChart t={(x) => x} /></div></section>
+<section class="sec"><div class="wrap two"><h2 class="h2">Are the trade checks measured too?</h2>
+<p class="p">Every <a href="/check">trade check</a> is logged the moment it is made and compared with real prices at the end of its horizon. How checks turned out will be published here only after that measure clears our weekly verification on consecutive weeks. Until then we make no claim about how checks perform.</p></div></section>
+<section class="sec"><div class="wrap two" style="--min:420px;--gap:56px"><h2 class="h2">What does this record not show?</h2>
+<ul class="list"><li>It covers a rolling 30 days, not a full market cycle.</li>
+<li>It is not the result of a real account.</li>
+<li>Trade check results are not published yet. They appear only after they clear the same bar.</li>
+<li>Past results do not guarantee future results.</li>
+</ul></div>
+</section>
+
+
+
+<script>
+  import { fullRows, summary, word, cap, when } from "../../lib/proofview.js";
+  import { isTypes } from "../../lib/recordshape.js";
+  // The numbers above were written at build time. Newer ones replace them when they arrive and look right.
+  const set = (id: string, v: string) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  async function refresh() {
+    try {
+      const { types } = await (await fetch("https://api.n0brains.com/proof", { cache: "no-store" })).json();
+      if (!isTypes(types)) return;
+      const s = summary(types);
+      document.getElementById("rec-rows")!.innerHTML = fullRows(types);
+      set("rec-signals", s.signals.toLocaleString("en-US")); set("rec-types", String(s.types));
+      set("rec-pass", cap(word(s.pass))); set("rec-fail", cap(word(s.fail))); set("rec-at", when(s.at));
+    } catch { /* keep the build's numbers, which carry their own time */ }
+  }
+  refresh();
+  setInterval(refresh, 60_000);
+</script>
+</div>
+</BaseLayout>

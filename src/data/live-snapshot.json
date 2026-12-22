@@ -1,0 +1,398 @@
+{
+ "at": 1797967279,
+ "assets": 407,
+ "types": [
+  {
+   "signal_type": "whale_position",
+   "n": 1315,
+   "win_rate": 0.5255,
+   "avg_net_pct": 0.1796,
+   "excess_pct": 0.9802,
+   "horizon": "24h",
+   "proven_horizon": "24h",
+   "proven_horizons": [
+    "24h"
+   ],
+   "tradeable": true,
+   "updated_at": 1797967028,
+   "swing_stats": {
+    "direction": "bearish",
+    "horizon": "7d",
+    "n": 361,
+    "win_rate": 0.6704,
+    "avg_net_pct": 4.6446,
+    "excess_pct": 14.8732
+   }
+  },
+  {
+   "signal_type": "price",
+   "n": 1116,
+   "win_rate": 0.4982,
+   "avg_net_pct": 0.0161,
+   "excess_pct": 0.9396,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [
+    "4h",
+    "24h"
+   ],
+   "tradeable": true,
+   "updated_at": 1797967028,
+   "swing_stats": {
+    "direction": "bearish",
+    "horizon": "7d",
+    "n": 569,
+    "win_rate": 0.7118,
+    "avg_net_pct": 5.6623,
+    "excess_pct": 12.5854
+   }
+  },
+  {
+   "signal_type": "ofi_flow",
+   "n": 466,
+   "win_rate": 0.5279,
+   "avg_net_pct": 0.2218,
+   "excess_pct": 1.3855,
+   "horizon": "24h",
+   "proven_horizon": "24h",
+   "proven_horizons": [
+    "24h"
+   ],
+   "tradeable": true,
+   "updated_at": 1797967028,
+   "swing_stats": {
+    "direction": "bearish",
+    "horizon": "7d",
+    "n": 247,
+    "win_rate": 0.6842,
+    "avg_net_pct": 4.7637,
+    "excess_pct": 11.034
+   }
+  },
+  {
+   "signal_type": "whale_pos_follow",
+   "n": 1480,
+   "win_rate": 0.4682,
+   "avg_net_pct": -0.5024,
+   "excess_pct": 0.3855,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028,
+   "swing_stats": {
+    "direction": "bearish",
+    "horizon": "7d",
+    "n": 1128,
+    "win_rate": 0.656,
+    "avg_net_pct": 3.5897,
+    "excess_pct": 9.7016
+   }
+  },
+  {
+   "signal_type": "sentiment",
+   "n": 412,
+   "win_rate": 0.5291,
+   "avg_net_pct": 0.5161,
+   "excess_pct": 1.554,
+   "horizon": "24h",
+   "proven_horizon": "24h",
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "deleverage",
+   "n": 364,
+   "win_rate": 0.4423,
+   "avg_net_pct": -0.4956,
+   "excess_pct": 0.7602,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "options_flow",
+   "n": 362,
+   "win_rate": 0.4613,
+   "avg_net_pct": -0.5948,
+   "excess_pct": 0.3648,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "whale_fade",
+   "n": 345,
+   "win_rate": 0.4232,
+   "avg_net_pct": -0.7389,
+   "excess_pct": 0.3744,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "whale",
+   "n": 284,
+   "win_rate": 0.5141,
+   "avg_net_pct": -0.326,
+   "excess_pct": 0.7571,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028,
+   "swing_stats": {
+    "direction": "bearish",
+    "horizon": "7d",
+    "n": 191,
+    "win_rate": 0.6911,
+    "avg_net_pct": 4.6458,
+    "excess_pct": 10.7398
+   }
+  },
+  {
+   "signal_type": "macro",
+   "n": 281,
+   "win_rate": 0.4626,
+   "avg_net_pct": -0.3564,
+   "excess_pct": 0.7116,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "research",
+   "n": 257,
+   "win_rate": 0.4553,
+   "avg_net_pct": -0.6132,
+   "excess_pct": 0.9039,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "hack",
+   "n": 240,
+   "win_rate": 0.5208,
+   "avg_net_pct": 0.2796,
+   "excess_pct": 1.1024,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "funding",
+   "n": 168,
+   "win_rate": 0.5893,
+   "avg_net_pct": 0.696,
+   "excess_pct": 1.1837,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "dex_flow",
+   "n": 146,
+   "win_rate": 0.4384,
+   "avg_net_pct": -0.8016,
+   "excess_pct": 0.1315,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "regulatory",
+   "n": 112,
+   "win_rate": 0.4911,
+   "avg_net_pct": 0.7247,
+   "excess_pct": 2.0065,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "liquidation",
+   "n": 83,
+   "win_rate": 0.6024,
+   "avg_net_pct": 0.9723,
+   "excess_pct": 2.2177,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "other",
+   "n": 62,
+   "win_rate": 0.3871,
+   "avg_net_pct": -0.0687,
+   "excess_pct": 1.1036,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  },
+  {
+   "signal_type": "unlock",
+   "n": 10,
+   "win_rate": 0.3,
+   "avg_net_pct": -1.6743,
+   "excess_pct": 0.3521,
+   "horizon": "24h",
+   "proven_horizon": null,
+   "proven_horizons": [],
+   "tradeable": false,
+   "updated_at": 1797967028
+  }
+ ],
+ "prices": [
+  {
+   "path": "/x402/signals",
+   "price": "$0.005"
+  },
+  {
+   "path": "/x402/rotation",
+   "price": "$0.002"
+  },
+  {
+   "path": "/x402/correlation/{coin}",
+   "price": "$0.005"
+  },
+  {
+   "path": "/x402/liquidation-map/{coin}",
+   "price": "$0.005"
+  },
+  {
+   "path": "/x402/levels/{coin}",
+   "price": "$0.002"
+  },
+  {
+   "path": "/x402/macro",
+   "price": "$0.002"
+  },
+  {
+   "path": "/x402/regime",
+   "price": "$0.005"
+  },
+  {
+   "path": "/x402/liquidity",
+   "price": "$0.005"
+  },
+  {
+   "path": "/x402/flows",
+   "price": "$0.005"
+  },
+  {
+   "path": "/x402/market-map",
+   "price": "$0.01"
+  },
+  {
+   "path": "/x402/discovery",
+   "price": "$0.02"
+  },
+  {
+   "path": "/x402/plan/{coin}",
+   "price": "$0.01"
+  },
+  {
+   "path": "/x402/rank",
+   "price": "$0.015"
+  },
+  {
+   "path": "/x402/calendar",
+   "price": "$0.002"
+  },
+  {
+   "path": "/x402/analogs",
+   "price": "$0.01"
+  },
+  {
+   "path": "/x402/event-outlook",
+   "price": "$0.005"
+  },
+  {
+   "path": "/x402/positioning/{coin}",
+   "price": "$0.01"
+  },
+  {
+   "path": "/x402/check",
+   "price": "$0.05"
+  }
+ ],
+ "tools": [
+  "list_signals",
+  "get_signal",
+  "get_signals_since",
+  "get_signal_with_context",
+  "find_similar_signals",
+  "get_price",
+  "get_prices",
+  "get_levels",
+  "get_macro",
+  "get_macro_aligned_signals",
+  "get_performance",
+  "get_market_opens",
+  "get_actionable_signals",
+  "get_anti_predictive_cells",
+  "health",
+  "get_usage",
+  "get_liquidation_map",
+  "get_correlation",
+  "get_rotation",
+  "get_options",
+  "get_sentiment",
+  "get_mindshare",
+  "get_mindshare_coin",
+  "get_state",
+  "get_state_brief",
+  "get_indicators",
+  "get_trade_plan",
+  "rank_trades",
+  "get_market_regime",
+  "get_trend_reading",
+  "get_liquidity_map",
+  "get_cross_asset_flows",
+  "get_discovery",
+  "get_economic_calendar",
+  "get_asset_class_proof",
+  "get_proof",
+  "get_market_analogs",
+  "get_event_outlook",
+  "get_positioning",
+  "get_long_short",
+  "check_trade",
+  "get_check_history",
+  "get_checkable_assets",
+  "log_trade",
+  "close_trade",
+  "amend_trade",
+  "void_trade",
+  "get_journal",
+  "get_playbook",
+  "get_market_brief",
+  "get_trust",
+  "get_manipulation",
+  "get_narrative"
+ ]
+}
