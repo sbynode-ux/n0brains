@@ -1,19 +1,20 @@
 ---
 title: "I Searched \"Automated Trader.\" 77 Seconds Later, a Fake Claude Setup Page Was Reaching for My Wallet."
-description: "A YouTube description link led to a page that AES-encrypts its own payload so no scanner can read it. Here is the file, the decryption, and the three checks that proved we were clean."
-pubDate: 2026-08-13
+description: "A YouTube description link led to a page that AES-encrypts its own payload, so a tool that only reads the file sees a spinner. Here is the file, the decryption, and the three checks we ran on our own machine."
+pubDate: 2026-12-23
 keywords: ["crypto security", "wallet phishing", "AI agents", "malware analysis", "Phantom wallet", "MetaMask"]
 ---
 
 Not a hypothetical. Not a report we read somewhere. This happened on our own
 machine on 2026-08-13, and the browser history has the receipts down to the
-second.
+second. When we checked again on 2026-12-23, the file was gone: the address now
+answers 404. The method will be reused, so here is how it worked.
 
 ```
 02:15:28  YouTube search: "automated trader"
 02:15:56  open video: "AI Trading: I Built an Automated Trading Bot with Claude AI (Live Results)"
 02:16:45  click the link in the description
-          -> storage.googleapis.com/danieltaylor/work.guide
+          -> a file named work.guide in a public storage.googleapis.com bucket
 ```
 
 Seventy-seven seconds from an ordinary search to a page whose entire job was to
@@ -24,14 +25,14 @@ rendered a spinner in Anthropic's brand orange and said:
 
 There is no verification. There is no redirect. That screen is the whole disguise.
 
-## The part that should worry you: nothing could see it
+## The part that should worry you: our own tool did not see it
 
 We fetched the URL through an automated tool first. The tool reported a security
 check page. That is all it could report — and that is the design.
 
 The file is 1.5 MB of HTML wearing a `.guide` extension, served as `text/html`
 from a public Google Cloud Storage bucket. Free hosting, a trusted domain, an
-extension no scanner has a rule for.
+extension that says nothing about what it is.
 
 Inside is exactly one `<script>`, and here is its final line, deobfuscated down to
 the shape that matters:
@@ -45,13 +46,13 @@ eval(new TextDecoder().decode(plain))
 The page **is** the ciphertext. The key and IV ride along with it. Nothing
 decrypts until a real browser executes it.
 
-So a URL scanner sees a spinner. A link preview sees a spinner. A crawler sees a
-spinner. A security vendor pulling the page sees a spinner. The malicious code
-exists only in the seconds after a human's browser runs it, and never lands on
-disk in a form anything scans.
+So any tool that reads the page without running it sees a spinner: a link preview,
+a simple crawler, our own fetch tool. The malicious code exists in readable form
+only after a browser runs the page. A scanner that runs pages in a sandbox can see
+more; we did not test any.
 
 That is not clever new cryptography. It is the ordinary WebCrypto API present in
-every browser, used to make a payload invisible to everything except the victim.
+every browser, used to hide a payload from tools that only read files.
 
 ## What was inside
 
@@ -86,10 +87,10 @@ saying "AI Agent Setup Guide" in Anthropic's colors.
 
 If you build agents and you hold keys on the same machine, that is you. It was us.
 
-## How we proved we were clean
+## How we checked our own machine
 
-Opening the page does not move funds. It cannot. A wallet does not auto-connect,
-and no transfer happens without an approval click or a typed seed phrase. But
+A page like this normally needs you to act: approve something in the wallet, or
+type a seed phrase. Opening it is not supposed to be enough. But
 "probably fine" is not an answer when the downside is your keys, so we checked.
 The method is reusable, so here it is in full.
 
@@ -101,7 +102,7 @@ FROM moz_historyvisits v JOIN moz_places p ON p.id = v.place_id
 WHERE p.url LIKE '%storage.googleapis.com%';
 ```
 
-One visit. Zero navigations after it. The flow never advanced past the spinner.
+One visit. Zero navigations after it. We found no sign that the flow advanced past the spinner.
 
 **2. Wallet extension storage — was a connection ever granted?**
 
@@ -109,8 +110,8 @@ Wallets keep a list of sites you approved. Grep the extension's IndexedDB for th
 lure's origin. No match.
 
 **A no-match proves nothing until you prove the grep works.** So we ran a positive
-control: grep the same database for origins we *had* connected. It returned a real
-dApp we use. The instrument reads plaintext origins, the instrument found real
+control: grep the same database for an origin we *had* connected. It was found.
+The instrument reads plaintext origins, the instrument found real
 ones, and the instrument does not find the lure. Now the absence is evidence.
 
 Skip this step and a typo, a wrong path, or an encrypted store hands you a
@@ -125,11 +126,11 @@ signed transfer. Enumerate every token account and read the delegate field:
 getTokenAccountsByOwner(<wallet>, {programId: <Token / Token-2022>}, {encoding:"jsonParsed"})
 ```
 
-Roughly 160 token accounts. `DELEGATE: none` on every one. Last transaction 51
-days old. Nothing signed, nothing approved, nothing moved.
+Every account answered `DELEGATE: none`, and there was no new transaction. Nothing
+signed, nothing approved, nothing moved.
 
-Total damage: one localStorage key, `__lid=cmsr6qazxcs32bsb7` — a campaign
-tracking ID. They logged an impression. That is all they got.
+The only trace we found: one localStorage key, `__lid`, which looks like a campaign
+tracking ID.
 
 ## Do this now
 
@@ -154,23 +155,21 @@ attack flow is reconstructed from decrypted strings, not watched running. We did
 not identify the command-and-control endpoint, we did not confirm which fake
 screen a given OS and wallet combination receives, and we are not naming an actor.
 We verified the video's title and the link in its description, and nothing about
-who runs the channel.
+who runs the channel. The bucket name below is part of the address. It says nothing
+about any person of that name.
 
-Both artifacts are reported: the object to Google Cloud abuse, the video to
-YouTube.
+We reported both: the file to Google Cloud abuse, the video to YouTube.
 
 ## Indicators
 
 ```
-url      https://storage.googleapis.com/danieltaylor/work.guide
-bucket   danieltaylor           object: work.guide
+url      hxxps://storage.googleapis[.]com/danieltaylor/work.guide   (404 on 2026-12-23)
 md5      dbca0068efdf5019e8dcc86e9debaed7
 size     1508392 bytes          content-type: text/html; charset=utf-8
 uploaded 2026-08-08 18:51:30 UTC
 title    "AI Agent Setup Guide"
 tech     obfuscator.io -> AES-CBC via crypto.subtle -> eval; 2nd layer 845075 bytes
-ls key   __lid = cmsr6qazxcs32bsb7
-source   YouTube video id 1DPogwDq_C4, link in description
+ls key   __lid
 ```
 
 The bait works because the search was real, the interest was real, and the page
