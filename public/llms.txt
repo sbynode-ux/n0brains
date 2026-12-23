@@ -82,7 +82,6 @@ Skill file: https://n0brains.com/openclaw/n0brains-signals.md
 ## Links
 
 - Homepage: https://n0brains.com
-- Short introduction in Portuguese: https://n0brains.com/pt/ · Spanish: https://n0brains.com/es/ · Turkish: https://n0brains.com/tr/ · Traditional Chinese: https://n0brains.com/zh-hant/ (tools and docs are in English)
 - Proof (live audited win-rate): https://n0brains.com/proof
 - Live charts: https://n0brains.com/charts
 - API docs: https://n0brains.com/docs/

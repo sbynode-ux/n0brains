@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import { redirects } from "./src/i18n/entry/index.js";
+import { redirects } from "./src/lib/oldlanguages.js";
 
 const OLD = new Set(redirects().map((r) => `https://n0brains.com/${r.from}/`));
 

@@ -1,6 +1,0 @@
----
-import Entry from "../../components/pages/Entry.astro";
-import { ENTRIES } from "../../i18n/entry/index.js";
-export const getStaticPaths = () => ENTRIES.map((w) => ({ params: { entry: w.slug }, props: { slug: w.slug } }));
----
-<Entry w={ENTRIES.find((w) => w.slug === Astro.props.slug)} />

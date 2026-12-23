@@ -20,10 +20,6 @@ main.ag-main { max-width: none; padding: 0; animation-name: agIn; }
 .ag .h1 { font-size: clamp(54px, 8vw, 112px); line-height: .9; }
 .ag .q1 { font-size: clamp(46px, 5.4vw, 76px); line-height: .95; }
 .ag .h2 { font-size: clamp(36px, 4.2vw, 56px); line-height: 1; }
-/* Chinese has no letters in the display font: its headings use the body font, bold, smaller, broken only where the text allows. */
-:lang(zh-Hant) .ag :is(h1, h2) { font-weight: 700; line-height: 1.2; word-break: keep-all; }
-:lang(zh-Hant) .ag .h1 { font-size: clamp(42px, 6vw, 84px); }
-:lang(zh-Hant) .ag .h2 { font-size: clamp(28px, 3.2vw, 42px); }
 .ag .h3 { font-family: var(--font-body); font-weight: 700; font-size: 20px; line-height: 1.35; color: #f2f5f3; text-wrap: pretty; letter-spacing: 0; text-transform: none; }
 .ag .p { font-size: 17px; color: #c6cec9; max-width: 66ch; text-wrap: pretty; }
 .ag .lead { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: #e6ebe8; max-width: 60ch; text-wrap: pretty; }
@@ -65,6 +61,13 @@ main.ag-main { max-width: none; padding: 0; animation-name: agIn; }
 .ag .hero-ag .bg { position: absolute; top: 0; right: 0; width: max(74%, min(100%, 900px)); height: 100%; object-fit: cover; object-position: 50% 45%; }
 .ag .hero-ag .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #03050a 26%, #03050ab8 44%, #03050a00 66%), linear-gradient(0deg, #03050a 0%, #03050a00 26%), linear-gradient(180deg, #03050ab0 0%, #03050a00 20%); }
 .ag .hero-ag .wrap { position: relative; padding-block: clamp(48px, 6vw, 84px) clamp(56px, 7vw, 100px); display: flex; flex-direction: column; gap: 26px; }
+/* One line in several languages, in turn, in the same place. Hovering holds it; without motion they stand as a list. */
+.ag .ask-lines { display: grid; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.35; font-weight: 700; color: #4dff8f; }
+.ag .ask-lines p { grid-area: 1 / 1; margin: 0; opacity: 0; animation: ask-line 17.5s calc(var(--i) * 3.5s) infinite backwards; }
+.ag .ask-lines:hover p { animation-play-state: paused; }
+.ag .ask-any { margin: 0; font-size: 16px; color: #c6cec9; }
+@keyframes ask-line { 0% { opacity: 0; transform: translateY(8px); } 3%, 18% { opacity: 1; transform: none; } 20%, 100% { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .ag .ask-lines { gap: 4px; font-size: 17px; } .ag .ask-lines p { grid-area: auto; opacity: 1; animation: none; } }
 .ag .top { padding-block: clamp(44px, 5vw, 72px); }
 
 /* The one loud block on the site: it is for the agent. */

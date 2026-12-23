@@ -3,11 +3,9 @@ import PageMark from "../components/PageMark.astro";
 import "../styles/global.css";
 import "../styles/agent.css";
 import DocsSidebar from "../components/DocsSidebar.astro";
-import LangSwitcher from "../components/LangSwitcher.astro";
 import AgentLine from "../components/AgentLine.astro";
 import FooterEn from "../components/FooterEn.astro";
 import { useTranslations, navHref } from "../i18n/ui";
-import { LANGS, hrefOf } from "../i18n/entry/index.js";
 
 export interface Props {
   title: string;
@@ -22,8 +20,6 @@ export interface Props {
   look?: "classic" | "agent";
   /** The whole <title>, for pages named by the question they answer. */
   exactTitle?: string;
-  /** The words of a language entry page (src/i18n/entry). Without it the page is English. */
-  entry?: any;
 }
 
 const {
@@ -37,7 +33,6 @@ const {
   keywords = [],
   look = "classic",
   exactTitle,
-  entry,
 } = Astro.props;
 
 const url        = canonicalURL ?? Astro.url;
@@ -48,8 +43,6 @@ const siteUrl    = "https://n0brains.com";
 const navBase      = navPath;
 const t            = useTranslations("en");
 const nav          = (p: string) => navHref(p);
-// The English home and the entry pages are the same page in different languages.
-const hasLanguages = homepage || Boolean(entry);
 const agentLook  = look === "agent";
 const fullTitle  = exactTitle ? exactTitle : homepage ? "n0brains — Check the trade before you take it" : `${title} — n0brains`;
 const absoluteOg = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
@@ -125,7 +118,7 @@ const softwareAppLd = homepage ? {
 ---
 
 <!doctype html>
-<html lang={entry?.lang ?? "en"}>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -136,8 +129,6 @@ const softwareAppLd = homepage ? {
     {noIndex && <meta name="robots" content="noindex,nofollow" />}
 
     <link rel="canonical" href={url} />
-    {hasLanguages && LANGS.map((l) => <link rel="alternate" hreflang={l.lang} href={`${siteUrl}${hrefOf(l)}`} />)}
-    {hasLanguages && <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- The same content as plain text and as tools, for an agent that reads the page head. -->
     <link rel="alternate" type="text/markdown" title="n0brains for AI agents" href="/agents.md" />
@@ -207,7 +198,7 @@ const softwareAppLd = homepage ? {
     </script>
   </head>
   <body class={agentLook ? "ag-page" : undefined}>
-    <a href="#main" class="skip-link">{entry?.skip ?? "Skip to content"}</a>
+    <a href="#main" class="skip-link">Skip to content</a>
     <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Rotating announcement bar: alternates the Founding-20 promo and the
@@ -228,7 +219,7 @@ const softwareAppLd = homepage ? {
 
     <header id="site-header">
       <div class="inner">
-        <a href={entry ? hrefOf(entry) : "/"} class="logo" id="header-logo" aria-label={entry?.home ?? "n0brains home"}>
+        <a href="/" class="logo" id="header-logo" aria-label="n0brains home">
           &lt;<span>n0</span>brains /&gt;
         </a>
         {homepage && !agentLook && (
@@ -236,23 +227,14 @@ const softwareAppLd = homepage ? {
             {t("// Every call. On the record.")}
           </span>
         )}
-        {entry ? (
-        <nav class="rail rail-en" aria-label={entry.menu}>
-          {entry.nav.map(([href, label]: string[]) => <a href={href}>{label}</a>)}
-          <a href="/login" data-nav-login data-dash-label={entry.dashboard}>{entry.login}</a>
-          <a href="/signup" class="rail-cta" data-nav-cta data-logout-label={entry.logout} data-login-href="/login">{entry.start}</a>
-        </nav>
-        ) : (
         <nav class="rail rail-en" aria-label="Primary">
           {EN_NAV.map(([href, label]) => <a href={href} class={isHere(href) ? "active" : ""}>{label}</a>)}
           <a href="/pro" class:list={["rail-pro", { active: isPro }]}>Pro</a>
           <a href="/login" class={navBase.startsWith("/login") ? "active" : ""} data-nav-login data-dash-label="Dashboard">Log in</a>
           <a href="/signup" class="rail-cta" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a>
         </nav>
-        )}
-        {!entry && <a href="/pro" class="head-pro">Pro</a>}
-        <LangSwitcher variant="header" entry={entry} />
-        <button id="nav-burger" class="nav-burger" aria-label={entry?.menu ?? "Open menu"} aria-expanded="false" aria-controls="nav-sheet">
+        <a href="/pro" class="head-pro">Pro</a>
+        <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -260,17 +242,17 @@ const softwareAppLd = homepage ? {
 
     <div id="nav-sheet" class="nav-sheet" hidden>
       <nav aria-label="Mobile">
-        {!entry && <a href="/pro" class:list={["sheet-link", "sheet-pro", { active: isPro }]}><span class="sheet-name">Pro</span><span class="sheet-idx">$</span></a>}
-        {(entry ? entry.nav : [...EN_NAV, ["/charts", "Charts"], ["/intel", "Market intel"], ["/blog", "Blog"], ["/podcast", "Podcast"]]).map(([href, label], i) => (
+        <a href="/pro" class:list={["sheet-link", "sheet-pro", { active: isPro }]}><span class="sheet-name">Pro</span><span class="sheet-idx">$</span></a>
+        {[...EN_NAV, ["/charts", "Charts"], ["/intel", "Market intel"], ["/blog", "Blog"], ["/podcast", "Podcast"]].map(([href, label], i) => (
           <a href={href} class={`sheet-link ${isHere(href) ? "active" : ""}`}>
             <span class="sheet-name">{label}</span><span class="sheet-idx">{String(i + 1).padStart(2, "0")}</span>
           </a>
         ))}
         <div class="sheet-actions">
-          <a href="/login" class="sheet-btn sheet-btn-ghost" data-nav-login data-dash-label={entry?.dashboard ?? "dashboard"}>{entry?.login ?? "login"}</a>
-          <a href="/signup" class="sheet-btn sheet-btn-solid" data-nav-cta data-logout-label={entry?.logout ?? "log out"} data-login-href="/login">{entry?.start ?? "start free →"}</a>
+          <a href="/login" class="sheet-btn sheet-btn-ghost" data-nav-login data-dash-label="dashboard">login</a>
+          <a href="/signup" class="sheet-btn sheet-btn-solid" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a>
         </div>
-        {!entry && <p class="sheet-signoff" aria-hidden="true">// every call. on the record.</p>}
+        <p class="sheet-signoff" aria-hidden="true">// every call. on the record.</p>
       </nav>
     </div>
 
@@ -282,7 +264,7 @@ const softwareAppLd = homepage ? {
       <slot />
     </main>
 
-    <FooterEn w={entry?.foot} />
+    <FooterEn />
 
     <script>
       (() => {

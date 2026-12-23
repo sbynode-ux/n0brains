@@ -1,7 +1,7 @@
 ---
 // The old Spanish, Turkish and Russian addresses. A static host cannot answer with a 301, so each one is a small page that
 // forwards at once: search engines follow the refresh and the canonical, a browser keeps its query string.
-import { redirects } from "../i18n/entry/index.js";
+import { redirects } from "../lib/oldlanguages.js";
 export const getStaticPaths = () => redirects().map((r) => ({ params: { old: r.from }, props: { to: r.to } }));
 const { to } = Astro.props;
 const url = `https://n0brains.com${to}`;
