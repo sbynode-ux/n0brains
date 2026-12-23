@@ -37,3 +37,12 @@ for (const p of PAGES) {
     assert.doesNotMatch(read(p), /Free and\s+live|all coins, programmatic/);
   });
 }
+
+test("the charts index and its translations do not call the liquidation map free without limits", () => {
+  const files = ["components/pages/ChartsIndex.astro", "i18n/dict/charts.es.ts", "i18n/dict/charts.ru.ts", "i18n/dict/charts.tr.ts"];
+  for (const f of files) {
+    const s = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(s, /\$299|299 (?:долл|dolar)/, f);
+    assert.match(s, /BTC, ETH and SOL free, every coin with Pro\./, f);
+  }
+});
