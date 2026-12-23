@@ -152,7 +152,7 @@ The n0brains platform tracks signal performance across all types, sources, and c
 curl https://api.n0brains.com/performance
 
 # Macro Pulse — daily directional bias
-curl -H "X-API-Key: your_key" https://api.n0brains.com/macro/latest
+curl -H "X-API-Key: your_key" https://api.n0brains.com/macro
 ```
 
 For real-time signals with entry, stop-loss, and take-profit levels across 10+ data sources — start free at [n0brains.com](https://n0brains.com). Pro tier ($39.99/month) adds WebSocket streaming, whale tracking, and full source detail.

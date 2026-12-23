@@ -84,11 +84,11 @@ This explains the flat funding: traders aren't willing to take directional bets 
 This analysis was built using public exchange APIs plus the **n0brains Macro Pulse** — a daily BTC + ETH directional bias that synthesizes the macro calendar with 7 days of intel signals. The Macro Pulse is available to all n0brains users (free tier included).
 
 ```bash
-curl -H "X-API-Key: your_key" https://api.n0brains.com/macro/latest
+curl -H "X-API-Key: your_key" https://api.n0brains.com/macro
 ```
 
 For real-time funding rates, liquidation cascades, and whale tracking — plus WebSocket streaming — upgrade to [n0brains Pro](https://n0brains.com) at $39.99/month.
 
 ## Methodology
 
-Funding rates sourced from Binance Futures API (`/fapi/v1/premiumIndex`) and Hyperliquid Info API (`/info` with `type: meta`). Macro context from n0brains Macro Pulse API (`/macro/latest`). Rates shown are the current 8-hour funding rate as a percentage. Data pulled at approximately 05:30 UTC on May 14, 2026.
+Funding rates sourced from Binance Futures API (`/fapi/v1/premiumIndex`) and Hyperliquid Info API (`/info` with `type: meta`). Macro context from n0brains Macro Pulse API (`/macro`). Rates shown are the current 8-hour funding rate as a percentage. Data pulled at approximately 05:30 UTC on May 14, 2026.
