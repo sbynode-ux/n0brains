@@ -9,7 +9,7 @@ import { TOOL_GROUPS, FREE_TOOLS, PRO_TOOLS } from "../src/data/tools.js";
 
 const snap = JSON.parse(readFileSync("src/data/live-snapshot.json", "utf8"));
 const src = (n) => readFileSync(`src/components/pages/${n}.astro`, "utf8");
-const PAGES = ["HomeEn", "Agents", "Signals", "Data", "PricingEn", "ProofEn"];
+const PAGES = ["HomeEn", "Agents", "Signals", "Data", "PricingEn", "ProofEn", "Pro"];
 
 test("the snapshot can stand in for the API", () => {
   assert.ok(isTypes(snap.types));

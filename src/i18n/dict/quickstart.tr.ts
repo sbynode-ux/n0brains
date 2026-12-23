@@ -209,11 +209,11 @@ export const tr: Record<string, string> = {
   "Find where leveraged positions get flushed — which side is heavier and pulls price.":
     "Kaldıraçlı pozisyonların nerede süpürüldüğünü bul — hangi taraf daha ağır ve fiyatı çekiyor.",
   "Rotation / rebalance scout": "Rotasyon / yeniden dengeleme gözcüsü",
-  "Is capital flowing into alts or into BTC? Surface the rotation candidates.":
-    "Sermaye altcoinlere mi yoksa BTC'ye mi akıyor? Rotasyon adaylarını öne çıkar.",
+  "Is capital flowing into alts or into BTC? Surface the rotation candidates. Needs Pro.":
+    "Sermaye altcoinlere mi yoksa BTC'ye mi akıyor? Rotasyon adaylarını öne çıkar. Pro gerekir.",
   "Sentiment-divergence finder": "Duygu-ıraksama bulucu",
-  "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other.":
-    "Kalabalık ile akış arasındaki uyumsuzlukları yakala: duygu bir yönde, on-chain sinyaller diğer yönde.",
+  "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other. Needs Pro.":
+    "Kalabalık ile akış arasındaki uyumsuzlukları yakala: duygu bir yönde, on-chain sinyaller diğer yönde. Pro gerekir.",
 
   // ── free vs pro ──
   "Free vs Pro": "Ücretsiz vs Pro",

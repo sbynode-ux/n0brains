@@ -110,3 +110,54 @@ main.ag-main { max-width: none; padding: 0; animation-name: agIn; }
 .bot-line.in-page { background: none; border: 0; }
 .bot-line.in-page p { padding: 0 0 18px; }
 @media (max-width: 700px) { .bot-line i { display: none; } .bot-line a { display: inline-block; margin-right: 10px; } }
+
+/* Pro has one colour everywhere: gold. Free and "start" stay green. */
+.ag .gold { color: #ffd24a; }
+.ag a.b1.gold-b { background: #ffd24a; }
+.ag a.b1.gold-b:hover { background: #fff; }
+.pro-page .top { background: radial-gradient(60% 120% at 88% 0%, #ffd24a1f 0%, #03050a00 70%); }
+.ag .t thead th.gold { color: #ffd24a; }
+.ag .t td.hi { color: #f2f5f3; }
+.ag code.dim { color: #94a099; font-size: 13px; }
+.versus { display: flex; flex-direction: column; }
+.v-head, .v-row { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 50fr) minmax(0, 24fr); gap: 0 32px; }
+.v-head { font: 13px var(--font-mono); color: #94a099; padding-bottom: 12px; }
+.v-head .gold { padding-left: 24px; }
+.v-row { border-top: 1px solid #34473b; }
+.v-row > * { padding-block: 24px; }
+.v-pro { background: #ffd24a12; border-left: 3px solid #ffd24a; padding-inline: 21px 24px; display: flex; flex-direction: column; gap: 10px; }
+.v-pro p { font-size: 18px; line-height: 1.5; color: #f2f5f3; }
+.v-free p { font-size: 16px; color: #94a099; }
+.v-tag { display: none; font: 700 13px var(--font-mono); color: #94a099; }
+.v-tag.gold { color: #ffd24a; }
+@media (max-width: 860px) {
+  .v-head { display: none; }
+  .v-row { grid-template-columns: minmax(0, 1fr); padding-block: 26px; }
+  .v-row > * { padding-block: 0; }
+  .v-row .v-pro { padding-block: 16px; margin-top: 14px; }
+  .v-free { display: flex; gap: 12px; padding: 14px 0 0 24px; }
+  .v-tag { display: block; }
+}
+/* The Pro block on the home page: as loud as the agent block, in its own colour. */
+.ag .start.pro-band { background: #ffd24a; }
+/* The way in, in every header. */
+.rail a.rail-pro, .rail.rail-en a.rail-pro:not(.rail-cta) { color: #ffd24a; border: 1px solid #ffd24a; border-radius: 4px; padding: 5px 13px; font-weight: 700; }
+.rail a.rail-pro:hover, .rail.rail-en a.rail-pro:not(.rail-cta):hover, .rail a.rail-pro.active, .rail.rail-en a.rail-pro.active { background: #ffd24a; color: #03050a; }
+/* Where the menu is folded away, the way in stays outside it. */
+html:not([lang="en"]) .rail { gap: 13px; }
+#header-logo { white-space: nowrap; }
+.head-pro { display: none; margin-left: auto; padding: 4px 12px; border: 1px solid #ffd24a; border-radius: 4px; color: #ffd24a; font: 700 14px var(--font-body); }
+.head-pro:hover { background: #ffd24a; color: #03050a; }
+@media (max-width: 1080px) { .head-pro { display: inline-flex; } }
+@media (max-width: 1259px) { html:not([lang="en"]) .head-pro { display: inline-flex; } }
+/* The tool list on a phone: one block per question instead of a table cut at the edge. */
+@media (max-width: 760px) {
+  .ag .t.stack { min-width: 0; }
+  .ag .t.stack thead { display: none; }
+  .ag .t.stack, .ag .t.stack tbody, .ag .t.stack tr, .ag .t.stack th, .ag .t.stack td { display: block; width: auto !important; }
+  .ag .t.stack tr:not(.grp) { padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .ag .t.stack tr:not(.grp) > * { padding: 0 0 6px; border: 0; }
+  .ag .t.stack td.n { text-align: left; font-size: 14px; color: #94a099; }
+  .ag .t.stack td.n::before { content: "One call: "; }
+}
+.sheet-link.sheet-pro .sheet-name { color: #ffd24a; }

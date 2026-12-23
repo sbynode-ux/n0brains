@@ -44,6 +44,8 @@ ${APPS.map((a) => `- ${a.name}: ${a.how}. ${a.needs}.`).join("\n")}
 
 ${TOOL_GROUPS.map((g) => `- ${g.group}. Free: ${list(g.free)}. Pro: ${list(g.pro)}.`).join("\n")}
 
+What each Pro tool answers, with real answers next to the free ones: https://n0brains.com/pro.md
+
 ## Record of every signal type
 
 ${s.signals.toLocaleString("en-US")} signals over a rolling 30 days: ${s.pass} types pass our test, ${s.fail} do not. A pass describes those 30 days and is not a promise. Average is after an assumed 0.13% trading cost.

@@ -306,7 +306,7 @@ import DashShell from "../components/DashShell.astro";
     regime:     { title: "risk regime", desc: "Risk appetite + market bias composite.", size: "sm", render: renderRegime },
     proof:      { title: "proof", desc: "The public track record, straight from /proof.", size: "sm", render: renderProof },
     calendar:   { title: "macro calendar", desc: "Next scheduled market-moving events.", size: "md", render: renderCalendar },
-    rotation:   { title: "rotation", desc: "Capital flow: into alts, into BTC, or neutral.", size: "sm", render: renderRotation },
+    rotation:   { title: "rotation", desc: "Capital flow: into alts, into BTC, or neutral.", size: "sm", pro: true, render: renderRotation },
     opens:      { title: "session opens", desc: "BTC price at Tokyo / London / New York opens.", size: "sm", render: renderOpens },
     performance:{ title: "type performance", desc: "Win rates by signal type (24h horizon).", size: "md", render: renderPerformance },
     mychecks:   { title: "my checks", desc: "Your recent trade checks and how they ended.", size: "md", jwtKeyEither: true, render: renderMyChecks },

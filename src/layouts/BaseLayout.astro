@@ -66,6 +66,7 @@ const year       = new Date().getFullYear();
 // English pages share one short menu. Charts, intel, blog and the rest live in the footer and the phone menu.
 const EN_NAV = [["/check", "Check a trade"], ["/signals", "Signals"], ["/agents", "For AI agents"], ["/pricing", "Pricing"], ["/proof", "Record"], ["/docs/", "Docs"]];
 const isHere = (href: string) => navBase.startsWith(href.replace(/\/$/, ""));
+const isPro = /^\/pro\/?$/.test(navBase);   // not /proof
 
 // JSON-LD: site-wide on home, article on blog posts (via ogType)
 const orgLd = {
@@ -152,6 +153,7 @@ const softwareAppLd = homepage ? {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- The same content as plain text and as tools, for an agent that reads the page head. -->
     <link rel="alternate" type="text/markdown" title="n0brains for AI agents" href="/agents.md" />
+    <link rel="alternate" type="text/markdown" title="What n0brains Pro adds" href="/pro.md" />
     <link rel="llms-txt" type="text/plain" href="/llms.txt" />
     <link rel="api-catalog" href="/.well-known/api-catalog" />
     <link rel="describedby" type="application/json" title="MCP server card" href="/.well-known/mcp/server-card.json" />
@@ -249,6 +251,7 @@ const softwareAppLd = homepage ? {
         {en ? (
         <nav class="rail rail-en" aria-label="Primary">
           {EN_NAV.map(([href, label]) => <a href={href} class={isHere(href) ? "active" : ""}>{label}</a>)}
+          <a href="/pro" class:list={["rail-pro", { active: isPro }]}>Pro</a>
           <a href="/login" class={navBase.startsWith("/login") ? "active" : ""} data-nav-login data-dash-label="Dashboard">Log in</a>
           <a href="/signup" class="rail-cta" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a>
         </nav>
@@ -276,11 +279,13 @@ const softwareAppLd = homepage ? {
           </div>
           <span class="rail-divider" aria-hidden="true"></span>
           <div class="rail-auth">
+            <a href="/pro" class="rail-pro">Pro</a>
             <a href={nav("/login")} class={navBase.startsWith("/login") ? "active" : ""} data-nav-login data-dash-label={t("dashboard")}>{t("login")}</a>
             <a href="/signup" class="rail-cta" data-nav-cta data-logout-label={t("log out")} data-login-href={nav("/login")}>{t("start free →")}</a>
           </div>
         </nav>
         )}
+        <a href="/pro" class="head-pro">Pro</a>
         <LangSwitcher variant="header" />
         <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
           <span></span><span></span><span></span>
@@ -290,6 +295,7 @@ const softwareAppLd = homepage ? {
 
     <div id="nav-sheet" class="nav-sheet" hidden>
       <nav aria-label="Mobile">
+        <a href="/pro" class:list={["sheet-link", "sheet-pro", { active: isPro }]}><span class="sheet-name">Pro</span><span class="sheet-idx">$</span></a>
         {en ? [...EN_NAV, ["/charts", "Charts"], ["/intel", "Market intel"], ["/blog", "Blog"], ["/podcast", "Podcast"]].map(([href, label], i) => (
           <a href={href} class={`sheet-link ${isHere(href) ? "active" : ""}`}>
             <span class="sheet-name">{label}</span><span class="sheet-idx">{String(i + 1).padStart(2, "0")}</span>
