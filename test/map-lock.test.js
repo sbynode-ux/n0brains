@@ -37,3 +37,13 @@ for (const p of PAGES) {
     assert.doesNotMatch(read(p), /Free and\s+live|all coins, programmatic/);
   });
 }
+
+test("the limit is told with its day, and nowhere is the whole map called free", () => {
+  const file = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
+  for (const p of PAGES) assert.match(read(p), /29\s+December 2026/);
+  for (const p of ["src/components/pages/ChartsIndex.astro", "public/llms.txt", "public/llms-full.txt", ...["es", "ru", "tr"].map((l) => `src/i18n/dict/charts.${l}.ts`)])
+    assert.doesNotMatch(file(p), /Coinglass \$299|here it's free|charging hundreds a month/, p);
+  const docs = file("src/components/pages/DocsIndex.astro");
+  for (const a of ["/liquidation-map/", "/liqmap/", "/liquidation-heatmap/", "/liq-heatmap/", "/levels/", "/cheatsheet/"])
+    assert.ok(docs.split("\n").some((l) => l.includes("<code>" + a) && l.includes("Pro (all)")), a);
+});

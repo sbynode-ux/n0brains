@@ -36,8 +36,8 @@ export const ru: Record<string, string> = {
     "Каждый тип сигнала измеряется по реальному движению цены после сигнала — винрейт, превышение над BTC, доверительные интервалы. Проверяется вживую, а не бэктест.",
   "Live bull / bear / neutral consensus of the signal types that pass our 30-day test, per coin, regime-aware.":
     "Живой бычий / медвежий / нейтральный консенсус типов сигналов, прошедших наш 30-дневный тест, по каждой монете, с учётом режима.",
-  "Real on-chain DEX positions (Hyperliquid) binned into liquidation clusters — plus modeled CEX intensity. Free vs Coinglass $299.":
-    "Реальные on-chain позиции DEX (Hyperliquid), сгруппированные в кластеры ликвидаций — плюс смоделированная интенсивность CEX. Бесплатно против 299 долларов у Coinglass.",
+  "Real on-chain DEX positions (Hyperliquid) binned into liquidation clusters — plus modeled CEX intensity. BTC, ETH and SOL free, every coin on Pro.":
+    "Реальные on-chain позиции DEX (Hyperliquid), сгруппированные в кластеры ликвидаций — плюс смоделированная интенсивность CEX. BTC, ETH и SOL бесплатно, все монеты в Pro.",
   "Liquidation clusters for tokenized stocks, indices, metals and commodities (NVDA, TSLA, S&P 500, gold, oil) — real on-chain positions from Hyperliquid HIP-3 perp DEXs. Nobody else maps these.":
     "Кластеры ликвидаций для токенизированных акций, индексов, металлов и сырьевых товаров (NVDA, TSLA, S&P 500, золото, нефть) — реальные on-chain позиции с perp-DEX Hyperliquid HIP-3. Больше никто их не картирует.",
   "Order-book + pivot levels overlaid on live price. BTC and ETH free; full coin coverage on Pro.":
