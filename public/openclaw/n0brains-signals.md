@@ -45,7 +45,7 @@ Every call needs the user's API key. Read it from one of:
 2. The runtime's secret store, key `n0brains_api_key`
 3. Ask the user once and cache for the session
 
-Send it on every request as the `X-API-Key` header. For the WebSocket stream it goes in the URL as `?api_key=...`. **Never log the key or echo it back to the user.**
+Send it on every request as the `X-API-Key` header. The WebSocket stream takes the same header on its handshake. **Never log the key or echo it back to the user.**
 
 ```bash
 curl https://api.n0brains.com/signals -H "X-API-Key: $NB_API_KEY"
@@ -111,12 +111,12 @@ Response:
       "urgency": "high",
       "summary": "Strategy buys 535 BTC for $43M",
       "confidence": 0.95,            // 0.0–1.0
-      "action_hint": "trade_signal", // trade_signal | alert | monitor | ignore
+      "conviction": "strong",        // strong | notable | watch | none
       "corroborated": true,
       "score": 1.42,                 // source_weight × urgency × confidence
-      "entry_price": 81262.50,
-      "stop_loss": 80871.00,
-      "take_profit": 81385.50,
+      "reference_price": 81262.50,   // the three levels come only with conviction "strong"
+      "invalidation_level": 80871.00,
+      "target_level": 81385.50,
       "timestamp": 1778555605,
       "expires_at": 1778570005,
       // Pro tier only:
@@ -196,10 +196,11 @@ No params.
 ### 5. `stream_signals` — real-time WebSocket feed *(Pro only)*
 
 ```
-wss://api.n0brains.com/stream?api_key=intel_sk_...
+wss://api.n0brains.com/stream
+X-API-Key: intel_sk_...
 ```
 
-API key goes in the URL — no header on the WS handshake.
+The key goes in the `X-API-Key` header of the handshake. `?api_key=` also works, for clients that cannot set headers; an address can end up in logs.
 
 - Server → client: every new signal as `{"type": "signal", "data": <Signal>}`.
 - Heartbeat: send the literal string `"ping"` every ~30s; server replies `{"type": "pong", "timestamp": <unix>}`. Stop and the server closes after 60s.
@@ -208,8 +209,10 @@ API key goes in the URL — no header on the WS handshake.
 import asyncio, json, os, websockets
 
 async def consume():
-    url = f"wss://api.n0brains.com/stream?api_key={os.environ['NB_API_KEY']}"
-    async with websockets.connect(url, ping_interval=None) as ws:
+    url = "wss://api.n0brains.com/stream"
+    key = {"X-API-Key": os.environ["NB_API_KEY"]}
+    # websockets 14 and later; older versions call this argument extra_headers
+    async with websockets.connect(url, additional_headers=key, ping_interval=None) as ws:
         async def heartbeat():
             while True:
                 await ws.send("ping")
@@ -226,7 +229,7 @@ async def consume():
 asyncio.run(consume())
 ```
 
-Pitfalls: `403` means Free tier — don't retry. Fire-and-forget — no replay; pair with periodic `get_signals` polling for catch-up. The key can also go in the `X-API-Key` header. There are no filters on `/stream` — filter in code on `data.score` / `data.asset` / `data.signal_type`.
+Pitfalls: `403` means Free tier — don't retry. Fire-and-forget — no replay; pair with periodic `get_signals` polling for catch-up. There are no filters on `/stream` — filter in code on `data.score` / `data.asset` / `data.signal_type`.
 
 ---
 

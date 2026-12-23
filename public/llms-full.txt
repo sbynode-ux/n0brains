@@ -180,9 +180,9 @@ Sign up: https://n0brains.com/signup
 | action_hint | string | DEPRECATED alias of conviction (trade_signal / alert / monitor / ignore → strong / notable / watch / none). Kept one release cycle; prefer `conviction`. |
 | corroborated | bool | True if multiple sources confirm |
 | score | float | source_weight × urgency_weight × confidence_decayed |
-| entry_price | float\|null | Suggested entry |
-| stop_loss | float\|null | Suggested stop-loss |
-| take_profit | float\|null | Suggested take-profit |
+| reference_price | float\|null | Price the two levels below are measured from. The three level fields come only with `conviction: strong` |
+| invalidation_level | float\|null | Price at which the reading no longer holds |
+| target_level | float\|null | Analytical target level. Data, not advice |
 | trade_quality_score | float | 0.0–1.0 composite (regime + confidence + corroboration) |
 | trade_quality_band | string | A+ ≥0.85, A ≥0.70, B ≥0.55, C ≥0.40, D below |
 | expected_move_pct | float\|null | Estimated move % based on S/R delta + ATR |
@@ -223,8 +223,11 @@ Generated: 07:00 UTC daily. Deep-dive: Sundays 22:00 UTC.
 ### WebSocket /stream (Pro)
 
 ```
-wss://api.n0brains.com/stream?api_key=intel_sk_...
+wss://api.n0brains.com/stream
+X-API-Key: intel_sk_...
 ```
+
+Send the key as a header on the handshake. Only a client that cannot set headers, such as a browser, should use `?api_key=`: an address can end up in logs.
 
 Pushes signal objects as `{"type": "signal", "data": {...}}`. Send `"ping"` → receive `{"type": "pong", "timestamp": ...}`.
 

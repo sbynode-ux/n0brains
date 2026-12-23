@@ -237,7 +237,8 @@ const errorResponses = `// 401 Unauthorized
 // 403 Forbidden
 {"detail": "WebSocket requires Pro tier"}`;
 
-const websocketExample = `wss://api.n0brains.com/stream?api_key=intel_sk_...
+const websocketExample = `wss://api.n0brains.com/stream
+X-API-Key: intel_sk_...   (header of the handshake; ?api_key= only where headers cannot be set)
 
 Signal received:
 {"type": "signal", "data": {"id": 195, "asset": "BTC", "signal_type": "whale", "direction": "bullish", "urgency": "high", "summary": "Strategy buys 535 BTC for $43M", "confidence": 0.95, "score": 1.42, "trade_quality_band": "A", "regime_at_signal": "risk-on"}}
@@ -347,10 +348,10 @@ const macroPulseResponse = JSON.stringify({
           <tr><td>OpenClaw</td><td set:html={t("drop <code>n0brains-signals.md</code> into your agent's skills dir")}></td><td set:html={t("env <code>NB_API_KEY</code>")}></td></tr>
           <tr><td>Claude Code</td><td set:html={t("copy to <code>~/.claude/skills/n0brains-signals/SKILL.md</code>")}></td><td set:html={t("env <code>NB_API_KEY</code>")}></td></tr>
           <tr><td>{t("Custom orchestrator")}</td><td set:html={t("load the <code>.md</code> as system context, or just use the one-liner")}></td><td set:html={t("your secret store, key <code>n0brains_api_key</code>")}></td></tr>
-          <tr><td>{t("Direct HTTP / TS client")}</td><td>{t("skip the skill — use the endpoints below or the")} <a href="https://github.com/sbynode-ux/n0brains-ts">n0brains-ts</a> {t("client")}</td><td set:html={t("header <code>X-API-Key</code>")}></td></tr>
+          <tr><td>{t("Direct HTTP")}</td><td>{t("skip the skill — use the endpoints below")}</td><td set:html={t("header <code>X-API-Key</code>")}></td></tr>
         </tbody>
       </table>
-      <p class="docs-tip">{t("Prefer typed calls? The optional TypeScript client")} <a href="https://github.com/sbynode-ux/n0brains-ts">n0brains-ts</a> (<code>npm install github:sbynode-ux/n0brains-ts</code>) {t("wraps the REST endpoints. Or the")} <a href="/docs/cli">CLI</a> {t("for the shell, and the")} <a href="/docs/mcp">MCP server</a> {t("for Claude Desktop / Cursor / Cline.")}</p>
+      <p class="docs-tip">{t("There is also the")} <a href="/docs/cli">CLI</a> {t("for the shell, and the")} <a href="/docs/mcp">MCP server</a> {t("for Claude Desktop / Cursor / Cline.")}</p>
     </div>
 
     <div class="card">
