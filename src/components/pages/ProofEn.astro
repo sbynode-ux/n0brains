@@ -12,6 +12,7 @@ const s = summary(f.types.value);
 <h1 class="h1">Every call. <span class="green" style="display:block">On the record.</span></h1>
 <div class="col" style="gap:20px"><h2 class="h3" style="font-size:22px">Do n0brains signals have a public track record?</h2>
 <p class="lead">Yes. <span id="rec-signals">{s.signals.toLocaleString("en-US")}</span> signals of <span id="rec-types">{s.types}</span> types were measured against real prices in the last 30 days. <span id="rec-pass">{cap(word(s.pass))}</span> types pass our test. <span id="rec-fail">{cap(word(s.fail))}</span> do not, and all of them are listed here. A pass describes those 30 days. It is not a promise about the next ones.</p>
+<p class="p">Not every signal can be measured. Some have no price to measure them with, most often because the asset has no open Hyperliquid market. They are not in these figures.</p>
 <div class="row"><a href="https://api.n0brains.com/proof" class="b2">Read it as JSON</a><span class="m" id="rec-at">{when(s.at)}</span></div>
 </div>
 </div>
