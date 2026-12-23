@@ -47,3 +47,12 @@ test("the limit is told with its day, and nowhere is the whole map called free",
   for (const a of ["/liquidation-map/", "/liqmap/", "/liquidation-heatmap/", "/liq-heatmap/", "/levels/", "/cheatsheet/"])
     assert.ok(docs.split("\n").some((l) => l.includes("<code>" + a) && l.includes("Pro (all)")), a);
 });
+
+test("the charts index and its translations do not call the liquidation map free without limits", () => {
+  const files = ["components/pages/ChartsIndex.astro", "i18n/dict/charts.es.ts", "i18n/dict/charts.ru.ts", "i18n/dict/charts.tr.ts"];
+  for (const f of files) {
+    const s = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(s, /\$299|299 (?:долл|dolar)/, f);
+    assert.match(s, /BTC, ETH and SOL free, every coin with Pro\./, f);
+  }
+});

@@ -36,8 +36,8 @@ export const es: Record<string, string> = {
     "Cada tipo de señal medido contra la acción real del precio posterior a la señal — tasa de acierto, exceso vs BTC, intervalos de confianza. Auditado en vivo, no un backtest.",
   "Live bull / bear / neutral consensus of the signal types that pass our 30-day test, per coin, regime-aware.":
     "Consenso alcista / bajista / neutral en vivo de los tipos de señal que pasan nuestra prueba de 30 días, por moneda y según el régimen.",
-  "Real on-chain DEX positions (Hyperliquid) binned into liquidation clusters — plus modeled CEX intensity. BTC, ETH and SOL free, every coin on Pro.":
-    "Posiciones reales on-chain de DEX (Hyperliquid) agrupadas en clústeres de liquidación — más intensidad de CEX modelada. BTC, ETH y SOL gratis, todas las monedas en Pro.",
+  "Real on-chain DEX positions (Hyperliquid) binned into liquidation clusters — plus modeled CEX intensity. BTC, ETH and SOL free, every coin with Pro.":
+    "Posiciones reales on-chain de DEX (Hyperliquid) agrupadas en clústeres de liquidación — más intensidad de CEX modelada. BTC, ETH y SOL gratis; todas las monedas con Pro.",
   "Liquidation clusters for tokenized stocks, indices, metals and commodities (NVDA, TSLA, S&P 500, gold, oil) — real on-chain positions from Hyperliquid HIP-3 perp DEXs. Nobody else maps these.":
     "Clústeres de liquidación para acciones tokenizadas, índices, metales y materias primas (NVDA, TSLA, S&P 500, oro, petróleo) — posiciones reales on-chain de los perp DEX HIP-3 de Hyperliquid. Nadie más los mapea.",
   "Order-book + pivot levels overlaid on live price. BTC and ETH free; full coin coverage on Pro.":
