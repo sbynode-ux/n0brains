@@ -18,8 +18,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <strong>CEX</strong> is a multi-month estimate modeled from aggregate
       open-interest history (the bands trail the price as leverage stacks).
       <strong>DEX</strong> reads <em>real</em> on-chain positions (Hyperliquid +
-      GMX), captured live and building forward. Price candles overlaid. Free and
-      live — vs Coinglass $299. Analytical data, <strong>not financial advice</strong>.
+      GMX), captured live and building forward. Price candles overlaid. From 29
+      December 2026 the free view covers BTC, ETH and SOL for the last 7 days;
+      <a href="/pro" class="lm-accent" style="text-decoration:underline">Pro</a> opens every coin and up to 180 days. Analytical data, <strong>not financial advice</strong>.
     </p>
 
     <div class="lm-controls">
@@ -87,8 +88,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <p>
         <strong>Want this data in your agent or bot?</strong> The liquidation map +
         heatmap are on the <a href="/signup">n0brains API</a> — both the CEX estimate
-        and the <strong>real on-chain DEX</strong> map, all coins, programmatic via
-        REST &amp; the MCP server.
+        and the <strong>real on-chain DEX</strong> map, programmatic via
+        REST &amp; the MCP server. From 29 December 2026 a free key reads BTC, ETH and SOL; Pro reads every coin.
       </p>
       <p class="lm-endpoints">
         <code>/liqmap/{'{coin}'}</code> · <code>/liquidation-map/{'{coin}'}</code> ·
@@ -263,6 +264,16 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       return `rgb(${last[0]},${last[1]},${last[2]})`;
     }
 
+    // A signed-in subscriber gets every coin and the whole history from the same
+    // address; without a session (or with an expired one) the server answers with
+    // the free view: {pro_only:true} for a coin outside it, window_days when the
+    // asked range was shortened. The server decides, the page only draws it.
+    function authHeaders() {
+      const t = localStorage.getItem("auth_token");
+      return t ? { Authorization: "Bearer " + t } : {};
+    }
+    const PRO_LINK = (what) => `<a style="display:inline-block;margin:8px 0;padding:8px 16px;border-radius:4px;background:#ffd24a;color:#03050a;font-weight:700;text-decoration:none" href="/pro?utm_source=charts&utm_medium=chart&utm_campaign=liqmap">${what} with Pro →</a>`;
+
     function buildCoinTabs() {
       const el = $("lm-coins");
       el.innerHTML = COINS.map((c) =>
@@ -341,15 +352,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const canvas = $("lm-canvas"), wrap = $("lm-wrap");
 
       if (!cols || !rows || !grid.length) {
-        banner("proof-loading", d.note || "heatmap building — more data accruing");
+        banner(d.pro_only ? "proof-ok" : "proof-loading", d.note || "heatmap building — more data accruing");
         const ctx = canvas.getContext("2d");
         const W0 = Math.max(360, Math.floor(wrap.clientWidth || 900));
         canvas.width = W0; canvas.height = 200; canvas.style.width = "100%"; canvas.style.height = "auto";
         ctx.fillStyle = "#0d0b1a"; ctx.fillRect(0,0,W0,200);
-        ctx.fillStyle = "#6b7280"; ctx.font = "14px system-ui";
-        ctx.fillText(venue === "dex" ? "Real DEX heatmap is building — fills over days."
+        ctx.fillStyle = d.pro_only ? "#ffd24a" : "#6b7280"; ctx.font = d.pro_only ? "600 18px system-ui" : "14px system-ui";
+        ctx.fillText(d.pro_only ? coin + " map: part of Pro" :
+                     venue === "dex" ? "Real DEX heatmap is building — fills over days."
                                      : "Heatmap building…", 24, 100);
-        $("lm-meta").textContent = ""; $("lm-disclaimer").textContent = d.disclaimer || "";
+        $("lm-meta").innerHTML = d.pro_only ? PRO_LINK("See " + coin) : "";
+        $("lm-disclaimer").textContent = d.disclaimer || "";
         return;
       }
 
@@ -568,7 +581,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         ? `${spanTxt} estimate · OI-history model`
         : `${spanTxt} window · ${cols} snapshots · real DEX positions (HL+GMX)`;
       $("lm-meta").innerHTML =
-        `<strong>${coin}</strong> · ${src} · price ${fmtPx(d.price_min)}–${fmtPx(d.price_max)}`;
+        `<strong>${coin}</strong> · ${src} · price ${fmtPx(d.price_min)}–${fmtPx(d.price_max)}`
+        + (d.plan_note ? ` · ${d.plan_note} ${PRO_LINK("See more")}` : "");
       $("lm-disclaimer").textContent = d.disclaimer || "";
       banner("proof-ok", venue === "cex" ? "live · estimate" : "live · real");
     }
@@ -636,11 +650,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const qs = v === "cex" ? ("?days=" + days) : ("?days=" + days + "&cols=400");
       try {
         const r = await fetch(API + path + encodeURIComponent(coin) + qs,
-          { cache: "no-store", signal: AbortSignal.timeout(45000) });
+          { cache: "no-store", headers: authHeaders(), signal: AbortSignal.timeout(45000) });
         if (my !== reqId) return;
         if (!r.ok) { banner("proof-error", "error " + r.status + (lastData ? " — showing previous data" : "")); return; }
         let data = await r.json();
         if (my !== reqId) return;
+        if (data.pro_only) { render(data); if ($("lm-clusters")) $("lm-clusters").hidden = true; return; }
+        if (data.window_days) { days = data.window_days; syncTabs(); }
         // price candles fetched CLIENT-SIDE (browser → Binance; no server rate-share)
         data.candles = await fetchCandles(coin, data);
         if (my !== reqId) return;
@@ -665,7 +681,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       if (!host || !body) return;
       const my = reqId;
       try {
-        const r = await fetch(`${API}/charts/${v}-liqmap/${c}`, { cache: "no-store" });
+        const r = await fetch(`${API}/charts/${v}-liqmap/${c}`, { cache: "no-store", headers: authHeaders() });
         if (!r.ok) { host.hidden = true; return; }
         const d = await r.json();
         if (my !== reqId) return;

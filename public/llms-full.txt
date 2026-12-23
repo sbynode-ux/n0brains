@@ -18,7 +18,7 @@ Most crypto signal services ask you to trust a backtest. n0brains publishes its 
 
 - **Win-rate scoreboard** (/charts/win-rate) — the audited per-type win-rate, excess return vs Bitcoin, sample size, and confidence interval, visualized; the demoted/failed types shown alongside with the reason.
 - **Market-state gauge** (/charts/market-state) — a live bull/bear/neutral directional consensus per coin, built from the signal types that pass the 30-day test and regime-vetoed. BTC + ETH free; Pro unlocks the drivers, invalidation level, and liquidation-map target.
-- **Liquidation heatmap** (/charts/liqmap) — REAL on-chain DEX positions (Hyperliquid + GMX) binned into liquidation clusters over time, plus a modeled CEX estimate from open-interest history, with price candles overlaid. Real on-chain data, free — versus other tools charging hundreds a month.
+- **Liquidation heatmap** (/charts/liqmap) — REAL on-chain DEX positions (Hyperliquid + GMX) binned into liquidation clusters over time, plus a modeled CEX estimate from open-interest history, with price candles overlaid. BTC, ETH and SOL are free; Pro opens every coin and up to 180 days.
 - **Support/resistance** (/charts/levels) — order-book + pivot levels overlaid on live price; BTC/ETH free.
 
 ## Delivery channels for agents
@@ -90,12 +90,12 @@ Sign up: https://n0brains.com/signup
 | GET | /narrative/{coin} | Pro | Narrative heatmap for asset |
 | GET | /manipulation/{coin} | Pro | Manipulation score for asset |
 | GET | /trust/{coin} | Pro | Trust & scam score for token |
-| GET | /levels/{coin} | API Key | S/R levels from Hyperliquid order book |
+| GET | /levels/{coin} | API Key (BTC, ETH), Pro (all) | S/R levels from Hyperliquid order book |
 | GET | /indicators/{coin} | Pro | Technical indicators — RSI, MACD, SMA/EMA, Stochastic, Fibonacci, trend/momentum |
-| GET | /liquidation-map/{coin} | API Key | CEX estimated liquidation-cluster zones (modeled from OI + leverage) |
-| GET | /liqmap/{coin} | API Key | DEX real on-chain liquidation map — actual positions (Hyperliquid + GMX), exact liq prices |
-| GET | /liquidation-heatmap/{coin} | API Key | CEX liquidation heatmap — price×time grid (default 166 days) |
-| GET | /liq-heatmap/{coin} | API Key | DEX real-position liquidation heatmap — price×time grid (BTC/ETH) |
+| GET | /liquidation-map/{coin} | API Key (BTC, ETH, SOL), Pro (all) | CEX estimated liquidation-cluster zones (modeled from OI + leverage) |
+| GET | /liqmap/{coin} | API Key (BTC, ETH, SOL), Pro (all) | DEX real on-chain liquidation map — actual positions (Hyperliquid + GMX), exact liq prices |
+| GET | /liquidation-heatmap/{coin} | API Key (BTC, ETH, SOL), Pro (all) | CEX liquidation heatmap — price×time grid (default 166 days) |
+| GET | /liq-heatmap/{coin} | API Key (BTC, ETH, SOL), Pro (all) | DEX real-position liquidation heatmap — price×time grid (BTC/ETH) |
 | GET | /correlation | Pro | Cross-asset return-correlation matrix (7d) |
 | GET | /correlation/{coin} | Pro | One coin's correlation + beta to BTC/ETH + peers |
 | GET | /rotation | Pro | Altseason/rotation read — into_alts / into_btc / neutral |
@@ -114,7 +114,7 @@ Sign up: https://n0brains.com/signup
 | GET | /macro | API Key | Daily macro conditions/regime; per-asset bias when available |
 | GET | /macro?history=N | Pro | Last N macro reports (max 30) |
 | GET | /positioning/{coin} | Pro | Positioning of one coin in one read |
-| GET | /cheatsheet/{coin} | API Key | Every nearby level as one price ladder, with measured hold rates |
+| GET | /cheatsheet/{coin} | API Key (BTC, ETH), Pro (all) | Every nearby level as one price ladder, with measured hold rates |
 | GET | /plan/{coin} | Pro | Assembled trade plan |
 | GET | /rank?coins=… | Pro | Trade plans of several coins, ranked |
 | POST | /check | API Key | Pre-trade conditions check |
