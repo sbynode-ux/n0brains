@@ -61,11 +61,11 @@ The n0brains Macro Pulse — which synthesizes the USD high-impact macro calenda
 The Macro Pulse is generated daily at 07:00 UTC by **n0brains.com Signals Pro**, synthesizing the macro calendar with 7 days of intel signals. Available on all tiers:
 
 ```bash
-curl -H "X-API-Key: your_key" https://api.n0brains.com/macro/latest
+curl -H "X-API-Key: your_key" https://api.n0brains.com/macro
 ```
 
 Pro tier adds historical snapshots, full reasoning, and calendar risk details. Start free at [n0brains.com](https://n0brains.com).
 
 ## Methodology
 
-Macro Pulse sourced from the n0brains.com Signals Pro Macro API (`/macro/latest`). Synthesizes USD high-impact calendar events (FOMC, CPI, NFP, PPI, Retail Sales) with the last 7 days of intel signals. Sunday editions include a 30-day deep-dive. Data pulled at approximately 04:02 UTC on May 30, 2026.
+Macro Pulse sourced from the n0brains.com Signals Pro Macro API (`/macro`). Synthesizes USD high-impact calendar events (FOMC, CPI, NFP, PPI, Retail Sales) with the last 7 days of intel signals. Sunday editions include a 30-day deep-dive. Data pulled at approximately 04:02 UTC on May 30, 2026.
