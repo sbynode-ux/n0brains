@@ -59,7 +59,7 @@ REST, WebSocket, Webhooks, **MCP** (hosted Model Context Protocol server — dro
 ## Pricing
 
 - **Free** — $0/mo. 60 req/min, 15-minute signal delay, REST plus the free MCP tools, 3 trade checks a day.
-- **Pro** — $39.99/mo. 600 req/min, real-time signals, REST + WebSocket + Webhooks + every MCP tool, all sources and intelligence layers.
+- **Pro** — $39.99/mo. 600 req/min, real-time signals, REST + WebSocket + Webhooks + every MCP tool, all sources and intelligence layers. What each Pro tool answers, with real answers next to the free ones: https://n0brains.com/pro.md
 
 ## API
 

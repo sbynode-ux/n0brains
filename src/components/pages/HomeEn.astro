@@ -3,8 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { live } from "../../lib/live.js";
 import Ladder from "../Ladder.astro";
 import { summary, sampleRows, fullRows, word, cap, when } from "../../lib/proofview.js";
-import { FREE_TOOLS } from "../../data/tools.js";
+import { FREE_TOOLS, PRO_TOOLS } from "../../data/tools.js";
 const free = FREE_TOOLS.length;
+const proCount = PRO_TOOLS.length;
+const BAND = [["Who is crowded?", "Funding, buyers against sellers, order book, options and large traders"], ["Where are traders forced out?", "Liquidation maps of every coin"], ["What did this event do last time?", "Measured reactions to earlier releases and earnings"], ["Is this token a trap?", "Contract, minting, holders and sell tax"], ["How are my own trades going?", "A journal measured with real prices"]];
 const f = await live();
 const s = summary(f.types.value);
 const tools = f.tools.value.length;
@@ -74,6 +76,12 @@ Authorization: Bearer ACCESS_TOKEN</pre><h3 class="h3" style="margin-top:10px">W
 <Ladder />
 </div>
 </section>
+
+<section id="pro" class="start pro-band"><div class="wrap two" style="--min:440px;--gap:64px">
+<div class="col" style="gap:22px"><h2 class="h1">Pro: what a free key cannot see</h2><p class="lead">{proCount} more tools, signals without the 15 minute wait and unlimited checks, for $39.99 a month. Cancel any time.</p>
+<div class="row"><a href="/pro" class="b1">See everything in Pro</a></div></div>
+<table class="t"><tbody>{BAND.map(([q, t]) => <tr><th scope="row">{q}</th><td>{t}</td></tr>)}</tbody></table>
+</div></section>
 
 <section id="signals" class="sec"><div class="wrap col" style="gap:30px">
 <div class="two" style="--min:440px;--gap:64px"><h2 class="h2">Crypto signals, measured in public</h2>

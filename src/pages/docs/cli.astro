@@ -53,14 +53,14 @@ n0brains stream | jq -c 'select(.conviction=="strong")'`;
         <tr><td><code>similar &lt;query&gt;</code></td><td>Semantic similarity search (pro)</td></tr>
         <tr><td><code>levels &lt;coin&gt;</code></td><td>Support/resistance</td></tr>
         <tr><td><code>liquidation-map &lt;coin&gt;</code></td><td>Estimated liquidation-cluster zones</td></tr>
-        <tr><td><code>correlation [coin]</code></td><td>Correlation matrix, or one coin's corr+beta (<code>--vs</code>, <code>--coins</code>)</td></tr>
-        <tr><td><code>rotation</code></td><td>Altseason/rotation read</td></tr>
+        <tr><td><code>correlation [coin]</code></td><td>Correlation matrix, or one coin's corr+beta (<code>--vs</code>, <code>--coins</code>) (pro)</td></tr>
+        <tr><td><code>rotation</code></td><td>Altseason/rotation read (pro)</td></tr>
         <tr><td><code>macro</code></td><td>Macro conditions and calendar risk; per-asset bias when supported</td></tr>
         <tr><td><code>plan &lt;coin&gt;</code></td><td>Assembled trade plan — direction, entry, target, stop, R:R, options + warnings (pro)</td></tr>
         <tr><td><code>rank [--coins BTC,ETH,SOL]</code></td><td>Cross-asset ranking — which coin is the best trade now (pro)</td></tr>
-        <tr><td><code>narrative &lt;coin&gt;</code></td><td>Narrative context</td></tr>
-        <tr><td><code>trust &lt;coin&gt;</code></td><td>Trust/rug score</td></tr>
-        <tr><td><code>manipulation &lt;coin&gt;</code></td><td>Manipulation score</td></tr>
+        <tr><td><code>narrative &lt;coin&gt;</code></td><td>Narrative context (pro)</td></tr>
+        <tr><td><code>trust &lt;coin&gt;</code></td><td>Trust/rug score (pro)</td></tr>
+        <tr><td><code>manipulation &lt;coin&gt;</code></td><td>Manipulation score (pro)</td></tr>
         <tr><td><code>proof [--equity]</code></td><td>Live forward-return proof per signal type (+ equity curve)</td></tr>
         <tr><td><code>performance [--days N] [--tier N]</code></td><td>Backtest stats</td></tr>
         <tr><td><code>stream</code></td><td>Live signal stream over WebSocket (pro)</td></tr>

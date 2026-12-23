@@ -209,11 +209,11 @@ export const ru: Record<string, string> = {
   "Find where leveraged positions get flushed — which side is heavier and pulls price.":
     "Найдите, где сносит позиции с плечом — какая сторона тяжелее и тянет цену.",
   "Rotation / rebalance scout": "Разведчик ротации / ребалансировки",
-  "Is capital flowing into alts or into BTC? Surface the rotation candidates.":
-    "Капитал перетекает в альты или в BTC? Покажите кандидатов на ротацию.",
+  "Is capital flowing into alts or into BTC? Surface the rotation candidates. Needs Pro.":
+    "Капитал перетекает в альты или в BTC? Покажите кандидатов на ротацию. Нужен Pro.",
   "Sentiment-divergence finder": "Поиск дивергенций настроений",
-  "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other.":
-    "Замечайте расхождения между толпой и потоком: настроение в одну сторону, on-chain-сигналы в другую.",
+  "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other. Needs Pro.":
+    "Замечайте расхождения между толпой и потоком: настроение в одну сторону, on-chain-сигналы в другую. Нужен Pro.",
 
   // ── free vs pro ──
   "Free vs Pro": "Бесплатный vs Pro",

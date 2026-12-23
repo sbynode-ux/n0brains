@@ -150,7 +150,7 @@ const macroBrief =
 `Each morning, build me a crypto macro brief from the n0brains API
 (https://api.n0brains.com, header X-API-Key: ${KEY}):
   1. GET /macro            — regime, calendar risks, and any supported asset bias.
-  2. GET /rotation         — is capital rotating into alts or into BTC?
+  2. GET /rotation         — is capital rotating into alts or into BTC? (Pro; skip on a free key)
   3. GET /signals?urgency=high&limit=10  — the day's highest-urgency events.
 Summarize in 5 bullets: regime, any supported asset bias, calendar risk,
 rotation read, top catalyst. Never invent a bias the API withheld.
@@ -160,7 +160,8 @@ const tokenSafety =
 `Before I touch any token, screen it with the n0brains API
 (https://api.n0brains.com, header X-API-Key: ${KEY}):
   GET /trust/<TICKER>   — returns trust_score, rug_probability, is_honeypot,
-                          is_mintable, sell_tax, low_liquidity, flags.
+                          is_mintable, sell_tax, low_liquidity, flags, note.
+If trust_score is null, nothing was checked: read me the note, do not call it safe.
 If rug_probability > 0.5, is_honeypot is true, or "honeypot"/"high_sell_tax" is
 in flags, warn me loudly and tell me NOT to proceed. Otherwise summarize the
 risk. Analytical scam-screening, not a guarantee of safety.`;
@@ -203,8 +204,8 @@ const promptCards = [
   { id: "job-macro",      title: "Daily macro brief", sub: "A morning routine: regime, calendar risk, rotation, and any supported asset bias.", code: macroBrief },
   { id: "job-safety",     title: "Token safety screen", sub: "Screen any token for honeypot / rug risk before touching it. Needs Pro.", code: tokenSafety },
   { id: "job-liqhunt",    title: "Liquidation-magnet hunter", sub: "Find where leveraged positions get flushed — which side is heavier and pulls price.", code: liqHunt },
-  { id: "job-rotation",   title: "Rotation / rebalance scout", sub: "Is capital flowing into alts or into BTC? Surface the rotation candidates.", code: rotationRebal },
-  { id: "job-sentiment",  title: "Sentiment-divergence finder", sub: "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other.", code: sentDivergence },
+  { id: "job-rotation",   title: "Rotation / rebalance scout", sub: "Is capital flowing into alts or into BTC? Surface the rotation candidates. Needs Pro.", code: rotationRebal },
+  { id: "job-sentiment",  title: "Sentiment-divergence finder", sub: "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other. Needs Pro.", code: sentDivergence },
 ];
 
 // ── Client cards (step 02 chooser) ────────────────────────────────────

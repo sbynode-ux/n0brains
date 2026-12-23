@@ -91,18 +91,18 @@ Sign up: https://n0brains.com/signup
 | GET | /manipulation/{coin} | Pro | Manipulation score for asset |
 | GET | /trust/{coin} | Pro | Trust & scam score for token |
 | GET | /levels/{coin} | API Key | S/R levels from Hyperliquid order book |
-| GET | /indicators/{coin} | API Key | Technical indicators — RSI, MACD, SMA/EMA, Stochastic, Fibonacci, trend/momentum |
+| GET | /indicators/{coin} | Pro | Technical indicators — RSI, MACD, SMA/EMA, Stochastic, Fibonacci, trend/momentum |
 | GET | /liquidation-map/{coin} | API Key | CEX estimated liquidation-cluster zones (modeled from OI + leverage) |
 | GET | /liqmap/{coin} | API Key | DEX real on-chain liquidation map — actual positions (Hyperliquid + GMX), exact liq prices |
 | GET | /liquidation-heatmap/{coin} | API Key | CEX liquidation heatmap — price×time grid (default 166 days) |
 | GET | /liq-heatmap/{coin} | API Key | DEX real-position liquidation heatmap — price×time grid (BTC/ETH) |
-| GET | /correlation | API Key | Cross-asset return-correlation matrix (7d) |
-| GET | /correlation/{coin} | API Key | One coin's correlation + beta to BTC/ETH + peers |
-| GET | /rotation | API Key | Altseason/rotation read — into_alts / into_btc / neutral |
-| GET | /options/{coin} | API Key | Options analytics (BTC/ETH): ATM IV, skew, term structure, max-pain |
-| GET | /sentiment/{coin} | API Key | Aggregate sentiment — net lean, volume, velocity |
-| GET | /mindshare | API Key | Attention-share leaderboard — each asset's share + velocity |
-| GET | /mindshare/{coin} | API Key | One coin's mindshare share, rank, velocity |
+| GET | /correlation | Pro | Cross-asset return-correlation matrix (7d) |
+| GET | /correlation/{coin} | Pro | One coin's correlation + beta to BTC/ETH + peers |
+| GET | /rotation | Pro | Altseason/rotation read — into_alts / into_btc / neutral |
+| GET | /options/{coin} | Pro | Options analytics (BTC/ETH): ATM IV, skew, term structure, max-pain |
+| GET | /sentiment/{coin} | Pro | Aggregate sentiment — net lean, volume, velocity |
+| GET | /mindshare | Pro | Attention-share leaderboard — each asset's share + velocity |
+| GET | /mindshare/{coin} | Pro | One coin's mindshare share, rank, velocity |
 | GET | /market-opens | API Key | Crypto session opening prices (BTC/ETH/SOL) — Tokyo/London/NY |
 | GET | /price/{coin} | None | Current spot/mid price for one coin (Hyperliquid) |
 | GET | /prices?coins=… | None | Batch current prices in one call |
@@ -119,12 +119,13 @@ Sign up: https://n0brains.com/signup
 | GET | /rank?coins=… | Pro | Trade plans of several coins, ranked |
 | POST | /check | API Key | Pre-trade conditions check |
 | GET | /checks/history | API Key | Your past checks and their outcomes |
-| GET | /regime, /liquidity, /flows, /market-map | API Key | Cross-asset risk, liquidity and flows, and all three in one call |
+| GET | /regime | API Key | Risk-on or risk-off |
+| GET | /liquidity, /flows, /market-map | Pro | Liquidity, flows, and both with the regime in one call |
 | GET | /trend | API Key | Daily trend reading for BTC, ETH and SOL with its own forward record |
 | GET | /calendar | API Key | Scheduled macro and earnings events |
-| GET | /event-outlook | API Key | Upcoming events and past reactions to the same event |
+| GET | /event-outlook | Pro | Upcoming events and past reactions to the same event |
 | GET | /analogs | Pro | Past market states most similar to now, and what followed |
-| GET | /discovery | API Key | Signal combinations measured against realized returns |
+| GET | /discovery | Pro | Signal combinations measured against realized returns |
 | GET | /performance | None | Public win rate / PnL stats |
 | GET | /proof | None | Forward-return scoreboard — per-type win rate, excess vs BTC, CI, 30-day test result |
 | GET | /proof/equity | None | Illustrative equity curve over the types that pass the 30-day test |

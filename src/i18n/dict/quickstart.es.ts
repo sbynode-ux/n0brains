@@ -209,11 +209,11 @@ export const es: Record<string, string> = {
   "Find where leveraged positions get flushed — which side is heavier and pulls price.":
     "Encuentra dónde se barren las posiciones apalancadas — qué lado pesa más y arrastra el precio.",
   "Rotation / rebalance scout": "Explorador de rotación / rebalanceo",
-  "Is capital flowing into alts or into BTC? Surface the rotation candidates.":
-    "¿El capital fluye hacia las alts o hacia BTC? Destaca los candidatos de rotación.",
+  "Is capital flowing into alts or into BTC? Surface the rotation candidates. Needs Pro.":
+    "¿El capital fluye hacia las alts o hacia BTC? Destaca los candidatos de rotación. Requiere Pro.",
   "Sentiment-divergence finder": "Detector de divergencias de sentimiento",
-  "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other.":
-    "Detecta desajustes entre la masa y el flujo: el sentimiento hacia un lado, las señales on-chain hacia el otro.",
+  "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other. Needs Pro.":
+    "Detecta desajustes entre la masa y el flujo: el sentimiento hacia un lado, las señales on-chain hacia el otro. Requiere Pro.",
 
   // ── free vs pro ──
   "Free vs Pro": "Gratis vs Pro",
