@@ -57,7 +57,7 @@ Authorization: Bearer ACCESS_TOKEN</pre><p class="p">To use a person’s own pla
 <tr><th scope="row">What could go wrong with this trade?</th><td><code>check_trade</code></td><td class="n">{f.price("check")}</td></tr>
 <tr><th scope="row">Are there any signals right now?</th><td><code>get_actionable_signals</code></td><td class="n">{f.price("signals")}</td></tr>
 <tr><th scope="row">Who is crowded on BTC?</th><td><code>get_positioning</code></td><td class="n">{f.price("positioning")}</td></tr>
-<tr><th scope="row">Where would traders get liquidated?</th><td><code>get_liquidation_map</code></td><td class="n">{f.price("liquidation-map")}</td></tr>
+<tr><th scope="row">Where would traders get liquidated?</th><td><code>get_liquidation_map</code></td><td class="n">Pro. Estimate: {f.price("liquidation-map")}</td></tr>
 <tr><th scope="row">Where are support and resistance?</th><td><code>get_levels</code></td><td class="n">{f.price("levels")}</td></tr>
 <tr><th scope="row">What news could hit this trade?</th><td><code>get_event_outlook</code></td><td class="n">{f.price("event-outlook")}</td></tr>
 <tr><th scope="row">Is the market risk-on or risk-off?</th><td><code>get_market_regime</code></td><td class="n">{f.price("regime")}</td></tr>

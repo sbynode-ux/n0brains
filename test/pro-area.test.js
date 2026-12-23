@@ -39,7 +39,7 @@ test("Pro can be reached from every header, the phone menu, the footer, home, pr
 test("the reference says Pro for every address the Pro list names", () => {
   const docs = read("src/components/pages/DocsIndex.astro").split("\n").filter((l) => l.includes("method-get"));
   // These two open on a free key within limits, and say so in their own row.
-  const limited = new Set(["/signals", "/liquidation-map/{coin}"]);
+  const limited = new Set(["/signals", "/liqmap/{coin}"]);
   for (const { rest } of Object.values(PRO)) {
     if (!rest || limited.has(rest)) continue;
     const row = docs.filter((l) => l.replaceAll("{'{", "{").replaceAll("}'}", "}").includes(`<code>${rest}`));
