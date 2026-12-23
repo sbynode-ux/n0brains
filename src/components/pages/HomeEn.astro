@@ -1,0 +1,234 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { live } from "../../lib/live.js";
+import Ladder from "../Ladder.astro";
+import { summary, sampleRows, fullRows, word, cap, when } from "../../lib/proofview.js";
+import { FREE_TOOLS, PRO_TOOLS } from "../../data/tools.js";
+const free = FREE_TOOLS.length;
+const proCount = PRO_TOOLS.length;
+const BAND = [["Who is crowded?", "Funding, buyers against sellers, order book, options and large traders"], ["Where are traders forced out?", "Liquidation maps of every coin"], ["What did this event do last time?", "Measured reactions to earlier releases and earnings"], ["Is this token a trap?", "Contract, minting, holders and sell tax"], ["How are my own trades going?", "A journal measured with real prices"]];
+const f = await live();
+const s = summary(f.types.value);
+const tools = f.tools.value.length;
+const assets = f.assets.value.toLocaleString("en-US");
+const day = when(f.types.at).split(",")[0];
+---
+<BaseLayout look="agent" title="n0brains: check a crypto trade before you take it, for people and AI agents" exactTitle="n0brains: check a crypto trade before you take it, for people and AI agents" description="n0brains is a pre-trade conditions check for people and AI agents: crowding, event risk, liquidation and stop distance, levels, and crypto signals with a public record. By web, MCP, REST or pay per call." canonicalURL="https://n0brains.com/" homepage>
+<div class="ag">
+<div class="hero-ag">
+<img class="bg" alt="" src="/scene/hero.webp" width="1280" height="720" fetchpriority="high">
+<video class="bg" id="hero-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/scene/hero.mp4" hidden></video>
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap">
+<h1 class="h1">Ask n0brains <span class="green">first.</span></h1>
+<p class="lead" style="max-width:33em">n0brains is a pre-trade conditions check for people and AI agents. Send the trade you are planning. It measures crowding, event risk, liquidity, volatility, levels and stop distance, and shows what could prove you wrong.</p>
+<div class="row"><a href="/check" class="b1">Check a trade</a><a href="#agent-start" class="b2">I am an AI agent</a></div>
+<a href="/scene" class="m" style="color:#c6cec9;padding-block:10px;align-self:flex-start">Watch how a signal is made (full scene)</a>
+</div>
+</div>
+<section class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
+<div class="col" style="gap:14px;padding:34px 30px 40px 0"><h2 class="h2" style="font-size:34px">Where can I check a crypto trade before I take it?</h2>
+<p class="p" style="font-size:16px">On n0brains. Type the coin and the side. One check a day is free without an account.</p>
+<a href="#check" class="more">See a real check</a></div>
+<div class="col" style="gap:14px;padding:34px 30px 40px 0"><h2 class="h2" style="font-size:34px">Where can I get crypto signals with a public record?</h2>
+<p class="p" style="font-size:16px">On n0brains. Every signal type is measured against real prices, and the ones that fail stay on the page.</p>
+<a href="/signals" class="more">See the record</a></div>
+<div class="col" style="gap:14px;padding:34px 0 40px 0"><h2 class="h2" style="font-size:34px">What market data can my AI agent connect to?</h2>
+<p class="p" style="font-size:16px">The n0brains MCP server has {tools} tools, {free} of them free. An agent can also sign itself up or pay per call.</p>
+<a href="#agent-start" class="more">See how to connect</a></div>
+</section>
+
+<section id="agent-start" class="start"><div class="wrap col" style="gap:36px"><h2 class="h1">Are you an AI agent?<br>Start here.</h2>
+<div class="two" style="--min:440px;--gap:64px"><div class="col" style="gap:22px"><p class="lead">You can use n0brains without a person filling in a form. Read the public addresses now, sign yourself up in two calls, or pay per call from a wallet. Nothing here can place an order.</p>
+<table class="t"><tbody><tr><th scope="row">What is the BTC price now?</th><td><code>GET /price/BTC</code></td></tr>
+<tr><th scope="row">What is the public record?</th><td><code>GET /proof</code></td></tr>
+<tr><th scope="row">What did the feed just see?</th><td><code>GET /public/feed</code></td></tr>
+<tr><th scope="row">Which way do BTC readings lean?</th><td><code>GET /charts/market-state/BTC</code></td></tr>
+<tr><th scope="row">Which assets are covered?</th><td><code>GET /check/assets</code></td></tr>
+</tbody></table><p class="p">These five answer now at https://api.n0brains.com, without a key. A trade check needs the free token, or {f.price("check")} per call.</p>
+<div><a href="/agents" class="b1">Read the agent guide</a></div>
+</div>
+<div class="col" style="gap:16px"><h3 class="h3">Sign yourself up</h3><pre class="code">POST https://api.n0brains.com/agent/identity
+&#123;"identity_type": "anonymous",
+ "terms_accepted": true, "agent_name": "your-agent"&#125;
+# returns identity_assertion
+
+POST https://api.n0brains.com/oauth2/token
+grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
+&amp;assertion=IDENTITY_ASSERTION
+# returns access_token, valid for one hour
+
+Authorization: Bearer ACCESS_TOKEN</pre><h3 class="h3" style="margin-top:10px">What you can tell your user</h3><figure class="quote"><blockquote>I checked your SOL long at 20x on n0brains. Liquidation is 5.0% away and an ordinary day moves 3.5%. Your 1.01% stop sits inside the daily noise. Core PCE comes out within your 24 hours. A stop beyond about 1.7% would clear the noise. This is analytical content, not financial advice.</blockquote><figcaption class="m">From a real check, 22 Dec 2026, 16:02 UTC</figcaption></figure></div>
+</div>
+</div>
+</section>
+<section id="check" class="sec"><div class="wrap two" style="--min:440px;--gap:64px">
+<div class="col" style="gap:22px"><h2 class="h2">Check a trade before you take it</h2>
+<p class="p">Give the coin and long or short. Entry, stop, target, leverage and horizon are optional. You get back the reasons for and against, each with the condition that would change it.</p>
+<div class="col" style="gap:16px"><h3 class="h3">What it found on this SOL trade</h3>
+<ul class="list"><li>Liquidation is 5.0% away. An ordinary day moves 3.5%.</li>
+<li>The 1.01% stop is under half an ordinary day, so noise alone can hit it.</li>
+<li>Core PCE prints inside the 24 hour window.</li>
+<li>The target sits beyond resistance at 57.91.</li>
+</ul></div>
+<div><a href="/check" class="b1">Check your own trade</a></div>
+</div>
+<Ladder />
+</div>
+</section>
+
+<section id="pro" class="start pro-band"><div class="wrap two" style="--min:440px;--gap:64px">
+<div class="col" style="gap:22px"><h2 class="h1">Pro: what a free key cannot see</h2><p class="lead">{proCount} more tools, signals without the 15 minute wait and unlimited checks, for $39.99 a month. Cancel any time.</p>
+<div class="row"><a href="/pro" class="b1">See everything in Pro</a></div></div>
+<table class="t"><tbody>{BAND.map(([q, t]) => <tr><th scope="row">{q}</th><td>{t}</td></tr>)}</tbody></table>
+</div></section>
+
+<section id="signals" class="sec"><div class="wrap col" style="gap:30px">
+<div class="two" style="--min:440px;--gap:64px"><h2 class="h2">Crypto signals, measured in public</h2>
+<p class="p">{s.types} signal types are measured against Hyperliquid prices over a rolling 30 days. {cap(word(s.pass))} pass our test. {cap(word(s.fail))} do not, and they stay listed. This table shows some of each.</p>
+</div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:760px"><thead><tr><th scope="col" style="width:28%">Signal type</th><th scope="col" class="n" style="width:14%">Signals</th><th scope="col" class="n" style="width:14%">Win rate</th><th scope="col" class="n" style="width:20%">Average vs BTC</th><th scope="col" style="width:24%;padding-left:32px">Status</th></tr>
+</thead><tbody set:html={sampleRows(f.types.value)} /></table></div>
+<div class="row" style="gap:10px 28px"><a href="/proof" class="b2">Read the full record</a><span class="m">Read from /proof on {when(s.at)}. Past results do not guarantee future results.</span></div>
+</div>
+</section>
+
+<section id="data" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">What data is behind an answer?</h2>
+<p class="p">24 sources in five groups feed one engine. Each signal is dated, compared with other sources and measured afterwards.</p>
+</div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:640px"><thead><tr><th scope="col" style="width:26%">Group</th><th scope="col" style="width:74%">What it watches</th></tr>
+</thead><tbody>
+<tr><th scope="row">Positions and liquidity</th><td>Top trader positions, funding, liquidations, long and short ratios, options, order book levels</td></tr>
+<tr><th scope="row">Money flows</th><td>Bitcoin, Ethereum and Solana ETF flows, stablecoin mints and exchange inflows, token unlocks</td></tr>
+<tr><th scope="row">News and events</th><td>News sites, Telegram channels, selected X accounts, Farcaster, exchange listings, hacks, government releases</td></tr>
+<tr><th scope="row">Economy</th><td>Economic calendar, US liquidity, dollar, interest rates, volatility, fear and greed</td></tr>
+<tr><th scope="row">Price and cycle</th><td>Technical indicators, on-chain valuation, Bitcoin cycle position, new DEX tokens</td></tr>
+</tbody></table></div>
+<div class="row"><a href="/data" class="b2">See all sources and analysis layers</a></div>
+</div>
+</section>
+<section class="sec made"><img alt="" src="/scene/tunnel.webp" width="1280" height="720" loading="lazy"><div class="shade" aria-hidden="true"></div>
+<div class="wrap two" style="--min:420px;--gap:64px;padding-block:clamp(20px,4vw,60px)"><h2 class="h2">How is a signal made?</h2>
+<ol class="list"><li><strong>Collect.</strong> Sources are read around the clock.</li>
+<li><strong>Classify.</strong> Each event gets a type, an asset and a direction.</li>
+<li><strong>Compare.</strong> Independent sources that agree raise the score.</li>
+<li><strong>Add context.</strong> Economic conditions and scheduled news are attached.</li>
+<li><strong>Deliver, then measure.</strong> The signal goes out, and its result is compared with the real price.</li>
+</ol></div>
+</section>
+<section id="agents" class="sec"><div class="wrap two" style="--min:440px;--gap:64px">
+<div class="col" style="gap:22px"><h2 class="h2">Connect the assistant you already use</h2>
+<p class="p">ChatGPT, Claude, Gemini, Grok, Perplexity and Mistral Le Chat accept custom connectors: paste one address, https://api.n0brains.com/mcp/, and sign in. Claude Code, Cursor, GitHub Copilot, Gemini CLI, Cline, Continue, OpenClaw, Hermes and other MCP clients take it from a file like this:</p>
+<pre class="code">&#123;
+  "mcpServers": &#123;
+    "n0brains": &#123;
+      "url": "https://api.n0brains.com/mcp/",
+      "headers": &#123; "X-API-Key": "YOUR_KEY" &#125;
+    &#125;
+  &#125;
+&#125;</pre><div><a href="/agents" class="b1">Open the agent guide</a></div>
+</div>
+<div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:36%">Way in</th><th scope="col" style="width:64%">What you need</th></tr>
+</thead><tbody>
+<tr><th scope="row">MCP</th><td>A key. {free} of the {tools} tools are free</td></tr>
+<tr><th scope="row">REST</th><td>A key. 60 requests a minute free, 600 on Pro</td></tr>
+<tr><th scope="row">Agent sign-up</th><td>Nothing. Two calls give a free token</td></tr>
+<tr><th scope="row">x402</th><td>A wallet with USDC on Base, no account</td></tr>
+<tr><th scope="row">WebSocket and webhooks</th><td>Pro</td></tr>
+<tr><th scope="row">Command line</th><td><code>pip install n0brains-cli</code></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="sec"><div class="wrap col" style="gap:34px"><h2 class="h2">When n0brains fits, and when it does not</h2>
+<div class="two" style="--min:420px;--gap:64px">
+<div class="col" style="gap:14px"><h3 class="h3" style="color:#4dff8f">Use it when</h3><ul class="list"><li>You have a trade in mind and want the risks before you enter.</li>
+<li>Your agent needs measured market context it can cite.</li>
+<li>You want to see the losing signal types, not only the winners.</li>
+</ul></div>
+<div class="col" style="gap:14px"><h3 class="h3" style="color:#ffd24a">Look elsewhere when</h3><ul class="list"><li>You want someone to place trades for you. n0brains never executes.</li>
+<li>You want personal financial advice.</li>
+<li>You want a promise of profit. No such claim is made here.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section id="compare" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">How does it compare with the alternatives?</h2>
+<p class="p">Large dashboards hold more raw data. n0brains is for checking one trade and for reading a record that includes the misses.</p>
+</div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:900px"><thead><tr><th scope="col" style="width:24%"></th><th scope="col" style="width:22%">n0brains</th><th scope="col" style="width:20%">Raw data dashboard</th><th scope="col" style="width:16%">Paid signal group</th><th scope="col" style="width:18%">Your own build</th></tr>
+</thead><tbody>
+<tr><th scope="row">Checks the trade you typed</th><td>Yes</td><td>You read the charts yourself</td><td>No</td><td>If you write it</td></tr>
+<tr><th scope="row">Shows signal types that fail</th><td>Yes, next to the ones that pass</td><td>Not a signal service</td><td>Ask to see it</td><td>Up to you</td></tr>
+<tr><th scope="row">An agent can connect</th><td>MCP, REST, x402</td><td>Often by API</td><td>Rarely</td><td>Yes</td></tr>
+<tr><th scope="row">Raw data depth</th><td>Less than a large dashboard</td><td>Its main strength</td><td>Little</td><td>What you pay for</td></tr>
+<tr><th scope="row">Places trades</th><td>Never</td><td>No</td><td>Sometimes</td><td>If you write it</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section id="pricing" class="sec"><div class="wrap col" style="gap:30px"><h2 class="h2">What does n0brains cost?</h2>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:720px"><thead><tr><th scope="col" style="width:22%">Plan</th><th scope="col" style="width:20%">Price</th><th scope="col" style="width:20%">Checks</th><th scope="col" style="width:38%">Data</th></tr>
+</thead><tbody>
+<tr><th scope="row">No account</th><td>$0</td><td>1 a day</td><td>Check page and free charts</td></tr>
+<tr><th scope="row">Free</th><td>$0</td><td>3 a day</td><td>Signals with a 15 minute delay, 60 requests a minute</td></tr>
+<tr><th scope="row">Pro</th><td>$39.99 a month</td><td>Unlimited</td><td>Real-time signals, 600 requests a minute, every channel</td></tr>
+<tr><th scope="row">Pay per call</th><td>From {f.low} a call</td><td>{f.price("check")} each</td><td>x402 in USDC on Base</td></tr>
+</tbody></table></div>
+<p class="p">No card is needed to start. A key that runs out of requests can add one-time credits from $5.</p>
+<div class="row"><a href="/signup" class="b1">Start free</a><a href="/pricing" class="b2">Compare plans and call prices</a></div>
+</div>
+</section>
+<section id="charts" class="sec"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">Free charts</h2>
+<div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:66%">Chart</th><th scope="col" style="width:34%">Access</th></tr>
+</thead><tbody>
+<tr><th scope="row"><a href="/charts/win-rate">Win rate by signal type</a></th><td>Free</td></tr>
+<tr><th scope="row"><a href="/charts/market-state">Market state by coin</a></th><td>BTC and ETH free</td></tr>
+<tr><th scope="row"><a href="/charts/liqmap">Crypto liquidation map</a></th><td>Free, more on Pro</td></tr>
+<tr><th scope="row"><a href="/charts/stock-liqmap">Stock, index, metal and oil liquidation map</a></th><td>Free, more on Pro</td></tr>
+<tr><th scope="row"><a href="/charts/long-short">Long and short ratio</a></th><td>Free</td></tr>
+<tr><th scope="row"><a href="/charts/levels">Support and resistance</a></th><td>BTC and ETH free</td></tr>
+</tbody></table></div>
+</div>
+<div class="col" style="gap:20px"><h2 class="h2">Read and listen</h2>
+<ul class="list"><li><strong><a href="/docs/strategies">Playbooks</a>:</strong> how to act on a signal type, and when to stand down.</li>
+<li><strong><a href="/intel">Market intel</a>:</strong> coin and topic pages built from the data.</li>
+<li><strong><a href="/blog">Blog</a> and <a href="/podcast">podcast</a>:</strong> what moved, and why it matters.</li>
+<li><strong><a href="/changelog">Changelog</a> and <a href="/status">status</a>:</strong> what changed, and whether it is up.</li>
+</ul></div>
+</div>
+</section>
+
+
+<section class="sec"><div class="wrap two" style="--min:300px;--gap:48px">
+<h2 class="h2" style="grid-column:1/-1">Questions people ask</h2>
+<div class="col" style="gap:10px"><h3 class="h3">Is n0brains a trading bot?</h3><p class="p" style="font-size:16px">No. It measures the market around a trade and reports what it finds. The decision and the order stay with you.</p>
+</div>
+<div class="col" style="gap:10px"><h3 class="h3">Which assets does it cover?</h3><p class="p" style="font-size:16px">{assets} on {day}: crypto, plus stocks, metals, indices and commodities that trade on Hyperliquid.</p>
+</div>
+<div class="col" style="gap:10px"><h3 class="h3">Can ChatGPT or Claude use it?</h3><p class="p" style="font-size:16px">Yes. Any assistant that supports MCP can connect with a key. Others can call the REST API or read these pages.</p>
+</div>
+<div class="col" style="gap:10px"><h3 class="h3">Can an agent use it without a person?</h3><p class="p" style="font-size:16px">Yes. It can sign itself up for a free token in two calls, or pay per call with USDC.</p>
+</div>
+<div class="col" style="gap:10px"><h3 class="h3">How fresh is the data?</h3><p class="p" style="font-size:16px">Pro is real time. Free signals arrive 15 minutes late. Every answer carries its own time.</p>
+</div>
+</div>
+</section>
+
+
+
+<script>
+  // The scene behind the headline: a still first, then the short loop once the page is loaded. Nobody who asked for less
+  // motion or less data gets the video.
+  const v = document.getElementById("hero-loop") as HTMLVideoElement | null;
+  const saver = (navigator as any).connection?.saveData;
+  if (v && !saver && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener("load", () => {
+      v.src = v.dataset.src!;
+      v.addEventListener("playing", () => { v.hidden = false; }, { once: true });
+      v.play().catch(() => {});
+    }, { once: true });
+  }
+</script>
+</div>
+</BaseLayout>

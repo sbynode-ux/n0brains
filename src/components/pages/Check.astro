@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { useTranslations, toLocale, navHref } from "../../i18n/ui";
+import CheckAnswer from "../CheckAnswer.astro";
 import examples from "../../data/check-examples.json";
 
 const locale = toLocale(Astro.currentLocale);
@@ -99,8 +100,10 @@ const jsT = {
   title={t("check")}
   description={t("Check your trade before you enter. Type the coin and the side and see what could prove you wrong: scheduled events, crowding, liquidation distance against an ordinary day's move, a stop inside the noise. One free check a day, no account.")}
   canonicalURL={canonicalURL}
+  look={locale === "en" ? "agent" : "classic"}
+  exactTitle={locale === "en" ? "Where can I check a crypto trade before I take it? | n0brains" : undefined}
 >
-  <section class="check-page" id="ck-page">
+  <section class:list={["check-page", { "ck-wide": locale === "en" }]} id="ck-page">
     <h1>{t("Check your trade first.")}</h1>
     <p class="ck-sub">{t("Type the trade you are planning. See what could prove you wrong before you enter.")}</p>
 
@@ -207,6 +210,7 @@ const jsT = {
       </details>
     </div>
   </section>
+  {locale === "en" && <CheckAnswer />}
 
   <script type="application/json" id="ck-i18n" set:html={JSON.stringify(jsT).replace(/</g, "\\u003c")}></script>
 
@@ -647,6 +651,9 @@ const jsT = {
     /* global on purpose: the result is written by the script, and scoped rules never reach script-made elements */
     .check-page { --ck-line: #262626; --ck-field: #3a3a3a; --ck-soft: #9a9a9a; --ck-red: #ff6b5e; --ck-amber: #f0a63c; color: #b4b4b4; }
     .check-page [hidden] { display: none !important; }
+    /* English page: the main column is full width, so the form keeps the old measure by itself. */
+    .check-page.ck-wide { max-width: var(--max-width-app); margin: 0 auto; padding: 40px 24px 64px; }
+    @media (max-width: 600px) { .check-page.ck-wide { padding: 24px 16px 48px; } }
     .check-page h1 { margin: 0; color: var(--text-heading); font: 700 2.1rem/1.15 var(--font-body); letter-spacing: -.01em; text-transform: none; }
     .check-page h2, .check-page h3 { margin: 0; color: var(--text-heading); font: 700 .95rem/1.35 var(--font-body); letter-spacing: 0; text-transform: none; }
     .check-page p { margin: 0; }

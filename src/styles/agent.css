@@ -1,0 +1,163 @@
+/* The answer-first pages (home, agents, signals, data, pricing, record, and the text under the check form).
+   Everything is scoped to .ag so the older pages keep their own look. */
+.ag-page { background: #03050a; }
+main.ag-main { max-width: none; padding: 0; animation-name: agIn; }
+@keyframes agIn { from { opacity: 0; } to { opacity: 1; } }
+
+.ag { --g: #00ff5a; --g2: #4dff8f; --line: #18211c; color: #f2f5f3; font-family: var(--font-body); line-height: 1.6; }
+.ag a { color: var(--g2); text-decoration: underline; text-underline-offset: 3px; }
+.ag a:hover { color: #fff; }
+.ag :focus-visible { outline: 2px solid #ffd24a; outline-offset: 3px; }
+
+.ag .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 3.2vw, 40px); }
+.ag .sec { border-top: 1px solid var(--line); padding-block: clamp(52px, 6vw, 88px); }
+.ag .col { display: flex; flex-direction: column; min-width: 0; }
+.ag .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.ag .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 420px), 100%), 1fr)); gap: 28px var(--gap, 56px); }
+.ag .two > * { min-width: 0; }
+
+.ag h1, .ag h2 { font-family: var(--font-display); font-weight: 400; color: #f2f5f3; text-wrap: balance; letter-spacing: 0; }
+.ag .h1 { font-size: clamp(54px, 8vw, 112px); line-height: .9; }
+.ag .q1 { font-size: clamp(46px, 5.4vw, 76px); line-height: .95; }
+.ag .h2 { font-size: clamp(36px, 4.2vw, 56px); line-height: 1; }
+.ag .h3 { font-family: var(--font-body); font-weight: 700; font-size: 20px; line-height: 1.35; color: #f2f5f3; text-wrap: pretty; letter-spacing: 0; text-transform: none; }
+.ag .p { font-size: 17px; color: #c6cec9; max-width: 66ch; text-wrap: pretty; }
+.ag .lead { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: #e6ebe8; max-width: 60ch; text-wrap: pretty; }
+.ag .m { font-family: var(--font-mono); font-size: 13px; color: #94a099; }
+.ag .green { color: var(--g); }
+.ag .list { padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.5; color: #c6cec9; }
+.ag .list strong { color: #f2f5f3; }
+.ag .more { font: 700 15px var(--font-mono); padding-block: 10px; margin-top: auto; align-self: flex-start; }
+
+.ag a.b1, .ag a.b2 { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; font-family: var(--font-mono); font-size: 15px; text-decoration: none; border-radius: 4px; }
+.ag a.b1 { background: var(--g); color: #03050a; font-weight: 700; }
+.ag a.b1:hover { background: #fff; color: #03050a; }
+.ag a.b2 { border: 1px solid #3d5a48; color: #f2f5f3; background: #03050acc; }
+.ag a.b2:hover { border-color: var(--g); }
+
+.ag .code { width: 100%; padding: 20px 22px; background: #080d0a; border: 1px solid #1f2b24; border-radius: 6px; overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.65; color: #cfe8d8; white-space: pre; }
+.ag code { font-family: var(--font-mono); font-size: 15px; color: var(--g2); overflow-wrap: anywhere; }
+.ag .quote { padding: 24px 26px; background: #080d0a; border: 1px solid #1f2b24; border-radius: 6px; display: flex; flex-direction: column; gap: 14px; }
+.ag .quote blockquote { font-size: 18px; color: #e6ebe8; }
+
+.ag .scroll { overflow-x: auto; }
+.ag .t { border-collapse: separate; border-spacing: 0; width: 100%; min-width: var(--mw, 0); font-size: 16px; line-height: 1.5; color: #c6cec9; font-variant-numeric: tabular-nums; }
+.ag .t th, .ag .t td { text-align: left; vertical-align: top; padding: 13px 18px 13px 0; border-bottom: 1px solid var(--line); }
+.ag .t thead th { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: #94a099; border-bottom-color: #34473b; }
+.ag .t tbody th { font-weight: 700; color: #f2f5f3; }
+.ag .t .n { text-align: right; }
+.ag .t .st { padding-left: 32px; }
+.ag .t .ok { color: var(--g2); }
+.ag .t .grp th { padding-top: 34px; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.1; }
+.ag .t thead .wr, .ag .t .wr > div { padding-left: 28px; }
+.ag .t .wr > div { display: flex; align-items: center; gap: 14px; }
+.ag .t .wr span { min-width: 52px; }
+.ag .t .wr i { position: relative; flex: 1; min-width: 90px; height: 14px; background: linear-gradient(90deg, transparent calc(50% - 1px), #5b6d62 calc(50% - 1px), #5b6d62 50%, transparent 50%), linear-gradient(0deg, transparent 6px, #223029 6px, #223029 8px, transparent 8px); }
+.ag .t .wr b { position: absolute; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #94a099; }
+.ag .t .wr b.ok { background: var(--g); }
+
+/* Hero: the page starts under the transparent header. */
+.ag .hero-ag { position: relative; overflow: hidden; margin-top: calc(-1 * var(--header-height)); padding-top: var(--header-height); }
+.ag .hero-ag .bg { position: absolute; top: 0; right: 0; width: max(74%, min(100%, 900px)); height: 100%; object-fit: cover; object-position: 50% 45%; }
+.ag .hero-ag .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #03050a 26%, #03050ab8 44%, #03050a00 66%), linear-gradient(0deg, #03050a 0%, #03050a00 26%), linear-gradient(180deg, #03050ab0 0%, #03050a00 20%); }
+.ag .hero-ag .wrap { position: relative; padding-block: clamp(48px, 6vw, 84px) clamp(56px, 7vw, 100px); display: flex; flex-direction: column; gap: 26px; }
+.ag .top { padding-block: clamp(44px, 5vw, 72px); }
+
+/* The one loud block on the site: it is for the agent. */
+.ag .start { background: var(--g); padding-block: clamp(52px, 6vw, 88px); }
+.ag .start h2, .ag .start .h3, .ag .start .lead, .ag .start .p { color: #03050a; }
+.ag .start .t th, .ag .start .t td { color: #03050a; border-bottom-color: #03050a40; }
+.ag .start .t code { color: #03050a; font-weight: 700; }
+.ag .start a.b1 { background: #03050a; color: #f2f5f3; }
+.ag .start :focus-visible { outline-color: #03050a; }
+
+.ag .made { position: relative; overflow: hidden; }
+.ag .made > img { position: absolute; top: 0; left: 0; width: min(100%, 960px); height: 100%; object-fit: cover; }
+.ag .made .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #03050a66 0%, #03050ad9 48%, #03050a 74%), linear-gradient(0deg, #03050a 0%, #03050a00 25%, #03050a00 75%, #03050a 100%); }
+.ag .made .wrap { position: relative; }
+
+/* English header and footer (every English page). */
+.rail-en { gap: 22px; }
+.rail.rail-en a:not(.rail-cta) { font-family: var(--font-body); font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #d5dcd8; padding-block: 10px; }
+.rail.rail-en a:not(.rail-cta):hover { color: #fff; }
+.rail.rail-en a.active { color: #4dff8f; }
+#site-header:has(.rail-en) .inner { max-width: 1200px; padding-inline: clamp(18px, 3.2vw, 40px); }
+.foot-en { border-top: 1px solid #18211c; text-align: left; padding: 48px 0 40px; background: #03050a; }
+.foot-en .inner { max-width: 1200px; padding-inline: clamp(20px, 3.2vw, 40px); display: flex; flex-direction: column; gap: 30px; }
+.foot-en .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px 32px; font-family: var(--font-body); font-size: 15px; }
+.foot-en nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.foot-en nav strong { color: #f2f5f3; padding-block: 8px; }
+.foot-en nav a { color: #b9c4bd; padding-block: 8px; }
+.foot-en nav a:hover { color: #4dff8f; }
+.foot-en .footer-socials { justify-content: flex-start; }
+.foot-en .fine { font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: #a3aea8; max-width: 80ch; text-align: left; }
+.foot-en .fine a { color: #b9c4bd; text-decoration: underline; text-underline-offset: 3px; }
+/* On a phone the status column is off the screen, so the first cell says it. The text comes from the row itself. */
+@media (max-width: 700px) {
+  .ag th[data-st]::after { content: attr(data-st) / ""; display: block; font-weight: 400; font-size: 13px; color: #a9b4ae; }
+  .ag th[data-st].pass::after { color: #00ff5a; }
+}
+@media (max-width: 1080px) { .ag .hero-ag { --header-height: 54px; } }
+@media (prefers-reduced-motion: reduce) { .ag video.bg { display: none; } }
+
+/* The line for machines, on every English page. */
+.bot-line { background: #03050a; border-bottom: 1px solid #18211c; }
+.bot-line p { max-width: 1200px; margin: 0 auto; padding: 7px clamp(20px, 3.2vw, 40px); font: 12px/1.7 var(--font-mono); color: #94a099; }
+.bot-line b { color: #00ff5a; }
+.bot-line i { font-style: normal; color: #3d5a48; padding-inline: 6px; }
+.bot-line a { color: #c6cec9; text-decoration: none; }
+.bot-line a:hover { color: #4dff8f; text-decoration: underline; }
+.bot-line.in-page { background: none; border: 0; }
+.bot-line.in-page p { padding: 0 0 18px; }
+@media (max-width: 700px) { .bot-line i { display: none; } .bot-line a { display: inline-block; margin-right: 10px; } }
+
+/* Pro has one colour everywhere: gold. Free and "start" stay green. */
+.ag .gold { color: #ffd24a; }
+.ag a.b1.gold-b { background: #ffd24a; }
+.ag a.b1.gold-b:hover { background: #fff; }
+.pro-page .top { background: radial-gradient(60% 120% at 88% 0%, #ffd24a1f 0%, #03050a00 70%); }
+.ag .t thead th.gold { color: #ffd24a; }
+.ag .t td.hi { color: #f2f5f3; }
+.ag code.dim { color: #94a099; font-size: 13px; }
+.versus { display: flex; flex-direction: column; }
+.v-head, .v-row { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 50fr) minmax(0, 24fr); gap: 0 32px; }
+.v-head { font: 13px var(--font-mono); color: #94a099; padding-bottom: 12px; }
+.v-head .gold { padding-left: 24px; }
+.v-row { border-top: 1px solid #34473b; }
+.v-row > * { padding-block: 24px; }
+.v-pro { background: #ffd24a12; border-left: 3px solid #ffd24a; padding-inline: 21px 24px; display: flex; flex-direction: column; gap: 10px; }
+.v-pro p { font-size: 18px; line-height: 1.5; color: #f2f5f3; }
+.v-free p { font-size: 16px; color: #94a099; }
+.v-tag { display: none; font: 700 13px var(--font-mono); color: #94a099; }
+.v-tag.gold { color: #ffd24a; }
+@media (max-width: 860px) {
+  .v-head { display: none; }
+  .v-row { grid-template-columns: minmax(0, 1fr); padding-block: 26px; }
+  .v-row > * { padding-block: 0; }
+  .v-row .v-pro { padding-block: 16px; margin-top: 14px; }
+  .v-free { display: flex; gap: 12px; padding: 14px 0 0 24px; }
+  .v-tag { display: block; }
+}
+/* The Pro block on the home page: as loud as the agent block, in its own colour. */
+.ag .start.pro-band { background: #ffd24a; }
+/* The way in, in every header. */
+.rail a.rail-pro, .rail.rail-en a.rail-pro:not(.rail-cta) { color: #ffd24a; border: 1px solid #ffd24a; border-radius: 4px; padding: 5px 13px; font-weight: 700; }
+.rail a.rail-pro:hover, .rail.rail-en a.rail-pro:not(.rail-cta):hover, .rail a.rail-pro.active, .rail.rail-en a.rail-pro.active { background: #ffd24a; color: #03050a; }
+/* Where the menu is folded away, the way in stays outside it. */
+html:not([lang="en"]) .rail { gap: 13px; }
+#header-logo { white-space: nowrap; }
+.head-pro { display: none; margin-left: auto; padding: 4px 12px; border: 1px solid #ffd24a; border-radius: 4px; color: #ffd24a; font: 700 14px var(--font-body); }
+.head-pro:hover { background: #ffd24a; color: #03050a; }
+@media (max-width: 1080px) { .head-pro { display: inline-flex; } }
+@media (max-width: 1259px) { html:not([lang="en"]) .head-pro { display: inline-flex; } }
+/* The tool list on a phone: one block per question instead of a table cut at the edge. */
+@media (max-width: 760px) {
+  .ag .t.stack { min-width: 0; }
+  .ag .t.stack thead { display: none; }
+  .ag .t.stack, .ag .t.stack tbody, .ag .t.stack tr, .ag .t.stack th, .ag .t.stack td { display: block; width: auto !important; }
+  .ag .t.stack tr:not(.grp) { padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .ag .t.stack tr:not(.grp) > * { padding: 0 0 6px; border: 0; }
+  .ag .t.stack td.n { text-align: left; font-size: 14px; color: #94a099; }
+  .ag .t.stack td.n::before { content: "One call: "; }
+}
+.sheet-link.sheet-pro .sheet-name { color: #ffd24a; }

@@ -924,6 +924,21 @@ footer .footer-socials svg { display: block; }
   vertical-align: top;
 }
 
+/* On a phone: the address table puts its description under the address, other wide tables scroll. Before, the last column
+   was cut off at the edge of the screen. */
+@media (max-width: 700px) {
+  .docs-page table { display: block; overflow-x: auto; }
+  .docs-page td, .docs-page .card th, .docs-page .card td { padding: 8px 6px; }
+  .docs-page td code { overflow-wrap: anywhere; }
+  .docs-page td:last-child { min-width: 150px; }
+  .docs-page td:first-child:has(code) { min-width: 118px; }
+  .docs-page table:has(.method) thead { display: none; }
+  .docs-page table:has(.method) tbody { display: block; }
+  .docs-page table:has(.method) tr { display: flex; flex-wrap: wrap; align-items: baseline; border-bottom: 1px solid var(--border); }
+  .docs-page table:has(.method) td { border-bottom: 0; }
+  .docs-page table:has(.method) td:last-child { flex: 1 1 100%; padding-top: 0; }
+}
+
 .docs-page .card pre {
   background: #080808;
   border: 1px solid var(--border);

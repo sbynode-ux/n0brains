@@ -34,8 +34,8 @@ export const ru: Record<string, string> = {
   // ── card descriptions ──
   "Every signal type measured against real post-signal price action — win rate, excess vs BTC, confidence intervals. Audited live, not a backtest.":
     "Каждый тип сигнала измеряется по реальному движению цены после сигнала — винрейт, превышение над BTC, доверительные интервалы. Проверяется вживую, а не бэктест.",
-  "Live bull / bear / neutral consensus across proven signal voters, per coin, regime-aware. The dial nobody else publishes.":
-    "Живой бычий / медвежий / нейтральный консенсус проверенных источников сигналов, по каждой монете, с учётом режима. Индикатор, который больше никто не публикует.",
+  "Live bull / bear / neutral consensus of the signal types that pass our 30-day test, per coin, regime-aware.":
+    "Живой бычий / медвежий / нейтральный консенсус типов сигналов, прошедших наш 30-дневный тест, по каждой монете, с учётом режима.",
   "Real on-chain DEX positions (Hyperliquid) binned into liquidation clusters — plus modeled CEX intensity. BTC, ETH and SOL free, every coin with Pro.":
     "Реальные on-chain позиции DEX (Hyperliquid), сгруппированные в кластеры ликвидаций — плюс смоделированная интенсивность CEX. BTC, ETH и SOL бесплатно, все монеты с Pro.",
   "Liquidation clusters for tokenized stocks, indices, metals and commodities (NVDA, TSLA, S&P 500, gold, oil) — real on-chain positions from Hyperliquid HIP-3 perp DEXs. Nobody else maps these.":

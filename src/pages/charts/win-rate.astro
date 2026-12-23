@@ -14,7 +14,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <h1>WIN-RATE<br /><span class="accent">SCOREBOARD</span></h1>
       <p class="lede">
         Every directional signal type, scored against real post-signal price —
-        Hyperliquid 1h candles, 24h horizon, rolling 30 days. <strong>Proven</strong>
+        Hyperliquid 1h candles, 24h horizon, rolling 30 days. <strong>Passing</strong>
         means 30+ signals, beats BTC, profitable on its own, 95% CI above zero.
         The exact gate behind <code>conviction: strong</code>.
         <a href="/proof">Full methodology →</a>
@@ -23,7 +23,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <!-- Headline stat band -->
     <div class="stat-band" id="stat-band">
-      <div class="stat"><span class="stat-num" id="stat-proven">—</span><span class="stat-lbl">proven types</span></div>
+      <div class="stat"><span class="stat-num" id="stat-proven">—</span><span class="stat-lbl">types passing</span></div>
       <div class="stat"><span class="stat-num" id="stat-tracked">—</span><span class="stat-lbl">types tracked</span></div>
       <div class="stat"><span class="stat-num pos" id="stat-bestwin">—</span><span class="stat-lbl">best win rate</span></div>
       <div class="stat"><span class="stat-num pos" id="stat-bestedge">—</span><span class="stat-lbl">best edge vs BTC</span></div>
@@ -31,7 +31,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     </div>
 
     <!-- Proven: hero cards -->
-    <div class="section-label"><span class="sl-tick"></span>PROVEN — these clear the gate</div>
+    <div class="section-label"><span class="sl-tick"></span>PASSING NOW — these clear the 30-day test</div>
     <div id="wr-proven" class="proven-grid"><div class="wr-skel">loading…</div></div>
 
     <!-- Demoted: the honesty section -->
@@ -42,7 +42,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     <div class="cta-strip">
       <div>
-        <strong>Pipe proven signals into your agent.</strong>
+        <strong>Send the measured signals to your agent.</strong>
         <span>REST · WebSocket · MCP · x402 — <code>conviction: strong</code> flags built in.</span>
       </div>
       <a class="btn-primary" href="/signup?utm_source=charts&utm_medium=chart&utm_campaign=win-rate">Start free →</a>
@@ -79,7 +79,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   function provenCards(types) {
     const proven = types.filter((t) => t.tradeable).sort((a, b) => b.excess_pct - a.excess_pct);
     const el = $("wr-proven");
-    if (!proven.length) { el.innerHTML = "<div class='wr-empty'>no proven types right now — and we'd tell you</div>"; return; }
+    if (!proven.length) { el.innerHTML = "<div class='wr-empty'>no type passes right now</div>"; return; }
     const maxEdge = Math.max(...proven.map((t) => t.excess_pct), 1);
     el.innerHTML = proven.map((t, i) => {
       const c = PALETTE[i % PALETTE.length];
@@ -91,7 +91,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <article class="pcard" style="--c:${c}">
           <header class="pcard-top">
             <span class="pcard-name">${t.signal_type}</span>
-            <span class="pcard-badge">PROVEN</span>
+            <span class="pcard-badge">PASSING</span>
           </header>
           <div class="pcard-mid">
             <div class="ring" style="${ring}">
@@ -137,7 +137,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     }
     const proven = data.types.filter((t) => t.tradeable).length;
     $("wr-status-text").textContent =
-      proven + " of " + data.types.length + " proven · " + data.window_days + "d · " + data.horizon + " horizon · live";
+      proven + " of " + data.types.length + " passing · " + data.window_days + "d · " + data.horizon + " horizon · live";
     statBand(data.types);
     provenCards(data.types);
     demotedList(data.types);

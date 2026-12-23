@@ -1,26 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { live } from '../../lib/live.js';
 const title = "x402 Pay-Per-Call — n0brains";
-const routes = [
-  ["GET /x402/signals", "$0.01", "Classified signals"],
-  ["GET /x402/rotation", "$0.005", "Altseason/rotation read"],
-  ["GET /x402/correlation/{coin}", "$0.005", "Correlation + beta to BTC/ETH"],
-  ["GET /x402/liquidation-map/{coin}", "$0.01", "Estimated liquidation zones"],
-  ["GET /x402/levels/{coin}", "$0.005", "Support/resistance"],
-  ["GET /x402/macro", "$0.005", "Macro conditions; asset bias withheld when unsupported"],
-  ["GET /x402/regime", "$0.01", "Risk-on or risk-off score with its components"],
-  ["GET /x402/liquidity", "$0.005", "Fed net liquidity, stablecoins, open interest, taker flow"],
-  ["GET /x402/flows", "$0.005", "Capital flows across crypto and traditional markets"],
-  ["GET /x402/market-map", "$0.02", "Regime, liquidity and flows in one call"],
-  ["GET /x402/discovery", "$0.02", "Signal combinations under test, with their measured results"],
-  ["GET /x402/plan/{coin}", "$0.02", "Assembled trade plan — direction, entry, target, stop, R:R, options + warnings"],
-  ["GET /x402/rank", "$0.03", "Cross-asset ranking of the assembled plans for BTC, ETH and SOL"],
-  ["GET /x402/calendar", "$0.005", "Upcoming US macro releases and tracked earnings"],
-  ["GET /x402/analogs", "$0.01", "Similar past market states and what followed"],
-  ["GET /x402/event-outlook", "$0.005", "Upcoming events with their measured past reactions"],
-  ["GET /x402/positioning/{coin}", "$0.01", "Who is crowded: funding, taker flow, open interest, options, whales"],
-  ["GET /x402/check", "$0.02", "Pre-trade check: crowding, event risk, liquidation distance, stop noise"],
-];
+// Prices come from the API at build time (the same list the payment gate uses); only the descriptions are written here.
+const RETURNS: Record<string, string> = {
+  "signals": "Classified signals",
+  "rotation": "Altseason/rotation read",
+  "correlation": "Correlation + beta to BTC/ETH",
+  "liquidation-map": "Estimated liquidation zones",
+  "levels": "Support/resistance",
+  "macro": "Macro conditions; asset bias withheld when unsupported",
+  "regime": "Risk-on or risk-off score with its components",
+  "liquidity": "Fed net liquidity, stablecoins, open interest, taker flow",
+  "flows": "Capital flows across crypto and traditional markets",
+  "market-map": "Regime, liquidity and flows in one call",
+  "discovery": "Signal combinations under test, with their measured results",
+  "plan": "Assembled trade plan — direction, entry, target, stop, R:R, options + warnings",
+  "rank": "Cross-asset ranking of the assembled plans for BTC, ETH and SOL",
+  "calendar": "Upcoming US macro releases and tracked earnings",
+  "analogs": "Similar past market states and what followed",
+  "event-outlook": "Upcoming events with their measured past reactions",
+  "positioning": "Who is crowded: funding, taker flow, open interest, options, whales",
+  "check": "Pre-trade check: crowding, event risk, liquidation distance, stop noise",
+};
+const { prices } = await live();
+const routes = prices.value.map((e) => [`GET ${e.path}`, e.price, RETURNS[e.path.split("/")[2]] ?? ""]);
 const flow = `# 1. Agent requests a resource (no key, no account)
 GET https://api.n0brains.com/x402/rotation
 # 2. Server replies 402 with payment terms (USDC on Base)
@@ -50,21 +54,20 @@ X-PAYMENT: <signed payload>
     <h2>How it works</h2>
     <pre><code>{flow}</code></pre>
     <p>
-      Settlement runs through the permissionless <a href="https://xpay.sh">xpay</a>
-      facilitator — no Coinbase or any account required, zero protocol fees, gas
-      sponsored. Payment is the authorization: a valid USDC payment returns the
+      Payments settle through Coinbase's x402 facilitator. You need a wallet with
+      USDC on Base, not a Coinbase account. Payment is the authorization: a valid USDC payment returns the
       data, no key needed.
     </p>
 
     <h2>Payable endpoints</h2>
-    <table>
+    <div class="scroll" style="overflow-x:auto" tabindex="0"><table>
       <thead><tr><th>Endpoint</th><th>Price / call</th><th>Returns</th></tr></thead>
       <tbody>
         {routes.map(([r, p, d]) => (
           <tr><td><code>{r}</code></td><td>{p}</td><td>{d}</td></tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
     <p>
       Network: <strong>Base mainnet</strong> (<code>eip155:8453</code>). Asset:
       <strong>USDC</strong> (<code>0x8335…2913</code>). Scheme:

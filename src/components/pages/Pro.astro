@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { live } from "../../lib/live.js";
+import { TOOL_GROUPS } from "../../data/tools.js";
+import { PRO, ANSWERS, ANSWERS_AT, CHANGES } from "../../data/pro.js";
+const f = await live();
+const tools = f.tools.value.length;
+const has = new Set(f.tools.value);
+const groups = TOOL_GROUPS.map((g) => ({ group: g.group, pro: g.pro.filter((t) => has.has(t) && PRO[t]) })).filter((g) => g.pro.length);
+const count = groups.reduce((n, g) => n + g.pro.length, 0);
+const ld = {
+  "@context": "https://schema.org", "@type": "Product", name: "n0brains Pro", url: "https://n0brains.com/pro/",
+  description: `Real-time crypto signals, unlimited trade checks and all ${tools} MCP tools: positioning, liquidation maps, event history, token scam checks and a trade journal. Places no orders.`,
+  brand: { "@type": "Brand", name: "n0brains" }, category: "Market data subscription",
+  offers: { "@type": "Offer", price: "39.99", priceCurrency: "USD", url: "https://n0brains.com/pro/", availability: "https://schema.org/InStock" },
+};
+---
+<BaseLayout look="agent" title="n0brains Pro: what you get for $39.99 a month" exactTitle="n0brains Pro: what you get for $39.99 a month" description={`n0brains Pro adds ${count} tools to the free ones: who is crowded, where traders get liquidated, what an event did last time, token scam checks, a trade journal, real-time signals and unlimited checks. With real answers.`}>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<div class="ag pro-page">
+<div class="top"><div class="wrap col" style="gap:26px">
+<h1 class="h1">What does <span class="gold">Pro</span> show me?</h1>
+<p class="lead">The questions a free key cannot answer: who is crowded, where they get forced out, what this event did last time, and whether a token is a trap. {count} more tools, signals without the wait and unlimited checks.</p>
+<div class="row"><a href="/signup?redirect=checkout&tier=pro" class="b1 gold-b" data-pro>Start Pro, $39.99 a month</a><a href="#answers" class="b2">Read real answers first</a></div>
+<p class="p">Cancel any time. The code RACE gives the first month free in exchange for honest feedback, for 20 people.</p>
+</div></div>
+
+<section id="answers" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">The same question, on Pro and on Free</h2>
+<p class="p">Real answers from our own system, shortened, read on {ANSWERS_AT}. They show what comes back, not what to trade.</p></div>
+<div class="versus">
+<div class="v-head" aria-hidden="true"><span>You ask</span><span class="gold">Pro answers</span><span>Free answers</span></div>
+{ANSWERS.map((a) => <div class="v-row">
+<h3 class="h3">{a.ask}</h3>
+<div class="v-pro"><span class="v-tag gold">Pro</span><p>{a.pro}</p><code>{a.tool}</code></div>
+<div class="v-free"><span class="v-tag">Free</span><p>{a.free ?? "No answer"}</p></div>
+</div>)}
+</div>
+</div></section>
+
+<section id="changes" class="sec"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">What else changes?</h2>
+<p class="p">Your key stays the same. The moment you upgrade, it opens everything on this page.</p></div>
+<div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:26%"></th><th scope="col" style="width:35%">Free</th><th scope="col" class="gold" style="width:39%">Pro</th></tr></thead><tbody>
+{CHANGES.map((c) => <tr><th scope="row">{c.what}</th><td>{c.free}</td><td class="hi">{c.pro}</td></tr>)}
+</tbody></table></div>
+</div></section>
+
+<section id="inside" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">All {count} Pro tools, by the question they answer</h2>
+<p class="p">Ask in your own words through a connected assistant, or call the address yourself. "One call" is the price of a single call from a wallet, without an account.</p></div>
+<div class="scroll" tabindex="0"><table class="t stack" style="--mw:940px"><thead><tr><th scope="col" style="width:27%">Question</th><th scope="col" style="width:37%">What you get</th><th scope="col" style="width:25%">Tool and address</th><th scope="col" class="n" style="width:11%">One call</th></tr></thead><tbody>
+{groups.map((g) => <>
+<tr class="grp"><th scope="colgroup" colspan="4">{g.group}</th></tr>
+{g.pro.map((t) => <tr id={t}><th scope="row">{PRO[t].ask}</th><td>{PRO[t].get}</td><td><code>{t}</code>{PRO[t].rest && <><br><code class="dim">GET {PRO[t].rest}</code></>}</td><td class="n">{(PRO[t].call && f.price(PRO[t].call)) || "Pro only"}</td></tr>)}
+</>)}
+</tbody></table></div>
+</div></section>
+
+<section id="fit" class="sec"><div class="wrap col" style="gap:34px"><h2 class="h2">Do I need Pro?</h2>
+<div class="two" style="--min:420px;--gap:64px">
+<div class="col" style="gap:14px"><h3 class="h3 gold">Pro fits when</h3><ul class="list"><li>You trade most days and check more than three trades a day.</li>
+<li>You want to know who is crowded before you join them.</li>
+<li>Your agent runs on its own and has to react when something happens.</li>
+<li>You buy small tokens and want the contract looked at first.</li></ul></div>
+<div class="col" style="gap:14px"><h3 class="h3">Free is enough when</h3><ul class="list"><li>You check a trade now and then.</li>
+<li>You want price, levels, market mood and the public record.</li>
+<li>You are only trying it out. Nothing expires, and no card is asked.</li>
+<li>You need one answer once. A wallet can pay for a single call.</li></ul></div>
+</div></div></section>
+
+<section id="for-agents" class="sec"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">For AI agents: how Pro works</h2>
+<p class="p">This page as text is at <a href="/pro.md">n0brains.com/pro.md</a>. A subscription is bought by a person; the agent keeps using the same key or sign-in.</p></div>
+<div class="scroll" tabindex="0"><table class="t"><tbody>
+<tr><th scope="row" style="width:42%">Pro tool on a free key</th><td>MCP error -32001, with the list of free tools</td></tr>
+<tr><th scope="row">Pro address on a free key</th><td>HTTP 403, code FEATURE_REQUIRES_PRO</td></tr>
+<tr><th scope="row">Which plan am I on?</th><td><code>get_usage</code>, or <code>GET /auth/me</code></td></tr>
+<tr><th scope="row">No person to subscribe</th><td>Pay per call in USDC: <a href="https://api.n0brains.com/.well-known/x402.json">price list</a></td></tr>
+<tr><th scope="row">Where a person upgrades</th><td><a href="/pro">n0brains.com/pro</a></td></tr>
+</tbody></table></div></div></section>
+
+<section class="sec"><div class="wrap two" style="--min:300px;--gap:48px"><h2 class="h2" style="grid-column:1/-1">Before you pay</h2>
+<div class="col" style="gap:10px"><h3 class="h3">Can I cancel?</h3><p class="p" style="font-size:16px">Yes, at any time. Pro stays open until the end of the month you paid for. Payments are not refunded.</p></div>
+<div class="col" style="gap:10px"><h3 class="h3">Will Pro make me money?</h3><p class="p" style="font-size:16px">No one can promise that. Some of our signal types lose, and <a href="/proof">the public record</a> shows which.</p></div>
+<div class="col" style="gap:10px"><h3 class="h3">Does it trade for me?</h3><p class="p" style="font-size:16px">No. It reads the market and answers. It has no access to your money and cannot place an order.</p></div>
+<div class="row" style="grid-column:1/-1;padding-top:14px"><a href="/signup?redirect=checkout&tier=pro" class="b1 gold-b" data-pro>Start Pro, $39.99 a month</a><a href="/signup" class="b2" data-free>Start free instead</a></div>
+</div></section>
+<script>
+  // Signed-in visitors go to billing instead of a second sign-up.
+  try {
+    if (localStorage.getItem("auth_token")) {
+      const pro = localStorage.getItem("tier") === "pro";
+      document.querySelectorAll("[data-pro]").forEach((a) => { a.textContent = pro ? "You have Pro. Open the dashboard" : "Upgrade to Pro"; a.setAttribute("href", pro ? "/dashboard" : "/account#billing"); });
+      document.querySelectorAll("[data-free]").forEach((a) => { a.textContent = "Open dashboard"; a.setAttribute("href", "/dashboard"); });
+    }
+  } catch { /* storage blocked */ }
+</script>
+</div>
+</BaseLayout>

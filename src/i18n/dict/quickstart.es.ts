@@ -8,8 +8,8 @@ export const es: Record<string, string> = {
     "Cinco minutos para tener un agente de IA consciente del mercado. Paso a paso: consigue una clave gratuita, conecta claude.ai (conector personalizado), Claude Code, Claude Desktop, OpenClaw, Hermes, Cursor o cualquier cliente MCP — y luego dale a tu agente una tarea de la biblioteca de prompts. Sin SDK, sin instalación.",
   "Five minutes to a": "Cinco minutos para un",
   "market-aware agent": "agente consciente del mercado",
-  "n0brains is an intelligence layer your agent calls like a native tool — live signals, graded pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.":
-    "n0brains es una capa de inteligencia que tu agente llama como una herramienta nativa — señales en vivo, chequeos pre-operación con nota, niveles, régimen macro. Sin SDK, nada que instalar. Tres pasos: consigue una clave, conecta el agente que ya usas, haz la primera pregunta.",
+  "n0brains is an intelligence layer your agent calls like a native tool — live signals, pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.":
+    "n0brains es una capa de inteligencia que tu agente llama como una herramienta nativa — señales en vivo, chequeos pre-operación, niveles, régimen macro. Sin SDK, nada que instalar. Tres pasos: consigue una clave, conecta el agente que ya usas, haz la primera pregunta.",
   "get key": "consigue la clave",
   "connect agent": "conecta el agente",
   "ask": "pregunta",
@@ -55,8 +55,8 @@ export const es: Record<string, string> = {
   "Connect your agent": "Conecta tu agente",
   "Pick the agent you already use. Every path below points at the same MCP server —":
     "Elige el agente que ya usas. Cada ruta de abajo apunta al mismo servidor MCP —",
-  "— and a free key already unlocks 20 tools, including the flagship":
-    "— y una clave gratuita ya desbloquea 20 herramientas, incluida la insignia",
+  "— and a free key already unlocks 21 tools, including the flagship":
+    "— y una clave gratuita ya desbloquea 21 herramientas, incluida la insignia",
   "start here": "empieza aquí",
   "web + mobile app — no install at all": "web + app móvil — sin instalar nada",
   "one command in your terminal": "un comando en tu terminal",
@@ -179,16 +179,14 @@ export const es: Record<string, string> = {
   "Ask the first question": "Haz la primera pregunta",
   "Say this to your connected agent:": "Dile esto a tu agente conectado:",
   "Your agent calls": "Tu agente llama a",
-  "and gets back a graded conditions read. Here's a real response (trimmed) from a free key:":
-    "y recibe una lectura de las condiciones con nota. Aquí tienes una respuesta real (recortada) de una clave gratuita:",
-  "real response · 2026-07-17": "respuesta real · 2026-07-17",
-  "How to read it: the": "Cómo leerla: la",
-  "describes conditions around the trade, never a directive.":
-    "describe las condiciones en torno a la operación, nunca es una directiva.",
+  "and gets back the conditions around the trade. Here's a real response (trimmed):":
+    "y recibe las condiciones que rodean la operación. Aquí tienes una respuesta real (recortada):",
+  "real response · 2026-12-22": "respuesta real · 2026-12-22",
+  "How to read it:": "Cómo leerla:",
   "are what's working against it,": "son lo que juega en su contra,",
   "are what to watch for the read to die,": "son lo que hay que vigilar para que la lectura deje de valer,",
-  "is what it couldn't assess from your inputs (give it a stop and a target and it grades those too). Every check is logged before its outcome and resolved at its horizon; grade performance publishes on":
-    "es lo que no pudo evaluar con tus datos (dale un stop y un objetivo y también los califica). Cada chequeo se registra antes de su resultado y se resuelve en su horizonte; el rendimiento de las notas se publica en",
+  "is what it couldn't assess from your inputs (give it a stop and a target and it checks those too). Every check is logged before its outcome and compared with the price at its horizon; results publish on":
+    "es lo que no pudo evaluar con tus datos (dale un stop y un objetivo y también los comprueba). Cada chequeo se registra antes de su resultado y se compara con el precio en su horizonte; los resultados se publican en",
   "once it clears the same verification standard as every number we publish. Free keys get 3 checks a day.":
     "una vez que supera el mismo estándar de verificación que cada cifra que publicamos. Las claves gratuitas tienen 3 chequeos al día.",
 
@@ -197,8 +195,8 @@ export const es: Record<string, string> = {
   "Connected? Now make it useful. Each prompt below is a complete standing instruction — copy one into your agent's system prompt / custom instructions. They're written for REST so they work on every agent (MCP-connected agents will simply use the matching tools).":
     "¿Conectado? Ahora hazlo útil. Cada prompt de abajo es una instrucción permanente completa — copia uno en el system prompt / instrucciones personalizadas de tu agente. Están escritos para REST, así que funcionan en cualquier agente (los agentes conectados por MCP simplemente usarán las herramientas correspondientes).",
   "Ask n0brains first — pre-trade check": "Pregunta a n0brains primero — chequeo previo a la operación",
-  "Before any trade, POST /check and get a graded A–F read of the conditions — crypto and tokenized stocks. The flagship.":
-    "Antes de cualquier operación, haz POST /check y obtén una lectura de las condiciones con nota A–F — cripto y acciones tokenizadas. La insignia.",
+  "Before any trade, POST /check and get what works against it, what supports it and what would change that — crypto and tokenized stocks. The flagship.":
+    "Antes de cualquier operación, haz POST /check y obtén lo que juega en contra, lo que la apoya y qué lo cambiaría — cripto y acciones tokenizadas. La insignia.",
   "Market-aware research assistant": "Asistente de investigación consciente del mercado",
   "Makes an agent check signals, levels, and regime before answering any market question.":
     "Hace que un agente consulte señales, niveles y régimen antes de responder cualquier pregunta de mercado.",
@@ -206,17 +204,16 @@ export const es: Record<string, string> = {
   "A morning routine: regime, calendar risk, rotation, and any supported asset bias.":
     "Una rutina matinal: régimen, riesgo de calendario, rotación y cualquier sesgo de activo respaldado.",
   "Token safety screen": "Filtro de seguridad de tokens",
-  "Screen any token for honeypot / rug risk before touching it.":
-    "Analiza cualquier token en busca de riesgo de honeypot / rug antes de tocarlo.",
+  "Screen any token for honeypot / rug risk before touching it. Needs Pro.": "Analiza cualquier token en busca de riesgo de honeypot / rug antes de tocarlo. Requiere Pro.",
   "Liquidation-magnet hunter": "Cazador de imanes de liquidación",
   "Find where leveraged positions get flushed — which side is heavier and pulls price.":
     "Encuentra dónde se barren las posiciones apalancadas — qué lado pesa más y arrastra el precio.",
   "Rotation / rebalance scout": "Explorador de rotación / rebalanceo",
-  "Is capital flowing into alts or into BTC? Surface the rotation candidates.":
-    "¿El capital fluye hacia las alts o hacia BTC? Destaca los candidatos de rotación.",
+  "Is capital flowing into alts or into BTC? Surface the rotation candidates. Needs Pro.":
+    "¿El capital fluye hacia las alts o hacia BTC? Destaca los candidatos de rotación. Requiere Pro.",
   "Sentiment-divergence finder": "Detector de divergencias de sentimiento",
-  "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other.":
-    "Detecta desajustes entre la masa y el flujo: el sentimiento hacia un lado, las señales on-chain hacia el otro.",
+  "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other. Needs Pro.":
+    "Detecta desajustes entre la masa y el flujo: el sentimiento hacia un lado, las señales on-chain hacia el otro. Requiere Pro.",
 
   // ── free vs pro ──
   "Free vs Pro": "Gratis vs Pro",
@@ -287,4 +284,5 @@ export const es: Record<string, string> = {
   "Everything n0brains returns is analytical data on public markets — not financial advice. Keep a human in the loop; an agent should never be told to place trades unattended. See":
     "Todo lo que devuelve n0brains son datos analíticos sobre mercados públicos — no es asesoramiento financiero. Mantén a una persona en el circuito; nunca se le debe decir a un agente que opere sin supervisión. Consulta los",
   "terms": "términos",
+  "Pay per call, no account:": "Pago por llamada, sin cuenta:",
 };

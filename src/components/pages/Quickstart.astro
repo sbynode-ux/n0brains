@@ -65,28 +65,34 @@ const mcpServersJson =
 
 // ── Step 03: the first question ───────────────────────────────────────
 const firstQuestion =
-`Use the n0brains tools to check this trade idea: BTC long at the current
-price, 5x leverage, 24-hour horizon. Read me back the grade, every flag
-working against it, and what it could NOT assess.`;
+`Use the n0brains tools to check this trade idea: SOL long at the current
+price, 20x leverage, 1% stop, 3% target, 24-hour horizon. Read me back every flag
+working against it, what supports it, and what it could NOT assess.`;
 
-// Condensed from a real check_trade response (free key, 2026-07-17).
+// Condensed from a real check response (SOL long 20x, 2026-12-22 16:02 UTC; same answer as src/data/check-examples.json).
 const checkTradeExample =
 `{
-  "grade": "B+",
-  "score": 0.84,
-  "engine_version": "v2.7",
+  "asset": "SOL", "side": "bullish",
+  "entry": 57.6605, "stop": 57.08, "target": 59.38,
+  "leverage": 20, "horizon_hours": 24,
   "flags": [{
-    "check": "proven_edge",
-    "severity": "high",
-    "note": "strongest PROVEN driver is hack/bearish — measured
-             realized edge points AGAINST this bullish idea",
-    "falsifier": "market-state proven driver flips bullish"
+    "check": "liq_distance",
+    "severity": "medium",
+    "note": "liquidation ~5.0% against entry at 20x vs 3.5% realized
+             daily vol — less than 1.5 ordinary days of adverse noise
+             from liquidation",
+    "falsifier": "leverage below 20x puts liquidation outside
+                  1.5 daily sigma"
+  }, {
+    "check": "stop_placement",
+    "severity": "medium",
+    "note": "stop distance 1.01% is under half the ordinary 24h move
+             (~3.5%) — high odds of a noise stop-out before the idea
+             gets tested",
+    "falsifier": "stop distance beyond ~1.7% (half the 24h sigma)"
   }],
   "supports": [],
-  "falsifiers": ["market-state proven driver flips bullish"],
-  "unchecked": ["stop placement (no stop given)",
-                "risk:reward (needs both stop and target)"],
-  "receipts": "https://n0brains.com/proof"
+  "unchecked": []
 }`;
 
 // ── REST track (no MCP client needed — works with ANY agent) ──────────
@@ -109,19 +115,18 @@ POST /check with the trade I'm considering:
 Only "asset" and "side" are required. Works for crypto AND the tokenized
 stock market (NVDA, SP500, XYZ100, GOLD, …).
 
-It returns a graded conditions assessment:
-  grade   — A to F (with a "score" and the engine_version that graded it)
+It returns the conditions around the trade:
   flags   — what's working against the trade (crowding, event risk,
             liquidation-vs-volatility, momentum extension, positioning,
             and a fatal check for structurally-broken stops)
   supports, falsifiers, terrain (nearest S/R + liq clusters), and
   unchecked — what it could NOT assess given the inputs.
 
-Read the grade AND the reasons back to me. A "grade" describes the
-CONDITIONS around the trade — it is analysis, never a directive to trade.
-Every verdict is logged before its outcome and resolved at its horizon;
-grade performance publishes on /proof once it clears the verification
-standard. Free 3 checks a day. Never place the trade yourself.`;
+Read the reasons back to me, for and against. They describe the CONDITIONS
+around the trade — analysis, never a directive to trade. Ignore the "grade"
+and "score" fields: they stay for older clients and do not measure how good
+a trade is. Every check is logged before its outcome and compared with the
+price at its horizon. Free 3 checks a day. Never place the trade yourself.`;
 
 const tradeAware =
 `You are my crypto research assistant. You have the n0brains API:
@@ -145,7 +150,7 @@ const macroBrief =
 `Each morning, build me a crypto macro brief from the n0brains API
 (https://api.n0brains.com, header X-API-Key: ${KEY}):
   1. GET /macro            — regime, calendar risks, and any supported asset bias.
-  2. GET /rotation         — is capital rotating into alts or into BTC?
+  2. GET /rotation         — is capital rotating into alts or into BTC? (Pro; skip on a free key)
   3. GET /signals?urgency=high&limit=10  — the day's highest-urgency events.
 Summarize in 5 bullets: regime, any supported asset bias, calendar risk,
 rotation read, top catalyst. Never invent a bias the API withheld.
@@ -155,7 +160,8 @@ const tokenSafety =
 `Before I touch any token, screen it with the n0brains API
 (https://api.n0brains.com, header X-API-Key: ${KEY}):
   GET /trust/<TICKER>   — returns trust_score, rug_probability, is_honeypot,
-                          is_mintable, sell_tax, low_liquidity, flags.
+                          is_mintable, sell_tax, low_liquidity, flags, note.
+If trust_score is null, nothing was checked: read me the note, do not call it safe.
 If rug_probability > 0.5, is_honeypot is true, or "honeypot"/"high_sell_tax" is
 in flags, warn me loudly and tell me NOT to proceed. Otherwise summarize the
 risk. Analytical scam-screening, not a guarantee of safety.`;
@@ -193,13 +199,13 @@ possible crowd-vs-flow mismatch. Report lean, velocity, the contradicting signal
 and which side has the on-chain/flow evidence. Analysis only, not financial advice.`;
 
 const promptCards = [
-  { id: "job-checkfirst", title: "Ask n0brains first — pre-trade check", sub: "Before any trade, POST /check and get a graded A–F read of the conditions — crypto and tokenized stocks. The flagship.", code: checkFirst },
+  { id: "job-checkfirst", title: "Ask n0brains first — pre-trade check", sub: "Before any trade, POST /check and get what works against it, what supports it and what would change that — crypto and tokenized stocks. The flagship.", code: checkFirst },
   { id: "job-research",   title: "Market-aware research assistant", sub: "Makes an agent check signals, levels, and regime before answering any market question.", code: tradeAware },
   { id: "job-macro",      title: "Daily macro brief", sub: "A morning routine: regime, calendar risk, rotation, and any supported asset bias.", code: macroBrief },
-  { id: "job-safety",     title: "Token safety screen", sub: "Screen any token for honeypot / rug risk before touching it.", code: tokenSafety },
+  { id: "job-safety",     title: "Token safety screen", sub: "Screen any token for honeypot / rug risk before touching it. Needs Pro.", code: tokenSafety },
   { id: "job-liqhunt",    title: "Liquidation-magnet hunter", sub: "Find where leveraged positions get flushed — which side is heavier and pulls price.", code: liqHunt },
-  { id: "job-rotation",   title: "Rotation / rebalance scout", sub: "Is capital flowing into alts or into BTC? Surface the rotation candidates.", code: rotationRebal },
-  { id: "job-sentiment",  title: "Sentiment-divergence finder", sub: "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other.", code: sentDivergence },
+  { id: "job-rotation",   title: "Rotation / rebalance scout", sub: "Is capital flowing into alts or into BTC? Surface the rotation candidates. Needs Pro.", code: rotationRebal },
+  { id: "job-sentiment",  title: "Sentiment-divergence finder", sub: "Spot crowd-vs-flow mismatches: sentiment one way, on-chain signals the other. Needs Pro.", code: sentDivergence },
 ];
 
 // ── Client cards (step 02 chooser) ────────────────────────────────────
@@ -260,7 +266,7 @@ const howToJsonLd = JSON.stringify({
   step: [
     { "@type": "HowToStep", name: "Get a free API key", text: "Create a free n0brains account — the API key is shown once at signup. Copy it; you can regenerate from the dashboard anytime." },
     { "@type": "HowToStep", name: "Connect your agent", text: "Add the n0brains MCP server (https://api.n0brains.com/mcp/) to claude.ai as a custom connector, or to Claude Code, Claude Desktop, OpenClaw, Hermes, Cursor, or any MCP client. No MCP? Use plain REST." },
-    { "@type": "HowToStep", name: "Ask the first question", text: "Ask your agent to check a trade idea with check_trade — it returns a graded A–F conditions assessment with flags and falsifiers." },
+    { "@type": "HowToStep", name: "Ask the first question", text: "Ask your agent to check a trade idea with check_trade — it returns what works against the trade, what supports it and what would change that." },
   ],
 });
 ---
@@ -277,7 +283,7 @@ const howToJsonLd = JSON.stringify({
       <p class="qs-boot" aria-hidden="true">$ agent --connect n0brains<span class="qs-caret">▮</span></p>
       <h1>{t("Five minutes to a")}<br /><span class="qs-hl">{t("market-aware agent")}</span></h1>
       <p class="docs-subtitle">
-        {t("n0brains is an intelligence layer your agent calls like a native tool — live signals, graded pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.")}
+        {t("n0brains is an intelligence layer your agent calls like a native tool — live signals, pre-trade checks, levels, macro regime. No SDK, nothing to install. Three steps: get a key, connect the agent you already use, ask the first question.")}
       </p>
       <div class="qs-steps" aria-hidden="true">
         <a href="#start"><b>01</b> {t("get key")}</a>
@@ -320,7 +326,7 @@ const howToJsonLd = JSON.stringify({
           <span class="qs-num" aria-hidden="true">02</span>
           <h2>{t("Connect your agent")}</h2>
           <p>{t("Pick the agent you already use. Every path below points at the same MCP server —")}
-          <code>https://api.n0brains.com/mcp/</code> {t("— and a free key already unlocks 20 tools, including the flagship")} <code>check_trade</code>.</p>
+          <code>https://api.n0brains.com/mcp/</code> {t("— and a free key already unlocks 21 tools, including the flagship")} <code>check_trade</code>.</p>
           <div class="qs-clients">
             {clients.map((c) => (
               <a class={`qs-client ${c.tag ? "qs-client-star" : ""}`} href={`#${c.id}`}>
@@ -427,12 +433,12 @@ const howToJsonLd = JSON.stringify({
             <button class="copy-btn" aria-label={t("copy prompt")}>{t("copy")}</button>
             <pre><code>{firstQuestion}</code></pre>
           </div>
-          <p>{t("Your agent calls")} <code>check_trade</code> {t("and gets back a graded conditions read. Here's a real response (trimmed) from a free key:")}</p>
+          <p>{t("Your agent calls")} <code>check_trade</code> {t("and gets back the conditions around the trade. Here's a real response (trimmed):")}</p>
           <div class="prompt-block qs-response">
-            <span class="qs-response-tag">{t("real response · 2026-07-17")}</span>
+            <span class="qs-response-tag">{t("real response · 2026-12-22")}</span>
             <pre><code>{checkTradeExample}</code></pre>
           </div>
-          <p>{t("How to read it: the")} <strong>grade</strong> {t("describes conditions around the trade, never a directive.")} <strong>flags</strong> {t("are what's working against it,")} <strong>falsifiers</strong> {t("are what to watch for the read to die,")} <strong>unchecked</strong> {t("is what it couldn't assess from your inputs (give it a stop and a target and it grades those too). Every check is logged before its outcome and resolved at its horizon; grade performance publishes on")} <a href={navHref("/proof", locale)}>/proof</a> {t("once it clears the same verification standard as every number we publish. Free keys get 3 checks a day.")}</p>
+          <p>{t("How to read it:")} <strong>flags</strong> {t("are what's working against it,")} <strong>falsifiers</strong> {t("are what to watch for the read to die,")} <strong>unchecked</strong> {t("is what it couldn't assess from your inputs (give it a stop and a target and it checks those too). Every check is logged before its outcome and compared with the price at its horizon; results publish on")} <a href={navHref("/proof", locale)}>/proof</a> {t("once it clears the same verification standard as every number we publish. Free keys get 3 checks a day.")}</p>
         </div>
 
         <!-- ── PROMPT LIBRARY ──────────────────────────────────────── -->
@@ -455,7 +461,7 @@ const howToJsonLd = JSON.stringify({
           <table>
             <thead><tr><th></th><th>{t("Free — $0")}</th><th>{t("Pro — $39.99/mo")}</th></tr></thead>
             <tbody>
-              <tr><td>{t("MCP tools")}</td><td>20 ({t("incl.")} <code>check_trade</code>, signals, levels, prices, macro, regime, calendar, proof, long/short, check history, usage)</td><td>{t("all 52")}</td></tr>
+              <tr><td>{t("MCP tools")}</td><td>21 ({t("incl.")} <code>check_trade</code>, signals, levels, prices, macro, regime, calendar, proof, long/short, check history, usage)</td><td>{t("all 52")}</td></tr>
               <tr><td><code>check_trade</code></td><td>{t("3 / day")}</td><td>{t("unlimited")}</td></tr>
               <tr><td>{t("Signal feed")}</td><td>{t("15-min delay")}</td><td>{t("real-time")}</td></tr>
               <tr><td>{t("Rate limit")}</td><td>60 req/min</td><td>600 req/min</td></tr>
@@ -489,7 +495,7 @@ const howToJsonLd = JSON.stringify({
           <ul>
             <li><strong>{t("Every tool + error code:")}</strong> <a href="/docs/mcp">{t("MCP reference")}</a> · <strong>{t("every REST endpoint:")}</strong> <a href="/docs">{t("API docs")}</a>.</li>
             <li><strong>{t("Agent skill file:")}</strong> <a href="/openclaw/n0brains-signals.md" download>n0brains-signals.md</a> {t("— tools, auth, and behaviour rules in one Markdown drop-in.")}</li>
-            <li><strong>{t("Shell pipelines:")}</strong> {t("the")} <a href="/docs/cli">CLI</a>. <strong>{t("Walletless pay-per-call:")}</strong> <a href="/docs/x402">x402</a>.</li>
+            <li><strong>{t("Shell pipelines:")}</strong> {t("the")} <a href="/docs/cli">CLI</a>. <strong>{t("Pay per call, no account:")}</strong> <a href="/docs/x402">x402</a>.</li>
             <li><strong>{t("Is any of this real?")}</strong> {t("The live, public track record:")} <a href={navHref("/proof", locale)}>/proof</a>.</li>
           </ul>
           <p class="docs-tip">{t("Everything n0brains returns is analytical data on public markets — not financial advice. Keep a human in the loop; an agent should never be told to place trades unattended. See")} <a href="/terms">{t("terms")}</a> §8.</p>
