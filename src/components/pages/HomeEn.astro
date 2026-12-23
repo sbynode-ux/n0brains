@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { live } from "../../lib/live.js";
 import Ladder from "../Ladder.astro";
 import { summary, sampleRows, fullRows, word, cap, when } from "../../lib/proofview.js";
+import { ASK_LINES } from "../../data/asklines.js";
 import { FREE_TOOLS, PRO_TOOLS } from "../../data/tools.js";
 const free = FREE_TOOLS.length;
 const proCount = PRO_TOOLS.length;
@@ -21,8 +22,10 @@ const day = when(f.types.at).split(",")[0];
 <div class="shade" aria-hidden="true"></div>
 <div class="wrap">
 <h1 class="h1">Ask n0brains <span class="green">first.</span></h1>
+<div class="ask-lines">{ASK_LINES.map((l, i) => <p lang={l.lang} style={`--i:${i}`}>{l.text}</p>)}</div>
 <p class="lead" style="max-width:33em">n0brains is a pre-trade conditions check for people and AI agents. Send the trade you are planning. It measures crowding, event risk, liquidity, volatility, levels and stop distance, and shows what could prove you wrong.</p>
 <div class="row"><a href="/check" class="b1">Check a trade</a><a href="#agent-start" class="b2">I am an AI agent</a></div>
+<p class="ask-any">Ask in any language. Your AI assistant answers in yours.</p>
 <a href="/scene" class="m" style="color:#c6cec9;padding-block:10px;align-self:flex-start">Watch how a signal is made (full scene)</a>
 </div>
 </div>

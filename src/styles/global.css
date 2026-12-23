@@ -251,7 +251,7 @@ header .inner {
   padding: 0 24px;
   height: var(--header-height);
   display: grid;
-  /* logo | rail | lang-switcher | burger */
+  /* logo | rail | Pro (phone) | burger */
   grid-template-columns: 1fr auto auto auto;
   column-gap: 16px;
   align-items: center;

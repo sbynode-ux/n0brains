@@ -29,7 +29,7 @@ test("the shown answers come from Pro tools and promise nothing", () => {
 
 test("Pro can be reached from every header, the phone menu, the footer, home, pricing and the agent pages", () => {
   const base = read("src/layouts/BaseLayout.astro");
-  assert.equal(base.match(/href="\/pro"/g).length, 4);          // English header, other languages, phone header, phone menu
+  assert.equal(base.match(/href="\/pro"/g).length, 3);          // header, phone header, phone menu
   for (const f of ["components/FooterEn", "components/pages/HomeEn", "components/pages/PricingEn", "components/pages/Agents"]) assert.match(read(`src/${f}.astro`), /href="\/pro"/, f);
   for (const f of ["src/components/AgentLine.astro", "src/pages/agents.md.js", "public/llms.txt"]) assert.match(read(f), /\/pro\.md/, f);
   assert.equal(pageGroup("/pro/"), "pro");

@@ -41,15 +41,15 @@ for (const p of PAGES) {
 test("the limit is told with its day, and nowhere is the whole map called free", () => {
   const file = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
   for (const p of PAGES) assert.match(read(p), /29\s+December 2026/);
-  for (const p of ["src/components/pages/ChartsIndex.astro", "public/llms.txt", "public/llms-full.txt", ...["es", "ru", "tr"].map((l) => `src/i18n/dict/charts.${l}.ts`)])
+  for (const p of ["src/components/pages/ChartsIndex.astro", "public/llms.txt", "public/llms-full.txt"])
     assert.doesNotMatch(file(p), /Coinglass \$299|here it's free|charging hundreds a month/, p);
   const docs = file("src/components/pages/DocsIndex.astro");
   for (const a of ["/liquidation-map/", "/liqmap/", "/liquidation-heatmap/", "/liq-heatmap/", "/levels/", "/cheatsheet/"])
     assert.ok(docs.split("\n").some((l) => l.includes("<code>" + a) && l.includes("Pro (all)")), a);
 });
 
-test("the charts index and its translations do not call the liquidation map free without limits", () => {
-  const files = ["components/pages/ChartsIndex.astro", "i18n/dict/charts.es.ts", "i18n/dict/charts.ru.ts", "i18n/dict/charts.tr.ts"];
+test("the charts index does not call the liquidation map free without limits", () => {
+  const files = ["components/pages/ChartsIndex.astro"];
   for (const f of files) {
     const s = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
     assert.doesNotMatch(s, /\$299|299 (?:долл|dolar)/, f);

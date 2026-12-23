@@ -3,20 +3,9 @@ import PageMark from "../components/PageMark.astro";
 import "../styles/global.css";
 import "../styles/agent.css";
 import DocsSidebar from "../components/DocsSidebar.astro";
-import LangSwitcher from "../components/LangSwitcher.astro";
 import AgentLine from "../components/AgentLine.astro";
 import FooterEn from "../components/FooterEn.astro";
-import {
-  useTranslations,
-  toLocale,
-  navHref,
-  navLabel,
-  localizePath,
-  stripLocale,
-  LOCALES,
-  DEFAULT_LOCALE,
-  TRANSLATED_PATHS,
-} from "../i18n/ui";
+import { useTranslations, navHref } from "../i18n/ui";
 
 export interface Props {
   title: string;
@@ -51,13 +40,9 @@ const navPath    = Astro.url.pathname;
 const siteUrl    = "https://n0brains.com";
 
 // ── i18n ──
-const locale       = toLocale(Astro.currentLocale);
-const navBase      = stripLocale(navPath);
-const t            = useTranslations(locale);
-const nav          = (p: string) => navHref(p, locale);
-const baseNoSlash  = navBase !== "/" ? navBase.replace(/\/$/, "") : "/";
-const isTranslated = baseNoSlash === "/" || TRANSLATED_PATHS.has(baseNoSlash);
-const en         = locale === DEFAULT_LOCALE;
+const navBase      = navPath;
+const t            = useTranslations("en");
+const nav          = (p: string) => navHref(p);
 const agentLook  = look === "agent";
 const fullTitle  = exactTitle ? exactTitle : homepage ? "n0brains — Check the trade before you take it" : `${title} — n0brains`;
 const absoluteOg = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
@@ -133,7 +118,7 @@ const softwareAppLd = homepage ? {
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -144,12 +129,6 @@ const softwareAppLd = homepage ? {
     {noIndex && <meta name="robots" content="noindex,nofollow" />}
 
     <link rel="canonical" href={url} />
-    {isTranslated && LOCALES.map((loc) => (
-      <link rel="alternate" hreflang={loc} href={`${siteUrl}${localizePath(navPath, loc)}`} />
-    ))}
-    {isTranslated && (
-      <link rel="alternate" hreflang="x-default" href={`${siteUrl}${localizePath(navPath, DEFAULT_LOCALE)}`} />
-    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- The same content as plain text and as tools, for an agent that reads the page head. -->
     <link rel="alternate" type="text/markdown" title="n0brains for AI agents" href="/agents.md" />
@@ -219,7 +198,7 @@ const softwareAppLd = homepage ? {
     </script>
   </head>
   <body class={agentLook ? "ag-page" : undefined}>
-    <a href="#main" class="skip-link">{t("Skip to content")}</a>
+    <a href="#main" class="skip-link">Skip to content</a>
     <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Rotating announcement bar: alternates the Founding-20 promo and the
@@ -240,7 +219,7 @@ const softwareAppLd = homepage ? {
 
     <header id="site-header">
       <div class="inner">
-        <a href={nav("/home")} class="logo" id="header-logo" aria-label="n0brains home">
+        <a href="/" class="logo" id="header-logo" aria-label="n0brains home">
           &lt;<span>n0</span>brains /&gt;
         </a>
         {homepage && !agentLook && (
@@ -248,45 +227,13 @@ const softwareAppLd = homepage ? {
             {t("// Every call. On the record.")}
           </span>
         )}
-        {en ? (
         <nav class="rail rail-en" aria-label="Primary">
           {EN_NAV.map(([href, label]) => <a href={href} class={isHere(href) ? "active" : ""}>{label}</a>)}
           <a href="/pro" class:list={["rail-pro", { active: isPro }]}>Pro</a>
           <a href="/login" class={navBase.startsWith("/login") ? "active" : ""} data-nav-login data-dash-label="Dashboard">Log in</a>
           <a href="/signup" class="rail-cta" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a>
         </nav>
-        ) : (
-        <nav class="rail" aria-label="Primary">
-          <div class="rail-cluster">
-            <span class="rail-label">{t("product")}</span>
-            <div class="rail-links">
-              <a href={nav("/check")} class={navBase.startsWith("/check") ? "active" : ""}>{navLabel("check", locale)}</a>
-              <a href={nav("/docs/")} class={navBase.startsWith("/docs") && !navBase.startsWith("/docs/quickstart") ? "active" : ""}>{navLabel("docs", locale)}</a>
-              <a href={nav("/docs/quickstart")} class={navBase.startsWith("/docs/quickstart") ? "active" : ""}>{navLabel("quickstart", locale)}</a>
-              <a href={nav("/proof")} class={navBase.startsWith("/proof") ? "active" : ""}>{navLabel("proof", locale)}</a>
-              <a href={nav("/charts")} class={navBase.startsWith("/charts") ? "active" : ""}>{navLabel("charts", locale)}</a>
-              <a href={nav("/pricing")} class={navBase.startsWith("/pricing") ? "active" : ""}>{navLabel("pricing", locale)}</a>
-            </div>
-          </div>
-          <span class="rail-divider" aria-hidden="true"></span>
-          <div class="rail-cluster">
-            <span class="rail-label">{t("research")}</span>
-            <div class="rail-links">
-              <a href={nav("/intel")} class={navBase.startsWith("/intel") ? "active" : ""}>{navLabel("intel", locale)}</a>
-              <a href={nav("/blog")} class={navBase.startsWith("/blog") ? "active" : ""}>{navLabel("blog", locale)}</a>
-              <a href={nav("/podcast")} class={navBase.startsWith("/podcast") ? "active" : ""}>{navLabel("podcast", locale)}</a>
-            </div>
-          </div>
-          <span class="rail-divider" aria-hidden="true"></span>
-          <div class="rail-auth">
-            <a href="/pro" class="rail-pro">Pro</a>
-            <a href={nav("/login")} class={navBase.startsWith("/login") ? "active" : ""} data-nav-login data-dash-label={t("dashboard")}>{t("login")}</a>
-            <a href="/signup" class="rail-cta" data-nav-cta data-logout-label={t("log out")} data-login-href={nav("/login")}>{t("start free →")}</a>
-          </div>
-        </nav>
-        )}
         <a href="/pro" class="head-pro">Pro</a>
-        <LangSwitcher variant="header" />
         <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet">
           <span></span><span></span><span></span>
         </button>
@@ -296,81 +243,28 @@ const softwareAppLd = homepage ? {
     <div id="nav-sheet" class="nav-sheet" hidden>
       <nav aria-label="Mobile">
         <a href="/pro" class:list={["sheet-link", "sheet-pro", { active: isPro }]}><span class="sheet-name">Pro</span><span class="sheet-idx">$</span></a>
-        {en ? [...EN_NAV, ["/charts", "Charts"], ["/intel", "Market intel"], ["/blog", "Blog"], ["/podcast", "Podcast"]].map(([href, label], i) => (
+        {[...EN_NAV, ["/charts", "Charts"], ["/intel", "Market intel"], ["/blog", "Blog"], ["/podcast", "Podcast"]].map(([href, label], i) => (
           <a href={href} class={`sheet-link ${isHere(href) ? "active" : ""}`}>
             <span class="sheet-name">{label}</span><span class="sheet-idx">{String(i + 1).padStart(2, "0")}</span>
           </a>
-        )) : [
-          ["/check", "check", "01"],
-          ["/docs/", "docs", "02"],
-          ["/docs/quickstart", "quickstart", "03"],
-          ["/proof", "proof", "04"],
-          ["/charts", "charts", "05"],
-          ["/pricing", "pricing", "06"],
-          ["/intel", "intel", "07"],
-          ["/blog", "blog", "08"],
-          ["/podcast", "podcast", "09"],
-        ].map(([href, label, idx]) => {
-          const active = href === "/docs/"
-            ? navBase.startsWith("/docs") && !navBase.startsWith("/docs/quickstart")
-            : navBase.startsWith(href);
-          return (
-            <a href={nav(href)} class={`sheet-link ${active ? "active" : ""}`}>
-              <span class="sheet-name">{navLabel(label, locale)}{active && <span class="sheet-here"> {t("· here")}</span>}</span>
-              <span class="sheet-idx">{idx}</span>
-            </a>
-          );
-        })}
+        ))}
         <div class="sheet-actions">
-          <a href={nav("/login")} class="sheet-btn sheet-btn-ghost" data-nav-login data-dash-label={t("dashboard")}>{t("login")}</a>
-          <a href="/signup" class="sheet-btn sheet-btn-solid" data-nav-cta data-logout-label={t("log out")} data-login-href={nav("/login")}>{t("start free →")}</a>
+          <a href="/login" class="sheet-btn sheet-btn-ghost" data-nav-login data-dash-label="dashboard">login</a>
+          <a href="/signup" class="sheet-btn sheet-btn-solid" data-nav-cta data-logout-label="log out" data-login-href="/login">start free →</a>
         </div>
-        <p class="sheet-signoff" aria-hidden="true">{t("// every call. on the record.")}</p>
+        <p class="sheet-signoff" aria-hidden="true">// every call. on the record.</p>
       </nav>
     </div>
 
     {navBase.startsWith("/docs") && !navBase.startsWith("/docs/quickstart") && (
-      <DocsSidebar current={navBase} locale={locale} />
+      <DocsSidebar current={navBase} />
     )}
     <main id="main" class={agentLook ? "ag-main" : undefined}>
-      {en && !agentLook && !noIndex && <div class="bot-line in-page"><AgentLine /></div>}
+      {!agentLook && !noIndex && <div class="bot-line in-page"><AgentLine /></div>}
       <slot />
     </main>
 
-    {en ? <FooterEn /> : (
-    <footer>
-      <div class="inner">
-        <p>© {year} <a href="https://n0brains.com">n0brains.com</a> — {t("Every call. On the record.")}</p>
-        <div class="footer-socials">
-          <a href="https://x.com/n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on X" title="X / Twitter">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>
-          </a>
-          <a href="https://t.me/n0brainssignals" target="_blank" rel="noopener noreferrer" aria-label="n0brains on Telegram" title="Telegram">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on Instagram" title="Instagram">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-          </a>
-          <a href="https://www.youtube.com/@n0brainsai" target="_blank" rel="noopener noreferrer" aria-label="n0brains on YouTube" title="YouTube">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          </a>
-        </div>
-        <p class="footer-links">
-          <a href={nav("/about")}>{t("about")}</a>
-          <a href="/status">{t("status")}</a>
-          <a href="/changelog">{t("changelog")}</a>
-          <a href="/privacy">{t("privacy")}</a>
-          <a href="/terms">{t("terms")}</a>
-          <a href="/rss.xml">{t("rss")}</a>
-          <a href={nav("/contact")}>{t("contact")}</a>
-        </p>
-        <p class="footer-disclaimer">
-          {t("n0brains provides analytical market data and intelligence for informational purposes only. It is not financial, investment, or trading advice, is not personalized to you, and is not a recommendation to buy, sell, hold, or size any position.")}
-          {" "}{t("See")} <a href="/terms">{t("terms")}</a> §8.
-        </p>
-      </div>
-    </footer>
-    )}
+    <FooterEn />
 
     <script>
       (() => {
@@ -385,7 +279,7 @@ const softwareAppLd = homepage ? {
             document.querySelectorAll('[data-nav-login]').forEach((a) => {
               a.textContent = a.dataset.dashLabel || "dashboard";
               a.setAttribute("href", "/dashboard");
-              a.classList.toggle("active", window.location.pathname.replace(/^\/(es|tr|ru)(?=\/|$)/, "").startsWith("/dashboard"));
+              a.classList.toggle("active", window.location.pathname.startsWith("/dashboard"));
             });
             document.querySelectorAll('[data-nav-cta]').forEach((a) => {
               a.textContent = a.dataset.logoutLabel || "log out";

@@ -78,15 +78,6 @@ test("the page promises no letter, score or verdict", () => {
   assert.match(page, /Analytical content, not financial advice\./);
 });
 
-test("every sentence of the page has its Turkish, Spanish and Russian", () => {
-  const keys = [...new Set([...page.matchAll(/\bt\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => JSON.parse('"' + m[1] + '"')))];
-  assert.ok(keys.length > 80);
-  for (const l of ["tr", "es", "ru"]) {
-    const dict = ["check", "docs", "signup", "proof"].map((f) => readFileSync(`src/i18n/dict/${f}.${l}.ts`, "utf8")).join("\n");
-    for (const k of keys) assert.ok(dict.includes(JSON.stringify(k) + ":"), `${l}: ${k}`);
-  }
-});
-
 test("a step mark names the step only and can never be read as a page load", () => {
   for (const s of CHECK_STEPS) {
     assert.equal(stepPath(s), `/m/check-step/${s}.txt`);

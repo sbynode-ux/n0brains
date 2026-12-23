@@ -7,8 +7,8 @@ import { PAGES, SOURCES, pageGroup, sourceClass, markPath } from "../src/lib/pag
 
 const HOST = "n0brains.com";
 
-test("a page is named by its group, whatever the language", () => {
-  const want = { "/": "home", "/home/": "home", "/tr/": "home", "/check/": "check", "/tr/check/": "check", "/ru/signup": "signup",
+test("a page is named by its group", () => {
+  const want = { "/": "home", "/home/": "home", "/check/": "check", "/signup": "signup",
     "/docs/quickstart/": "docs", "/intel/smart-money-2026-09-12/": "intel", "/charts/liqmap/": "charts", "/pricing/?x=1": "pricing",
     "/something-new/": "other", "": "home" };
   for (const [path, group] of Object.entries(want)) assert.equal(pageGroup(path), group, path);
