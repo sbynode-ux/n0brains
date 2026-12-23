@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 /* /docs/strategies — the rebuilt Strategy Library.
    Every playbook is bound to the LIVE /proof gate: the stats blocks render
    from the /proof endpoint (build-time seed + client refresh), and each card
-   carries a PROVEN NOW / STAND DOWN chip driven by proven_horizon. The page
+   carries a PROVEN NOW / STAND DOWN chip driven by proven_horizon and by the side (directions_proven). The page
    can never silently go stale — that's the failure mode that took the old
    library down. No fixed TP/SL is published: the live exit corpus is still
    too small (the walk-forward exit tuner reports "waiting"), so the only
@@ -27,6 +27,7 @@ const seedFor = (t: string) =>
 const playbooks = [
   {
     id: "pb-hack",
+    dir: "bearish",
     type: "hack",
     dirLabel: "short the named asset",
     title: "Security-event fade",
@@ -49,6 +50,7 @@ Rules:
   },
   {
     id: "pb-deleverage",
+    dir: "bullish",
     type: "deleverage",
     dirLabel: "long the flushed asset",
     title: "Deleverage rebound",
@@ -70,20 +72,21 @@ Rules:
   },
   {
     id: "pb-whale",
+    dir: "bullish",
     type: "whale_position",
     dirLabel: "follow bullish prints only",
     title: "Whale-position follow",
-    thesis: "Large on-chain / exchange position builds by tracked whales lean the market their way over the next day. The edge is asymmetric: the ledger backs FOLLOWING BULLISH builds. Bearish whale prints measure flat-to-negative as shorts — treat them as context, not entries.",
+    thesis: "Large on-chain / exchange position builds by tracked whales lean the market their way over the next day. In the ledger through 2026-07-17 the bullish side carried the edge and the bearish side did not. Which side passes changes over time: the status line above says whether the bullish side passes now, and this card stands down when it does not.",
     entry: "A whale_position signal, bullish direction, conviction “strong”. Skip bearish prints entirely as trade triggers.",
     horizon: "24h — passes at the one-day horizon, held to the horizon.",
-    behavior: "Ledger through 2026-07-17: bullish side +0.11% excess at 24h with 57% win rate (n=687, t=2.2); the bearish side measures −0.16% at 24h (t=−2.9) and degrades brutally at swing horizons (−6.6% excess at 7d). Following only the bullish half is what the record supports.",
+    behavior: "Ledger through 2026-07-17: bullish side +0.11% excess at 24h with 57% win rate (n=687, t=2.2); the bearish side measures −0.16% at 24h (t=−2.9) and degrades brutally at swing horizons (−6.6% excess at 7d). Later windows can and do differ.",
     prompt:
 `Track whale positioning with n0brains. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 10 minutes: GET /signals?signal_type=whale_position&limit=10
 Rules:
   1. Trade triggers = bullish direction + conviction "strong" ONLY, and
-     only while /proof lists whale_position as passing. Bearish prints are
-     context - mention them, never short them (measured anti-edge).
+     only while /proof lists "bullish" in directions_proven for
+     whale_position. If it does not, take no trade from this playbook.
   2. Horizon: 24 HOURS, exit at the mark.
   3. Frame stops with GET /levels/<COIN>; sanity-check the whole idea with
      POST /check before flagging it to me.
@@ -129,7 +132,7 @@ Rules:
     </div>
 
     {playbooks.map((pb) => { const s = seedFor(pb.type); return (
-      <div class="card pb-card" id={pb.id} data-type={pb.type}>
+      <div class="card pb-card" id={pb.id} data-type={pb.type} data-dir={pb.dir}>
         <h2>{pb.title} <span class="pb-dir">{pb.dirLabel}</span></h2>
         <div class="pb-status" data-status>
           <span class="pb-chip">checking gate…</span>
@@ -137,7 +140,7 @@ Rules:
         <div class="pb-stats" data-stats>
           <div class="pb-stat"><b data-f="win">{s && s.win_rate != null ? Math.round(s.win_rate * 100) + "%" : "—"}</b><span>win rate</span></div>
           <div class="pb-stat"><b data-f="excess">{s && s.excess_pct != null ? (s.excess_pct > 0 ? "+" : "") + s.excess_pct.toFixed(2) + "%" : "—"}</b><span>excess vs BTC</span></div>
-          <div class="pb-stat"><b data-f="n">{s ? s.n : "—"}</b><span>signals · 30d</span></div>
+          <div class="pb-stat"><b data-f="n">{s ? s.n : "—"}</b><span>signals · 30d · both sides</span></div>
           <div class="pb-stat"><b data-f="hz">{s ? s.horizon : "—"}</b><span>horizon</span></div>
         </div>
         <p><strong>Thesis.</strong> {pb.thesis}</p>
@@ -166,7 +169,7 @@ Rules:
         <li><strong>Holding event shorts.</strong> The hack fade's own entries flip to <code>−2.2%</code> excess
           by day 7. Event edges are measured in hours, not weeks.</li>
         <li><strong>Shorting whale distribution at swing horizons.</strong> Bearish whale_position held a week
-          measures <code>−6.6%</code> excess. The bullish half of that signal carries the edge.</li>
+          measured <code>−6.6%</code> excess in that ledger.</li>
       </ul>
       <p class="docs-tip">Agents can pull the current inverted cells programmatically:
         <code>get_anti_predictive_cells</code> over <a href="/docs/mcp">MCP</a> — cells where the measured
@@ -183,7 +186,7 @@ Rules:
           cost-adjusted — the identical pipeline behind <a href="/proof">/proof</a>. A signal that cannot be priced,
           most often because the asset has no open Hyperliquid market, has no result and is not in the figures.
           No hand-picking; weak types are demoted publicly.</li>
-        <li><strong>Why only three playbooks.</strong> The gate currently proves three cells. When another
+        <li><strong>Why only three playbooks.</strong> These three cells passed the gate when the cards were written. When another
           cell earns its way in — and holds — it gets a card. When one drops out, its card stands down
           automatically rather than lying to you.</li>
         <li><strong>Swing horizons (7d / 14d / 30d)</strong> are being measured now, but they are not yet
@@ -275,10 +278,12 @@ Rules:
         chipWrap.innerHTML = '<span class="pb-chip off">not in the current window — stand down</span>';
         return;
       }
-      const proven = !!t.proven_horizon;
+      // The card is about ONE side of the signal. A type can pass on the other side only (#505).
+      const proven = !!t.proven_horizon && (t.directions_proven || []).includes(card.dataset.dir);
+      const other = !proven && t.proven_horizon ? (t.directions_proven || []).join(", ") : "";
       chipWrap.innerHTML = proven
         ? `<span class="pb-chip on">passing now · ${t.proven_horizon} · gate passing</span>`
-        : '<span class="pb-chip off">not passing now — stand down</span>';
+        : `<span class="pb-chip off">${other ? `only the ${other} side passes now, not this card's side` : "not passing now"} — stand down</span>`;
       const set = (f, v) => { const el = card.querySelector(`[data-f="${f}"]`); if (el) el.textContent = v; };
       set("win", t.win_rate != null ? Math.round(t.win_rate * 100) + "%" : "—");
       set("excess", t.excess_pct != null ? (t.excess_pct > 0 ? "+" : "") + t.excess_pct.toFixed(2) + "%" : "—");
