@@ -3,10 +3,10 @@
   "serverInfo": {
     "name": "com.n0brains/mcp",
     "title": "n0brains market intelligence",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "title": "n0brains market intelligence",
-  "description": "MCP server for crypto + tokenized-equity market intelligence: pre-trade vetting (check_trade), actionable signals, positioning and crowding, liquidation maps, support/resistance levels, macro regime, options, sentiment, and a public audited win-rate. Every metric carries its own honesty metadata.",
+  "description": "MCP server for crypto + tokenized-equity market intelligence: pre-trade vetting (check_trade), actionable signals, positioning and crowding, liquidation maps, support/resistance levels, macro regime, options, sentiment, and a public record of every signal type, losers included. Places no orders.",
   "website": "https://n0brains.com",
   "documentation": "https://n0brains.com/docs/mcp",
   "proof": "https://n0brains.com/proof",
@@ -17,7 +17,7 @@
       "url": "https://api.n0brains.com/mcp/",
       "authentication": {
         "type": "api_key",
-        "instructions": "Get a free key at https://n0brains.com/signup. Send it as an X-API-Key header, an Authorization: Bearer header, or (for MCP clients that cannot set headers, e.g. claude.ai custom connectors) an ?api_key= URL query parameter. initialize and tools/list work unauthenticated. Free tier covers a subset of tools; the full catalog is on Pro. No-account pay-per-call is available via x402 (USDC on Base): https://api.n0brains.com/.well-known/x402.json"
+        "instructions": "Sign in with OAuth, or get a free key at https://n0brains.com/signup and send it as an X-API-Key header, an Authorization: Bearer header, or (for MCP clients that cannot set headers, e.g. claude.ai custom connectors) an ?api_key= URL query parameter. initialize and tools/list work unauthenticated. A free key opens 21 of the 53 tools; Pro opens all. No-account pay-per-call is available via x402 (USDC on Base): https://api.n0brains.com/.well-known/x402.json"
       }
     }
   ]
