@@ -1,0 +1,6 @@
+---
+import { APPS } from "../data/clients.js";
+---
+<div class="scroll" tabindex="0"><table class="t" style="--mw:760px"><thead><tr><th scope="col" style="width:20%">Assistant</th><th scope="col" style="width:46%">Where to paste the address</th><th scope="col" style="width:34%">What its maker asks for</th></tr></thead><tbody>
+{APPS.map((a) => <tr><th scope="row">{a.name}</th><td>{a.how}</td><td>{a.needs}</td></tr>)}
+</tbody></table></div>

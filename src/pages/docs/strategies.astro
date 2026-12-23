@@ -39,7 +39,7 @@ const playbooks = [
 Every 5 minutes: GET /signals?signal_type=hack&urgency=high&limit=5
 Rules:
   1. Act only on conviction "strong", and only while /proof lists hack as
-     a proven type (GET /proof, check proven_horizon on the hack row).
+     a passing type (GET /proof, check proven_horizon on the hack row).
   2. Direction: bearish on the named asset. The measured edge is the FIRST
      24 HOURS - plan the exit at the 24h mark. NEVER hold past 48h: the
      forward ledger shows the move retraces and reverses by day 7.
@@ -54,15 +54,15 @@ Rules:
     title: "Deleverage rebound",
     thesis: "After a leverage flush (cascade of forced liquidations), price tends to snap back once forced sellers are done. This is the fastest cell in the library — the gate proves it at the 4-hour horizon.",
     entry: "A deleverage signal with bullish direction and conviction “strong”. These fire after the cascade is measured, not during the knife.",
-    horizon: "4h — this cell is proven at four hours, not a day. Take the bounce and be done.",
+    horizon: "4h — this cell passes at four hours, not a day. Take the bounce and be done.",
     behavior: "Ledger through 2026-07-17: +0.26% avg excess vs BTC at 4h and 64% win rate (n=59 since 2026-06-03, t≈2.0 at both 4h and 24h). Small but consistent sample — the gate sizes the claim accordingly.",
     prompt:
 `Watch n0brains for post-cascade rebounds. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 5 minutes: GET /signals?signal_type=deleverage&limit=5
 Rules:
   1. Act only on bullish direction + conviction "strong", and only while
-     /proof lists deleverage as proven (GET /proof, proven_horizon set).
-  2. The proven horizon is 4 HOURS. Plan entry immediately on signal and
+     /proof lists deleverage as passing (GET /proof, proven_horizon set).
+  2. The passing horizon is 4 HOURS. Plan entry immediately on signal and
      the exit at the 4h mark - this is a bounce, not a position.
   3. Frame the stop below the nearest support zone: GET /levels/<COIN>.
   4. Report signal, plan, invalidation. Analysis only, not financial
@@ -75,14 +75,14 @@ Rules:
     title: "Whale-position follow",
     thesis: "Large on-chain / exchange position builds by tracked whales lean the market their way over the next day. The edge is asymmetric: the ledger backs FOLLOWING BULLISH builds. Bearish whale prints measure flat-to-negative as shorts — treat them as context, not entries.",
     entry: "A whale_position signal, bullish direction, conviction “strong”. Skip bearish prints entirely as trade triggers.",
-    horizon: "24h — proven at the one-day horizon, held to the horizon.",
+    horizon: "24h — passes at the one-day horizon, held to the horizon.",
     behavior: "Ledger through 2026-07-17: bullish side +0.11% excess at 24h with 57% win rate (n=687, t=2.2); the bearish side measures −0.16% at 24h (t=−2.9) and degrades brutally at swing horizons (−6.6% excess at 7d). Following only the bullish half is what the record supports.",
     prompt:
 `Track whale positioning with n0brains. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 10 minutes: GET /signals?signal_type=whale_position&limit=10
 Rules:
   1. Trade triggers = bullish direction + conviction "strong" ONLY, and
-     only while /proof lists whale_position as proven. Bearish prints are
+     only while /proof lists whale_position as passing. Bearish prints are
      context - mention them, never short them (measured anti-edge).
   2. Horizon: 24 HOURS, exit at the mark.
   3. Frame stops with GET /levels/<COIN>; sanity-check the whole idea with
@@ -94,14 +94,14 @@ Rules:
 
 <BaseLayout
   title="Strategy Library — live-gated playbooks"
-  description="Trading playbooks bound to the live n0brains forward record: security-event fade, deleverage rebound, whale-position follow. Every card renders its stats from /proof at view time and stands down automatically when its cell drops out of the proven set. No backtests, no stale numbers."
+  description="Trading playbooks bound to the live n0brains forward record: security-event fade, deleverage rebound, whale-position follow. Every card renders its stats from /proof at view time and stands down automatically when its cell drops out of the passing set. No backtests, no stale numbers."
 >
   <section class="docs-page">
     <h1>Strategy Library</h1>
     <p class="docs-subtitle">
       Playbooks bound to the live record. Every number on this page is rendered from
       <a href="/proof">/proof</a> when you load it, and every card stands down automatically
-      the moment its cell drops out of the proven set. Nothing here is a backtest.
+      the moment its cell drops out of the passing set. Nothing here is a backtest.
     </p>
 
     <div class="card">
@@ -276,8 +276,8 @@ Rules:
       }
       const proven = !!t.proven_horizon;
       chipWrap.innerHTML = proven
-        ? `<span class="pb-chip on">proven now · ${t.proven_horizon} · gate passing</span>`
-        : '<span class="pb-chip off">not currently proven — stand down</span>';
+        ? `<span class="pb-chip on">passing now · ${t.proven_horizon} · gate passing</span>`
+        : '<span class="pb-chip off">not passing now — stand down</span>';
       const set = (f, v) => { const el = card.querySelector(`[data-f="${f}"]`); if (el) el.textContent = v; };
       set("win", t.win_rate != null ? Math.round(t.win_rate * 100) + "%" : "—");
       set("excess", t.excess_pct != null ? (t.excess_pct > 0 ? "+" : "") + t.excess_pct.toFixed(2) + "%" : "—");

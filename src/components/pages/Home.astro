@@ -51,7 +51,7 @@ const proFeatures = [
   "<strong>Trust scoring</strong> — contract risk + rug probability per token",
   "<strong>Manipulation detection</strong> — coordinated pump + social burst flags",
   "<strong>Wallet DNA</strong> — smart money classification + stealth-accumulation flag",
-  "<strong>Market-state</strong> — BTC/ETH consensus snapshot from proven voters",
+  "<strong>Market-state</strong> — BTC/ETH consensus snapshot from signal types that pass the 30-day test",
   "<strong>Liquidation map</strong> — real-position DEX liq levels (HL + GMX)",
   "Email support",
 ];
@@ -664,7 +664,7 @@ const computeLayers = [
         <span class="hl"><span class="hli">{t("YOU TAKE IT")}</span></span>
       </h1>
       <p class="lede">
-        {t("Submit the trade you are considering. n0brains checks positioning crowding, scheduled event risk, liquidity, volatility, market structure, stop geometry and conflicts across the live evidence stack, then returns a graded conditions assessment with explicit flags and falsifiers. It is context for your decision, not a recommendation or an automated trade instruction.")}
+        {t("Submit the trade you are considering. n0brains checks positioning crowding, scheduled event risk, liquidity, volatility, market structure, stop geometry and conflicts across the live evidence stack, then returns a conditions assessment with explicit flags and falsifiers. It is context for your decision, not a recommendation or an automated trade instruction.")}
       </p>
       <div class="cta-row">
         <a href="/check" class="btn btn-primary">{t("Check a trade →")}</a>
@@ -973,7 +973,7 @@ const computeLayers = [
         "name": "Does n0brains have an MCP server for Claude Desktop / Cursor / Cline?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, on the Pro tier. Point your MCP-capable agent at https://api.n0brains.com/mcp with Authorization: Bearer <your_api_key>. 19 read-only tools cover signals, S/R levels, macro bias, rotation, correlation, liquidation maps, options, sentiment, mindshare, performance, anti-predictive cells, and liveness. tools/list is open so unauthenticated discovery works; tools/call requires Pro. See /docs/mcp for config snippets."
+          "text": "Yes. Point your agent at https://api.n0brains.com/mcp/ with OAuth sign-in or an API key. Of 53 tools, 21 are free with any key, including the trade check, signals, levels and the public record; the rest need Pro. The tool list can be read without a key. See /docs/mcp for config snippets."
         }
       },
       {
@@ -1016,7 +1016,7 @@ const computeLayers = [
             .map((t) => `${t.signal_type} <span class="ps-pos">${(Number(t.win_rate) * 100).toFixed(1)}%</span>`);
           const n = proven.length;
           textEl.innerHTML =
-            `${n} signal type${n === 1 ? "" : "s"} forward-return proven · ` + parts.join(" · ");
+            `${n} signal type${n === 1 ? "" : "s"} pass${n === 1 ? "es" : ""} the 30-day test · ` + parts.join(" · ");
         })
         .catch(() => {
           // On failure, fall back to a static honest label (no invented numbers).

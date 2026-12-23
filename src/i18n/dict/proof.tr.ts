@@ -18,15 +18,15 @@ export const tr: Record<string, string> = {
   "gate the pipeline uses to flag": "geçidi gösterir:",
   ", so it can never claim edge the product doesn't actually act on.":
     ", böylece üründe gerçekte işleme dönüşmeyen bir üstünlüğü asla iddia edemez.",
-  "proven · live": "kanıtlanmış · canlı",
+  "passes the 30-day test · live": "30 günlük testi geçiyor · canlı",
   "measuring…": "ölçülüyor…",
   "win rate · 24h forward return": "isabet oranı · 24h ileri getiri",
 
   // ── stat band ──
-  "proven signal types": "kanıtlanmış sinyal türleri",
+  "signal types pass our test": "sinyal türü testimizi geçiyor",
   "signals measured · 30d": "ölçülen sinyaller · 30d",
-  "best proven win-rate": "en iyi kanıtlanmış isabet oranı",
-  "per-type proven horizon · real HL prices": "türe göre kanıtlanmış ufuk · gerçek HL fiyatları",
+  "best win rate among passing types": "geçen türler içinde en iyi isabet oranı",
+  "horizon each type is tested at · real HL prices": "her türün test edildiği ufuk · gerçek HL fiyatları",
   "loading results…": "sonuçlar yükleniyor…",
 
   // ── the gate ──
@@ -42,7 +42,11 @@ export const tr: Record<string, string> = {
   "beats BTC + profitable, per (type, direction)": "BTC'yi geçer + kârlı, (tür, yön) bazında",
   "regime-aware — gated on the regime that holds": "rejime duyarlı — geçerli rejime göre filtrelenir",
   "expected move > round-trip cost": "beklenen hareket > gidiş-dönüş maliyeti",
-  "proven": "kanıtlanmış",
+  "pass at 7–30d": "7–30g ufkunda geçiyor",
+  "passes 7–30d": "7–30g geçiyor",
+  "passes at 7–30 days · live": "7–30 günde geçiyor · canlı",
+  "passes at swing horizons (7–30d) — feeds the labeled swing outlook, never the intraday trade gate": "swing ufuklarında (7–30g) geçiyor — etiketli swing görünümünü besler, gün içi işlem kapısını asla",
+  "passes": "geçiyor",
   "intel only — stays public": "yalnızca bilgi — herkese açık kalır",
 
   // ── full audit ──
@@ -53,15 +57,15 @@ export const tr: Record<string, string> = {
 
   // ── methodology ──
   "methodology": "metodoloji",
-  "Every directional signal is measured against real post-signal price action — Hyperliquid 1-hour candles — at the horizon where each type is proven (1h, 4h or 24h) over a rolling 30-day window. For each signal type we publish the win rate, the mean return of the trade itself, the mean":
-    "Her yönlü sinyal, sinyal sonrası gerçek fiyat hareketine karşı ölçülür — Hyperliquid 1 saatlik mumlar — her türün kanıtlandığı ufukta (1h, 4h veya 24h) 30 günlük kayan bir pencere boyunca. Her sinyal türü için şunları yayımlıyoruz: isabet oranı, işlemin kendi ortalama getirisi ve",
+  "Every directional signal is measured against real post-signal price action — Hyperliquid 1-hour candles — at the horizon each type is tested at (1h, 4h or 24h) over a rolling 30-day window. For each signal type we publish the win rate, the mean return of the trade itself, the mean":
+    "Her yönlü sinyal, sinyal sonrası gerçek fiyat hareketine karşı ölçülür — Hyperliquid 1 saatlik mumlar — her türün test edildiği ufukta (1h, 4h veya 24h) 30 günlük kayan bir pencere boyunca. Her sinyal türü için şunları yayımlıyoruz: isabet oranı, işlemin kendi ortalama getirisi ve",
   "excess vs BTC over the same window": "aynı penceredeki BTC'ye kıyasla ortalama fazla getiri",
   ", and 95% confidence intervals. A type is marked": ", ve %95 güven aralıkları. Bir tür yalnızca şu koşulları sağladığında",
   "only when it clears 30+ measured signals AND both beats BTC AND is profitable on its own — judged":
     "sayılır: 30+ ölçülmüş sinyali geçtiğinde VE hem BTC'yi geçip HEM de kendi başına kârlı olduğunda — değerlendirme",
   "per (type, direction) and regime": "(tür, yön) ve rejim bazında",
-  ", not on the pooled blend. (So a type can read proven here while its":
-    " yapılır, havuzlanmış karışım üzerinden değil. (Yani bir tür burada kanıtlanmış görünebilirken, onun",
+  ", not on the pooled blend. (So a type can pass here while its":
+    " yapılır, havuzlanmış karışım üzerinden değil. (Yani bir tür burada geçerken, onun",
   "pooled": "havuzlanmış",
   "excess-return CI, shown in the table, still dips below zero — the pool mixes a winning direction with a losing one; the gate scores them separately.) Beating BTC alone isn't enough — a type that only looks good by being short in a downtrend, while still losing money, does not qualify. The live":
     "fazla getiri güven aralığı (tabloda gösterilir) hâlâ sıfırın altına iner — havuz, kazanan bir yönü kaybeden biriyle karıştırır; geçit onları ayrı ayrı puanlar.) Tek başına BTC'yi geçmek yeterli değildir — yalnızca düşüş trendinde short olduğu için iyi görünen, ama hâlâ para kaybeden bir tür geçerli sayılmaz. Canlı",
@@ -72,7 +76,7 @@ export const tr: Record<string, string> = {
   "Edge accumulation": "Üstünlük birikimi",
   "Does the per-signal edge above actually compound, or is it a few lucky outliers? Below is an illustrative account starting at index 100 that takes":
     "Yukarıdaki sinyal başına üstünlük gerçekten birikiyor mu, yoksa birkaç şanslı aykırı değer mi? Aşağıda, 100 endeksinden başlayan ve şunu alan örnek bir hesap var:",
-  "every proven-type signal": "kanıtlanmış türdeki her sinyal",
+  "every signal of a passing type": "testi geçen türdeki her sinyal",
   ", one at a time, risking": ", teker teker, işlem başına özkaynağın",
   "of equity per signal and compounding the realized 24h return — in fire-time order. Fixed fractional size, no leverage, no stacking.":
     "kadarını riske atarak ve gerçekleşen 24h getiriyi bileşikleştirerek — tetiklenme sırasına göre. Sabit oransal boyut, kaldıraç yok, üst üste biriktirme yok.",
@@ -80,17 +84,17 @@ export const tr: Record<string, string> = {
     "Ölçülmüş getiriler üzerinde üstünlük birikiminin bir örneğidir, canlı işlem gören veya garantili bir hesap değildir.",
 
   // ── grade performance: published only once proven (calibration withheld) ──
-  "Grade performance: published only once proven": "Not performansı: yalnızca kanıtlandığında yayımlanır",
+  "Every check is logged before the outcome": "Her kontrol, sonucu belli olmadan kaydedilir",
   "Every": "Her",
   "pre-trade check": "işlem öncesi kontrol",
-  "verdict is logged the moment it is issued and resolved at its stated horizon against real prices. Grade-level performance publishes here under the same standard as every other number on this page: only after the deployed engine clears our weekly verification bar on consecutive weeks. Nothing less unlocks this section.":
-    "kararı, verildiği anda kaydedilir ve belirtilen ufkunda gerçek fiyatlara karşı sonuçlandırılır. Not düzeyindeki performans burada, bu sayfadaki diğer her sayıyla aynı standartta yayımlanır: yalnızca dağıtılan motor, art arda haftalarda haftalık doğrulama çıtamızı geçtikten sonra. Bundan azı bu bölümü açmaz.",
-  "Until that standard is met, no grade-performance claim is made — by design.":
-    "Bu standart karşılanana kadar, not performansına dair hiçbir iddiada bulunulmaz — tasarım gereği.",
+  "is logged the moment it is made and compared with real prices at the end of its horizon. A check lists the conditions for and against a trade; it gives no letter and no verdict. How checks turned out will be published here only after that measure clears our weekly verification on consecutive weeks.":
+    "yapıldığı anda kaydedilir ve ufkunun sonunda gerçek fiyatlarla karşılaştırılır. Kontrol, işlemin lehindeki ve aleyhindeki koşulları listeler; harf notu ya da karar vermez. Kontrollerin nasıl sonuçlandığı, bu ölçüm haftalık doğrulamamızı art arda haftalarda geçtikten sonra burada yayımlanır.",
+  "Until then we make no claim about how checks perform.":
+    "O zamana kadar kontrollerin başarısı hakkında hiçbir iddiada bulunmuyoruz.",
 
   // ── legal ──
   "A type is shown as": "Bir tür şu şekilde gösterilir:",
-  "forward-return proven": "ileri getiride kanıtlanmış",
+  "passing the 30-day test": "30 günlük testi geçiyor",
   "only when its live post-signal price record clears 30+ measured signals AND both beats BTC and is profitable on its own — evaluated per (type, direction) and regime, at a 95% confidence interval above zero. These are the types we flag":
     "yalnızca, sinyal sonrası canlı fiyat kaydı 30+ ölçülmüş sinyali geçtiğinde VE hem BTC'yi geçip hem de kendi başına kârlı olduğunda — (tür, yön) ve rejim bazında, sıfırın üzerinde %95 güven aralığıyla değerlendirilir. API'de şu türleri işaretleriz —",
   "in the API. Measured on real prices for informational purposes only — not financial advice, and past performance does not guarantee future results. See":
@@ -98,8 +102,8 @@ export const tr: Record<string, string> = {
 
   // ── cta ──
   "These numbers update whether they flatter us or not.": "Bu sayılar bizi övse de övmese de güncellenir.",
-  "Pipe the proven signals straight into your agent — REST, WebSocket, Webhook, MCP, or x402.":
-    "Kanıtlanmış sinyalleri doğrudan aracınıza aktarın — REST, WebSocket, Webhook, MCP veya x402.",
+  "Send the measured signals straight to your agent — REST, WebSocket, Webhook, MCP, or x402.":
+    "Ölçülen sinyalleri doğrudan ajanınıza aktarın — REST, WebSocket, Webhook, MCP veya x402.",
   "Start Free →": "Ücretsiz başla →",
   "API Docs ↗": "API Dokümanları ↗",
 
@@ -115,41 +119,20 @@ export const tr: Record<string, string> = {
   "coin-flip line": "yazı-tura çizgisi",
   "proof unavailable": "kanıt kullanılamıyor",
   "fetch failed": "getirme başarısız",
-  "signal type forward-return proven": "sinyal türü ileri getiride kanıtlandı",
-  "signal types forward-return proven": "sinyal türü ileri getiride kanıtlandı",
+  "signal type passes our test": "sinyal türü testimizi geçiyor",
   "type": "tür",
   "signals": "sinyaller",
   "win rate": "isabet oranı",
-  "grade": "not",
-  "given": "verilen",
-  "resolved": "çözülen",
   "excess CI low": "fazla GA alt",
-  "n (backtest)": "n (backtest)",
   "mean return of the trade itself": "işlemin kendi ortalama getirisi",
   "mean return minus BTC over the same window": "aynı pencerede BTC düşülmüş ortalama getiri",
   "95% confidence lower bound on excess return — the conservative edge":
     "fazla getiri üzerinde %95 güven alt sınırı — muhafazakâr üstünlük",
   "Last updated": "Son güncelleme",
-  "every check is logged and resolved against real prices; grade performance publishes here once the deployed engine clears the verification standard":
-    "her kontrol kaydedilir ve gerçek fiyatlara karşı sonuçlandırılır; not performansı, dağıtılan motor doğrulama standardını geçtiğinde burada yayımlanır",
-  "no checks logged yet": "henüz kayıtlı kontrol yok",
-  "pending": "beklemede",
-  "rows are split by origin — <b>probe</b> = our own automated calibration account (hits the same public /check around the clock so every grade accumulates a scoreable record; disclosed, never blended into the customer rows) · <b>real</b> = customer checks":
-    "satırlar kaynağa göre ayrılır — <b>probe</b> = kendi otomatik kalibrasyon hesabımız (her notun puanlanabilir bir kayıt biriktirmesi için aynı herkese açık /check'e günün her saati istek atar; açıkça belirtilir, müşteri satırlarına asla karıştırılmaz) · <b>real</b> = müşteri kontrolleri",
-  "engine": "motor",
-  "current · weights derived from measured outcomes · calibrating fresh since 2026-07-06":
-    "güncel · ağırlıklar ölçülmüş sonuçlardan türetilir · 2026-07-06'dan beri sıfırdan kalibre ediliyor",
-  "archived": "arşivlendi",
-  "archived engine versions — earlier weight sets and their full records (v1's top band measured INVERTED at n=60; we replaced the engine and kept the receipt — that is the point of this page)":
-    "arşivlenmiş motor sürümleri — önceki ağırlık setleri ve tam kayıtları (v1'in üst bandı n=60'ta TERS ölçüldü; motoru değiştirdik ve makbuzu sakladık — bu sayfanın amacı da budur)",
-  "re-scored on": "—",
-  "prior resolved crypto checks —": "adet önceki çözülmüş kripto kontrolü üzerinde yeniden puanlandı —",
-  "NOT a live record": "CANLI KAYIT DEĞİL",
-  "check-grade calibration unavailable": "kontrol notu kalibrasyonu kullanılamıyor",
   "equity curve unavailable": "özkaynak eğrisi kullanılamıyor",
-  "All proven (combined)": "Tüm kanıtlanmışlar (birleşik)",
+  "All lines together": "Bütün çizgiler birlikte",
   "Lines": "Çizgiler",
-  "proven signals over": "kanıtlanmış sinyal,",
+  "signals over": "sinyal,",
   "days": "gün boyunca",
   "index": "endeks",
   "per signal": "sinyal başına",

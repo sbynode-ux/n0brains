@@ -20,7 +20,7 @@ This is a plain Markdown file. To use it in an agent runtime:
 - **Claude Code** — copy this file into `~/.claude/skills/n0brains-signals/SKILL.md`. Set `NB_API_KEY` in your environment.
 - **Custom orchestrator** — load this file as system context. Read the key from `NB_API_KEY` or your secret store.
 
-Get a free key at https://n0brains.com/signup — free tier is 60 req/min, 15-minute delay, REST only.
+Get a free key at https://n0brains.com/signup — free tier is 60 req/min, 15-minute delay, REST and the free MCP tools.
 
 ---
 
@@ -72,8 +72,9 @@ curl -X POST https://api.n0brains.com/check \
   -d '{"asset":"BTC","side":"long","entry":65000,"stop":63500,"target":68000,"leverage":3,"horizon_hours":24}'
 ```
 
-On MCP, call `check_trade` with the same fields. Treat the grade as a conditions
-assessment, not permission to trade. Read the flags and falsifiers; the user or
+On MCP, call `check_trade` with the same fields. Report the flags, supports,
+falsifiers and what was unchecked. Do not report the `grade` or `score` fields: they
+do not measure how good a trade is. This is not permission to trade; the user or
 their execution agent keeps the decision.
 
 ## Core REST calls
@@ -225,7 +226,7 @@ async def consume():
 asyncio.run(consume())
 ```
 
-Pitfalls: `403` means Free tier — don't retry. Fire-and-forget — no replay; pair with periodic `get_signals` polling for catch-up. No query params on `/stream` — filter in code on `data.score` / `data.asset` / `data.signal_type`.
+Pitfalls: `403` means Free tier — don't retry. Fire-and-forget — no replay; pair with periodic `get_signals` polling for catch-up. The key can also go in the `X-API-Key` header. There are no filters on `/stream` — filter in code on `data.score` / `data.asset` / `data.signal_type`.
 
 ---
 
