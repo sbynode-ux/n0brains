@@ -4,49 +4,43 @@
    Native <details> = works with no JS; the script only adds outside-click /
    Esc close. `variant` = "header" (in the sticky rail) or "cover" (fixed on
    the cinematic root page). */
-import {
-  LOCALES,
-  LOCALE_LABELS,
-  LOCALE_NAMES,
-  localizePath,
-  toLocale,
-  useTranslations,
-} from "../i18n/ui";
+import { EN, LANGS, hrefOf } from "../i18n/entry/index.js";
 
 interface Props {
   variant?: "header" | "cover";
+  /** The entry page's words, when the page is one. Everything else is English. */
+  entry?: any;
 }
-const { variant = "header" } = Astro.props;
-const current = toLocale(Astro.currentLocale);
-const path = Astro.url.pathname;
-const t = useTranslations(current);
+const { variant = "header", entry } = Astro.props;
+const current = entry ?? EN;
+const label = entry?.language ?? "Language";
 ---
 
 <details class:list={["lang-switch", `lang-${variant}`]} data-lang-switch>
-  <summary aria-label={t("Language")} title={t("Language")}>
+  <summary aria-label={label} title={label}>
     <svg class="ls-globe" viewBox="0 0 24 24" width="14" height="14" fill="none"
       stroke="currentColor" stroke-width="1.6" aria-hidden="true">
       <circle cx="12" cy="12" r="9"></circle>
       <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path>
     </svg>
-    <span class="ls-code">{LOCALE_LABELS[current]}</span>
+    <span class="ls-code">{current.code}</span>
     <svg class="ls-chev" viewBox="0 0 24 24" width="12" height="12" fill="none"
       stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M6 9l6 6 6-6"></path>
     </svg>
   </summary>
   <div class="ls-menu" role="menu">
-    {LOCALES.map((loc) =>
-      loc === current ? (
+    {LANGS.map((l) =>
+      l.slug === current.slug ? (
         <span class="ls-item ls-current" role="menuitem" aria-current="true" aria-disabled="true">
-          <b>{LOCALE_LABELS[loc]}</b>
-          <span class="ls-name">{LOCALE_NAMES[loc]}</span>
+          <b>{l.code}</b>
+          <span class="ls-name">{l.name}</span>
           <span class="ls-tick" aria-hidden="true">✓</span>
         </span>
       ) : (
-        <a class="ls-item" href={localizePath(path, loc)} hreflang={loc} lang={loc} role="menuitem">
-          <b>{LOCALE_LABELS[loc]}</b>
-          <span class="ls-name">{LOCALE_NAMES[loc]}</span>
+        <a class="ls-item" href={hrefOf(l)} hreflang={l.lang} lang={l.lang} role="menuitem">
+          <b>{l.code}</b>
+          <span class="ls-name">{l.name}</span>
         </a>
       )
     )}

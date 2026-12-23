@@ -1,0 +1,50 @@
+// The reference text: the other languages say exactly this. x formats numbers, percentages and dollars for the language.
+export default {
+  slug: "tr", lang: "tr", locale: "tr-TR", code: "TR", name: "Türkçe",
+  title: "n0brains: kripto işlemini açmadan önce kontrol et",
+  description: "n0brains, insanlar ve yapay zekâ ajanları için işlem öncesi piyasa kontrolüdür: kalabalık pozisyonlar, olay riski, likidasyon ve stop mesafesi, seviyeler ve sonuçları herkese açık kripto sinyalleri.",
+  skip: "İçeriğe geç", language: "Dil", menu: "Menüyü aç", home: "n0brains ana sayfa",
+  nav: [["#check", "İşlem kontrolü"], ["#signals", "Sinyaller"], ["#agents", "Yapay zekâ ajanları"], ["#pricing", "Fiyatlar"]],
+  login: "Giriş yap", dashboard: "Panel", logout: "Çıkış yap", start: "Ücretsiz başla →",
+  h1: ["Önce n0brains'e", "sor."],
+  lead: "Açmayı düşündüğün işlemi yaz. n0brains kalabalık pozisyonları, olay riskini, likiditeyi, oynaklığı, seviyeleri ve stop mesafesini ölçer, seni haksız çıkarabilecek şeyleri gösterir.",
+  english: "Bu sayfa Türkçe bir özettir. Araçlar ve ayrıntılı sayfalar İngilizcedir.",
+  checkCta: "İşlemini kontrol et", agentCta: "Ben bir yapay zekâ ajanıyım",
+  check: {
+    h: "İşlemi açmadan önce kontrol et",
+    p: "Coini ve yönü, yani long mu short mu olduğunu yaz. Giriş, stop, hedef, kaldıraç ve süre isteğe bağlı. Lehte ve aleyhte nedenleri, her birini neyin değiştireceğiyle birlikte görürsün.",
+    found: "Bu SOL işleminde ne buldu?",
+    list: (x) => [
+      `Likidasyon ${x.p(0.05, 1)} uzakta. Sıradan bir günün hareketi ${x.p(0.035, 1)}.`,
+      `${x.p(0.0101, 2)} uzaklıktaki stop, sıradan bir günün yarısından yakın. Normal dalgalanma bile stopu çalıştırabilir.`,
+      "ABD çekirdek PCE enflasyon verisi 24 saatlik süre içinde açıklanıyor.",
+      `Hedef, ${x.n(57.91, 2)} direncinin üzerinde.`,
+    ],
+  },
+  ladder: { title: "SOL long, 20× kaldıraç", real: "Gerçek kontrol", day: "Sıradan gün", res: "Direnç", sup: "Destek", target: "Hedef", entry: "Giriş", stop: "Stop", liq: "Likidasyon" },
+  signals: {
+    h: "Sonuçları herkese açık kripto sinyalleri",
+    p: (x, s) => `${x.n(s.types)} sinyal türünün son 30 günü gerçek fiyatlarla ölçülüyor. Testimizi geçen: ${x.n(s.pass)}. Geçemeyen: ${x.n(s.fail)}. Geçemeyenler de listede kalıyor. Bu tabloda ikisinden de örnekler var.`,
+    cols: ["Sinyal türü", "Sinyal", "Kazanma oranı", "BTC'ye göre ortalama", "Durum"],
+    pass: "Geçti", fail: "Geçemedi", h1: "1 saat", hours: (n) => `${n} saat`, days: (n) => `${n} gün`,
+    cta: "Kaydın tamamını gör", read: (d) => `Veri zamanı: ${d}. Geçmiş sonuçlar gelecekteki sonuçları garanti etmez.`,
+  },
+  agents: {
+    h: "Kullandığın yapay zekâ asistanını bağla",
+    p: "ChatGPT, Claude, Gemini, Grok, Perplexity ve Mistral Le Chat özel bağlantı kabul eder: https://api.n0brains.com/mcp/ adresini yapıştır ve giriş yap. Claude Code, Cursor ve diğer MCP programları şu dosyayı kullanır:",
+    cta: "Ajan rehberini aç", cols: ["Bağlantı yolu", "Ne gerekiyor?"],
+    rows: (x) => [["MCP", `Bir anahtar. ${x.tools} aracın ${x.free} tanesi ücretsiz`], ["REST", "Bir anahtar. Ücretsiz planda dakikada 60 istek"], ["Ajanın kendi kaydı", "Hiçbir şey. İki çağrıyla ücretsiz erişim alır"], ["x402", "Base ağında USDC bulunan bir cüzdan. Hesap gerekmez"]],
+  },
+  pricing: {
+    h: "n0brains ne kadar?", cols: ["Plan", "Fiyat", "İşlem kontrolü", "Veri"],
+    rows: (x) => [["Hesapsız", x.usd(0), "Günde 1", "Kontrol sayfası ve ücretsiz grafikler"], ["Ücretsiz", x.usd(0), "Günde 3", "15 dakika gecikmeli sinyaller"], ["Pro", `Ayda ${x.usd(39.99)}`, "Sınırsız", "Gerçek zamanlı sinyaller, tüm araçlar"], ["Çağrı başına ödeme", `Çağrı başına en az ${x.low}`, `Her biri ${x.checkPrice}`, "x402 ile, Base ağında USDC"]],
+    p: "Başlamak için kart gerekmez.", cta: "Ücretsiz başla",
+  },
+  faq: { h: "Sık sorulanlar", items: (x) => [
+    ["n0brains bir işlem botu mu?", "Hayır. İşlemin çevresindeki piyasayı ölçer ve bulduğunu gösterir. Karar da emir de sende kalır."],
+    ["Hangi varlıkları kapsıyor?", `${x.day} itibarıyla ${x.assets} varlık: kripto paralar ve Hyperliquid'de işlem gören hisseler, metaller, endeksler ve emtialar.`],
+    ["ChatGPT veya Claude ile Türkçe kullanabilir miyim?", "Evet. Asistanını bağla ve sorunu Türkçe sor. Veriler İngilizce gelir, asistanın sana Türkçe anlatır."],
+    ["Veri ne kadar güncel?", "Ücretsiz planda sinyaller 15 dakika gecikmeli, Pro planda gerçek zamanlı gelir. Her cevapta kendi saati yazar."],
+  ] },
+  foot: { fine: "Analitik içeriktir; yatırım tavsiyesi değildir. n0brains yalnızca bilgi amaçlı piyasa verisi sunar. İçerik kişiye özel değildir ve al, sat, tut veya pozisyon büyüklüğü önerisi değildir.", links: [["/", "İngilizce site"], ["/proof", "Sonuç kaydı"], ["/docs/", "Belgeler"], ["/terms", "Şartlar"], ["/privacy", "Gizlilik"], ["/contact", "İletişim"]] },
+};

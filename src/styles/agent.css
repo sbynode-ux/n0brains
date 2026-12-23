@@ -20,6 +20,10 @@ main.ag-main { max-width: none; padding: 0; animation-name: agIn; }
 .ag .h1 { font-size: clamp(54px, 8vw, 112px); line-height: .9; }
 .ag .q1 { font-size: clamp(46px, 5.4vw, 76px); line-height: .95; }
 .ag .h2 { font-size: clamp(36px, 4.2vw, 56px); line-height: 1; }
+/* Chinese has no letters in the display font: its headings use the body font, bold, smaller, broken only where the text allows. */
+:lang(zh-Hant) .ag :is(h1, h2) { font-weight: 700; line-height: 1.2; word-break: keep-all; }
+:lang(zh-Hant) .ag .h1 { font-size: clamp(42px, 6vw, 84px); }
+:lang(zh-Hant) .ag .h2 { font-size: clamp(28px, 3.2vw, 42px); }
 .ag .h3 { font-family: var(--font-body); font-weight: 700; font-size: 20px; line-height: 1.35; color: #f2f5f3; text-wrap: pretty; letter-spacing: 0; text-transform: none; }
 .ag .p { font-size: 17px; color: #c6cec9; max-width: 66ch; text-wrap: pretty; }
 .ag .lead { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: #e6ebe8; max-width: 60ch; text-wrap: pretty; }

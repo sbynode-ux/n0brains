@@ -1,0 +1,86 @@
+---
+// The entry page of one language (src/i18n/entry). Design, prices and figures are those of the English home; only the words change.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Ladder from "../Ladder.astro";
+import { live } from "../../lib/live.js";
+import { summary, sampleRows } from "../../lib/proofview.js";
+import { FREE_TOOLS } from "../../data/tools.js";
+import { formats, hrefOf } from "../../i18n/entry/index.js";
+const { w } = Astro.props;
+const x = formats(w.locale);
+const f = await live();
+const s = summary(f.types.value);
+const usd = (price: string) => x.usd(Number(price.slice(1)));
+const figures = { ...x, tools: f.tools.value.length, free: FREE_TOOLS.length, low: usd(f.low), checkPrice: usd(f.price("check")),
+  assets: x.n(f.assets.value), day: x.day(f.assets.at) };
+const hz = (h: string) => { const n = parseInt(h); return h === "1h" ? w.signals.h1 : h.endsWith("d") ? w.signals.days(n) : w.signals.hours(n); };
+const say = { n: x.n, pct: (v: number) => x.p(v, 1), signed: (v: number) => x.p(v / 100, 2, true),
+  status: (r: any) => (r.pass ? `${w.signals.pass}: ${r.horizons.map(hz).join(" / ")}` : w.signals.fail) };
+// The heading font changes "i" to "İ" on a Turkish page: the name keeps its own spelling.
+const brand = (t: string) => t.split("n0brains").join('<span lang="en">n0brains</span>');
+const { check, signals, agents, pricing, faq } = w;
+---
+<BaseLayout look="agent" entry={w} title={w.title} exactTitle={w.title} description={w.description} canonicalURL={`https://n0brains.com${hrefOf(w)}`}>
+<div class="ag">
+<div class="hero-ag">
+<img class="bg" alt="" src="/scene/hero.webp" width="1280" height="720" fetchpriority="high">
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap">
+<h1 class="h1" set:html={`${brand(w.h1[0])} <span class="green">${brand(w.h1[1])}</span>`} />
+<p class="lead" style="max-width:33em">{w.lead}</p>
+<div class="row"><a href="/check" class="b1">{w.checkCta}</a><a href="#agents" class="b2">{w.agentCta}</a></div>
+<p class="m" style="color:#c6cec9">{w.english}</p>
+</div>
+</div>
+
+<section id="check" class="sec"><div class="wrap two" style="--min:440px;--gap:64px">
+<div class="col" style="gap:22px"><h2 class="h2">{check.h}</h2>
+<p class="p">{check.p}</p>
+<div class="col" style="gap:16px"><h3 class="h3">{check.found}</h3>
+<ul class="list">{check.list(x).map((l: string) => <li>{l}</li>)}</ul></div>
+<div><a href="/check" class="b1">{w.checkCta}</a></div>
+</div>
+<Ladder w={w.ladder} x={x} />
+</div>
+</section>
+
+<section id="signals" class="sec"><div class="wrap col" style="gap:30px">
+<div class="two" style="--min:440px;--gap:64px"><h2 class="h2">{signals.h}</h2><p class="p">{signals.p(x, s)}</p></div>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:760px"><thead><tr>{signals.cols.map((c: string, i: number) => <th scope="col" class={i > 0 && i < 4 ? "n" : undefined} style={["width:28%", "width:14%", "width:14%", "width:20%", "width:24%;padding-left:32px"][i]}>{c}</th>)}</tr>
+</thead><tbody set:html={sampleRows(f.types.value, 3, 2, say)} /></table></div>
+<div class="row" style="gap:10px 28px"><a href="/proof" class="b2">{signals.cta}</a><span class="m">{signals.read(x.when(s.at))}</span></div>
+</div>
+</section>
+
+<section id="agents" class="sec"><div class="wrap two" style="--min:440px;--gap:64px">
+<div class="col" style="gap:22px"><h2 class="h2">{agents.h}</h2>
+<p class="p">{agents.p}</p>
+<pre class="code">&#123;
+  "mcpServers": &#123;
+    "n0brains": &#123;
+      "url": "https://api.n0brains.com/mcp/",
+      "headers": &#123; "X-API-Key": "YOUR_KEY" &#125;
+    &#125;
+  &#125;
+&#125;</pre><div><a href="/agents" class="b1">{agents.cta}</a></div>
+</div>
+<div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:36%">{agents.cols[0]}</th><th scope="col" style="width:64%">{agents.cols[1]}</th></tr></thead>
+<tbody>{agents.rows(figures).map(([a, b]: string[]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table></div>
+</div>
+</section>
+
+<section id="pricing" class="sec"><div class="wrap col" style="gap:30px"><h2 class="h2" set:html={brand(pricing.h)} />
+<div class="scroll" tabindex="0"><table class="t" style="--mw:720px"><thead><tr>{pricing.cols.map((c: string, i: number) => <th scope="col" style={`width:${[22, 22, 20, 36][i]}%`}>{c}</th>)}</tr></thead>
+<tbody>{pricing.rows(figures).map(([a, ...r]: string[]) => <tr><th scope="row">{a}</th>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>
+<p class="p">{pricing.p}</p>
+<div class="row"><a href="/signup" class="b1">{pricing.cta}</a></div>
+</div>
+</section>
+
+<section class="sec"><div class="wrap two" style="--min:300px;--gap:48px">
+<h2 class="h2" style="grid-column:1/-1">{faq.h}</h2>
+{faq.items(figures).map(([q, a]: string[]) => <div class="col" style="gap:10px"><h3 class="h3">{q}</h3><p class="p" style="font-size:16px">{a}</p></div>)}
+</div>
+</section>
+</div>
+</BaseLayout>

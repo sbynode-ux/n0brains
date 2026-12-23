@@ -15,10 +15,10 @@ export const PAGES = ["home", "check", "signup", "login", "pricing", "proof", "d
 export const SOURCES = ["direct", "internal", "google", "bing", "search", "chatgpt", "claude", "perplexity", "gemini", "ai",
   "x", "telegram", "bluesky", "youtube", "instagram", "reddit", "github", "app", "ads", "campaign", "other"];
 
-const LOCALES = ["es", "tr", "ru"];
+const LOCALES = ["pt", "es", "tr", "zh-hant"];
 const PAGE_OF = { "": "home", home: "home", "liquidation-heatmap": "charts" };
 
-/** "/tr/check/" -> "check". The locale prefix is dropped: the mark says which page, not which language. */
+/** "/tr/" -> "home". The locale prefix is dropped: the mark says which page, not which language. */
 export function pageGroup(pathname) {
   const parts = String(pathname || "/").split("?")[0].split("/").filter(Boolean);
   if (parts.length && LOCALES.includes(parts[0])) parts.shift();

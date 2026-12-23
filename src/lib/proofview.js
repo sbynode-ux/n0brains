@@ -21,7 +21,7 @@ export function rows(types) {
     const pass = Boolean(t.tradeable || swing);
     return {
       name: t.signal_type + (swing ? ", " + swing.direction : ""),
-      n: s.n, win: s.win_rate, avg: s.avg_net_pct, excess: s.excess_pct, pass,
+      n: s.n, win: s.win_rate, avg: s.avg_net_pct, excess: s.excess_pct, pass, horizons,
       status: pass ? "Passes, " + horizons.map((h) => H[h] || h).join(" and ").replace(/ hours and (\d+) hours$/, " and $1 hours") : "Does not pass",
     };
   }).sort((a, b) => Number(b.pass) - Number(a.pass) || b.n - a.n);
@@ -49,12 +49,14 @@ export function fullRows(types) {
   }).join("");
 }
 
-/** A few rows of each kind for the home page. */
-export function sampleRows(types, pass = 3, fail = 2) {
+const EN = { n: (v) => v.toLocaleString("en-US"), pct: pct1, signed: signedPct, status: (x) => x.status };
+
+/** A few rows of each kind for the home page. `say` writes the same figures in another language. */
+export function sampleRows(types, pass = 3, fail = 2, say = EN) {
   const r = rows(types);
   return [...r.filter((x) => x.pass).slice(0, pass), ...r.filter((x) => !x.pass).slice(0, fail)].map((x) =>
-    `<tr><th scope="row" data-st="${esc(x.status)}"${x.pass ? ' class="pass"' : ""}>${esc(x.name)}</th><td class="n">${x.n.toLocaleString("en-US")}</td><td class="n">${pct1(x.win)}</td>`
-    + `<td class="n">${signedPct(x.excess)}</td><td class="st${x.pass ? " ok" : ""}">${esc(x.status)}</td></tr>`).join("");
+    `<tr><th scope="row" data-st="${esc(say.status(x))}"${x.pass ? ' class="pass"' : ""}>${esc(x.name)}</th><td class="n">${say.n(x.n)}</td><td class="n">${x.win == null ? "n/a" : say.pct(x.win)}</td>`
+    + `<td class="n">${x.excess == null ? "n/a" : say.signed(x.excess)}</td><td class="st${x.pass ? " ok" : ""}">${esc(say.status(x))}</td></tr>`).join("");
 }
 
 export function when(epoch) {
