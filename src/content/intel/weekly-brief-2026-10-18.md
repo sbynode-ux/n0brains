@@ -1,6 +1,6 @@
 ---
 title: "Weekly Intelligence Brief — October 18, 2026"
-description: "Weekly ecosystem scan: 30 active signals, regime risk-off, BTC bias bearish (0.65 conviction). Best performer: N/A (N/A). Data from n0brains.com Signals Pro."
+description: "Weekly ecosystem scan: the latest 30 signals, regime risk-off, BTC bias bearish (0.65 conviction). Data from n0brains.com Signals Pro."
 pubDate: 2026-10-18
 question: "What happened in crypto markets this week and what should I watch next week?"
 category: "weekly-brief"
@@ -23,7 +23,7 @@ This week's crypto markets operated under a **risk-off** regime with BTC carryin
 
 **Regime rationale**: Strong DXY and real yields anchor risk-off; crypto liquidity neutral.
 
-## Top Signals This Week
+## Highest Scores Among the Latest Signals
 
 | Dir | Asset | Type | Urgency | Summary | Score |
 |-----|-------|------|---------|---------|-------|
@@ -35,8 +35,8 @@ This week's crypto markets operated under a **risk-off** regime with BTC carryin
 
 ## Signal Distribution
 
-| Type | Count | Direction | Count |
-|------|-------|-----------|-------|
+| Type | Count |
+|------|-------|
 | whale_pos_follow | 9 |
 | funding | 7 |
 | whale_position | 7 |
@@ -45,17 +45,12 @@ This week's crypto markets operated under a **risk-off** regime with BTC carryin
 | whale_fade | 1 |
 | funding_norm | 1 |
 | hack | 1 |
+
+| Direction | Count |
+|-----------|-------|
 | bearish | 21 |
 | bullish | 8 |
 | neutral | 1 |
-
-## Performance Roundup
-
-**Best signal types:**
-
-
-**Best coins:**
-
 
 ## Calendar Risks — Next Week
 
@@ -64,14 +59,12 @@ This week's crypto markets operated under a **risk-off** regime with BTC carryin
 
 ## Key Takeaways
 
-1. **Regime is risk-off** — position defensively, favor BTC over altcoins.
-2. **BTC is the best-performing coin** by signal PnL — but signal PnL is negative, so trade with caution.
-3. **N/A signals are the most reliable** — prioritize these over other signal types.
-4. **Calendar risks**: 2 events flagged — position size accordingly.
+1. **Regime**: risk-off.
+2. **Calendar risks**: 2 events flagged.
 
 ## Get the Full Picture
 
-All data in this brief is sourced from **n0brains.com Signals Pro** — the crypto intelligence platform that ingests from 10+ sources, machine-classifies every event, cross-corroborates, and scores into one signal with entry, stop, and take. Delivered via REST API, WebSocket, or Webhook.
+All data in this brief is sourced from **n0brains.com Signals Pro** — the crypto intelligence platform that ingests from 10+ sources, machine-classifies every event, cross-corroborates, and scores into one signal. Delivered via REST API, WebSocket, or Webhook.
 
 ```bash
 # Signals
@@ -88,4 +81,4 @@ Start free at [n0brains.com](https://n0brains.com). Pro tier ($39.99/month) for 
 
 ## Methodology
 
-All data sourced from n0brains.com Signals Pro APIs: `/signals`, `/macro`, `/performance`, `/market-opens`. Signal performance covers a 30-day rolling window. Macro Pulse generated daily at 07:00 UTC. Data pulled at approximately 13:00 UTC on October 18, 2026.
+All data sourced from n0brains.com Signals Pro APIs: `/signals`, `/macro`. Macro Pulse generated daily at 07:00 UTC. Data pulled at approximately 13:00 UTC on October 18, 2026.

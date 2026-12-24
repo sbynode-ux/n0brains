@@ -28,6 +28,6 @@ Moreover, institutional interest, while not always a direct price driver in the 
 
 ## The Importance of an Auditable Record
 
-In a market where everyone has an opinion, objective data and an auditable record are invaluable. At n0brains, we publish our market signals and then grade their performance, publicly, at n0brains.com/proof. This includes the effectiveness of our intel signals and the accuracy of our trade grading. We believe that true insight comes from a continuously improving system, one that holds itself accountable to the record, not just to the narrative. Our ~46% win rate, openly recorded, speaks to this commitment.
+In a market where everyone has an opinion, objective data and an auditable record are invaluable. At n0brains, we publish our market signals and then grade their performance, publicly, at n0brains.com/proof. This includes the effectiveness of our intel signals and the accuracy of our trade grading. We believe that true insight comes from a continuously improving system, one that holds itself accountable to the record, not just to the narrative. Our openly recorded results, misses included, speak to this commitment.
 
 When independent signals align, it offers a more confident outlook. For those looking to navigate these shifts with data-backed insights, consider exploring n0brains.com.

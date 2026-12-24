@@ -28,7 +28,7 @@ Liquidity, too, has been a quiet concern. Market depth on order books has thinne
 
 ## What This Means for Traders
 
-These independent signals, when viewed collectively, paint a picture of increased bearish pressure. It's not about a single catalyst but rather a confluence of data points from on-chain, derivatives, and macro environments. At n0brains, we publish an auditable record of our market signals and their outcomes. For instance, our system has maintained an audited ~46% win rate on published signals, a figure publicly available at n0brains.com/proof. This transparency allows you to cross-reference our data-driven insights with a clear, verifiable track record.
+These independent signals, when viewed collectively, paint a picture of increased bearish pressure. It's not about a single catalyst but rather a confluence of data points from on-chain, derivatives, and macro environments. At n0brains, we publish an auditable record of our market signals and their outcomes. For instance, our system keeps a record of its published signals, publicly available at n0brains.com/proof. This transparency allows you to cross-reference our data-driven insights with a clear, verifiable track record.
 
 Understanding the data behind market moves is crucial for informed decision-making. We invite you to explore the data and our performance record for yourself.
 

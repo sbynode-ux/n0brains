@@ -24,6 +24,6 @@ The true value of the Fear & Greed Index lies in its ability to highlight diverg
 
 It's about having your own read, your own systems, and then using tools like Fear & Greed to understand the psychological backdrop. Because while emotions run rampant, the hard numbers — the liquidity, the order flow, the validated levels — are what ultimately dictate where the market goes.
 
-Everyone's a genius in a bull market, but the record doesn't care about your vibes. We grade the calls we make so nobody has to take anyone's word for it — not even ours. Our public scorecard, showing an audited ~46% win rate on our signals, is available for anyone to review.
+Everyone's a genius in a bull market, but the record doesn't care about your vibes. We grade the calls we make so nobody has to take anyone's word for it — not even ours. Our public scorecard, failures included, is available for anyone to review.
 
 If you're looking for a sober, data-driven approach to market analysis, where every level and every signal is accountable to its own performance, you might find n0brains.com worth a look. We're not selling emotion; we're publishing data. And the record speaks for itself.

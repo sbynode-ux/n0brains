@@ -32,6 +32,6 @@ Managing exposure through these events requires clear, cold data rather than emo
 
 Navigating macro events requires discipline and verifiable data. Everyone has an opinion on how Thursday's CPI print will shake out, but the market record remains the ultimate arbiter. 
 
-At n0brains, we believe in radical transparency. We publish an auditable, public record of our intel signals and trade evaluations so you never have to take anyone's word for it—not even ours. Our audited win rate sits at approximately 46%, fully documented on a transparent public ledger. 
+At n0brains, we believe in radical transparency. We publish an auditable, public record of our intel signals and trade evaluations so you never have to take anyone's word for it—not even ours. Our win rate by signal type is documented on a transparent public ledger. 
 
 To review our live tracking, check your own trade setups with our automated grader, or inspect our verified performance record, visit [n0brains.com/proof](https://n0brains.com/proof).

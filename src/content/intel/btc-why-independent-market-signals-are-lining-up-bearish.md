@@ -22,7 +22,7 @@ Furthermore, a weakening in macro correlation, where Bitcoin fails to respond po
 
 In a market brimming with opinions, the value of verifiable data cannot be overstated. At n0brains, our focus is on publishing real-time market intelligence derived from these independent signals. We don't offer advice; we provide data and tools for traders to make their own informed decisions.
 
-A cornerstone of our philosophy is radical transparency. Every signal, every level, and every insight we provide is subject to a public, auditable record. For instance, our proprietary system grades its own calls, and those grades are visible at n0brains.com/proof. This isn't about claiming perfection, but about continuous improvement and accountability. The ~46% win rate on our audited signals, publicly available, reflects a system that learns and adapts.
+A cornerstone of our philosophy is radical transparency. Every signal, every level, and every insight we provide is subject to a public, auditable record. For instance, our proprietary system grades its own calls, and those grades are visible at n0brains.com/proof. This isn't about claiming perfection, but about continuous improvement and accountability. The public record of our signals reflects a system that learns and adapts.
 
 ## Navigating the Signals
 

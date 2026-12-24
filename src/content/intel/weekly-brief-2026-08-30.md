@@ -1,6 +1,6 @@
 ---
 title: "Weekly Intelligence Brief — August 30, 2026"
-description: "Weekly ecosystem scan: 30 active signals, regime squeeze, BTC bias bullish (0.65 conviction). Best performer: N/A (N/A). Data from n0brains.com Signals Pro."
+description: "Weekly ecosystem scan: the latest 30 signals, regime squeeze, BTC bias bullish (0.65 conviction). Data from n0brains.com Signals Pro."
 pubDate: 2026-08-30
 question: "What happened in crypto markets this week and what should I watch next week?"
 category: "weekly-brief"
@@ -23,7 +23,7 @@ This week's crypto markets operated under a **squeeze** regime with BTC carrying
 
 **Regime rationale**: Low vol, high DXY, but net liquidity support creates a volatile breakout setup.
 
-## Top Signals This Week
+## Highest Scores Among the Latest Signals
 
 | Dir | Asset | Type | Urgency | Summary | Score |
 |-----|-------|------|---------|---------|-------|
@@ -35,24 +35,19 @@ This week's crypto markets operated under a **squeeze** regime with BTC carrying
 
 ## Signal Distribution
 
-| Type | Count | Direction | Count |
-|------|-------|-----------|-------|
+| Type | Count |
+|------|-------|
 | funding | 11 |
 | whale_position | 8 |
 | sentiment | 5 |
 | whale_pos_follow | 4 |
 | options_flow | 1 |
 | whale | 1 |
+
+| Direction | Count |
+|-----------|-------|
 | bullish | 20 |
 | bearish | 10 |
-
-## Performance Roundup
-
-**Best signal types:**
-
-
-**Best coins:**
-
 
 ## Calendar Risks — Next Week
 
@@ -62,14 +57,12 @@ This week's crypto markets operated under a **squeeze** regime with BTC carrying
 
 ## Key Takeaways
 
-1. **Regime is squeeze** — trade the range, wait for a breakout.
-2. **BTC is the best-performing coin** by signal PnL — but signal PnL is negative, so trade with caution.
-3. **N/A signals are the most reliable** — prioritize these over other signal types.
-4. **Calendar risks**: 3 events flagged — position size accordingly.
+1. **Regime**: squeeze.
+2. **Calendar risks**: 3 events flagged.
 
 ## Get the Full Picture
 
-All data in this brief is sourced from **n0brains.com Signals Pro** — the crypto intelligence platform that ingests from 10+ sources, machine-classifies every event, cross-corroborates, and scores into one signal with entry, stop, and take. Delivered via REST API, WebSocket, or Webhook.
+All data in this brief is sourced from **n0brains.com Signals Pro** — the crypto intelligence platform that ingests from 10+ sources, machine-classifies every event, cross-corroborates, and scores into one signal. Delivered via REST API, WebSocket, or Webhook.
 
 ```bash
 # Signals
@@ -86,4 +79,4 @@ Start free at [n0brains.com](https://n0brains.com). Pro tier ($39.99/month) for 
 
 ## Methodology
 
-All data sourced from n0brains.com Signals Pro APIs: `/signals`, `/macro`, `/performance`, `/market-opens`. Signal performance covers a 30-day rolling window. Macro Pulse generated daily at 07:00 UTC. Data pulled at approximately 13:00 UTC on August 30, 2026.
+All data sourced from n0brains.com Signals Pro APIs: `/signals`, `/macro`. Macro Pulse generated daily at 07:00 UTC. Data pulled at approximately 13:00 UTC on August 30, 2026.

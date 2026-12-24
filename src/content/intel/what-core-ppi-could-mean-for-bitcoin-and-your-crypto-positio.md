@@ -28,6 +28,6 @@ However, it is crucial to remember that economic data points are just one piece 
 
 In times of potential volatility and shifting narratives, access to clear, data-driven insights becomes even more valuable. At n0brains, we publish intel signals designed to help you navigate market conditions. We understand that in this space, trust is built on transparency. That's why we maintain a public, auditable record of our performance.
 
-Every signal we issue is graded, and that record is available for anyone to review at n0brains.com/proof. We grade our own calls so that you don't have to take our word for it. This commitment to radical transparency means you can independently verify our historical ~46% win rate and assess the quality of our insights for yourself.
+Every signal we issue is graded, and that record is available for anyone to review at n0brains.com/proof. We grade our own calls so that you don't have to take our word for it. This commitment to radical transparency means you can independently verify our past results and assess the quality of our insights for yourself.
 
 As Thursday approaches, keep an eye on the Core PPI numbers and consider how they might influence broader economic sentiment. For those looking to refine their positioning with an objective, verifiable perspective, explore the data and insights available at n0brains.com.

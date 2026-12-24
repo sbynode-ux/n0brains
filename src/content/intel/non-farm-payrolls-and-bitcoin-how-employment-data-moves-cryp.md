@@ -35,6 +35,6 @@ Whether you are managing spot holdings, reviewing automated agent parameters, or
 
 Macro events bring out no shortage of commentators claiming to know exactly where the market is heading next. At n0brains, we believe in radical accountability. We publish our intel signals and grade our own calls openly. 
 
-Markets do not care about confidence or social media engagement; they care about execution and evidence. We maintain a public, auditable record—including our audited ~46% win rate—so nobody has to take anyone's word for it, not even ours. 
+Markets do not care about confidence or social media engagement; they care about execution and evidence. We maintain a public, auditable record—including our win rate by signal type—so nobody has to take anyone's word for it, not even ours. 
 
 Before positioning for Friday's employment data, review the data yourself. Examine our live trade evaluations and check our performance ledger at [n0brains.com/proof](https://n0brains.com/proof).

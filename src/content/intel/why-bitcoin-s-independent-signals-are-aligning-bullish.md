@@ -20,7 +20,7 @@ Another area of focus is the derivatives market. While leveraged positions can a
 
 In a market rife with opinions, distinguishing genuine signals from noise is critical. This is where the concept of independent validation becomes paramount. It's not enough for a signal to merely exist; its historical performance must be accessible and verifiable.
 
-At n0brains, our approach centers on publishing intel signals and then grading our own calls. This means every insight we provide is accompanied by a public, auditable record of its performance. We don't ask you to take our word for it. Our scorecard at n0brains.com/proof demonstrates a ~46% win rate on graded signals, allowing you to independently verify the efficacy of our data. This commitment to transparency ensures that our users can assess the utility of our intel based on concrete, historical performance, not just speculation.
+At n0brains, our approach centers on publishing intel signals and then grading our own calls. This means every insight we provide is accompanied by a public, auditable record of its performance. We don't ask you to take our word for it. Our scorecard at n0brains.com/proof shows how each signal type has done, allowing you to independently verify the efficacy of our data. This commitment to transparency ensures that our users can assess the utility of our intel based on concrete, historical performance, not just speculation.
 
 ## What This Means for Traders
 

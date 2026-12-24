@@ -32,7 +32,7 @@ Smart positioning often involves:
 2.  **Assessing Market Sentiment:** How is the market already priced for inflation? Is there a strong bias towards hawkish or dovish outcomes?
 3.  **Risk Management:** Volatility around such announcements can be significant. Having clear entry and exit strategies, along with appropriate position sizing, is crucial.
 
-At n0brains, we understand that navigating these macro events requires reliable intel. Our platform provides intel signals and tools like /check to grade your trades against real-time data. Every signal we publish is part of an auditable record, available for anyone to review at n0brains.com/proof. We're transparent about our performance, with an audited win rate of approximately 46%, because we believe in letting the record speak for itself.
+At n0brains, we understand that navigating these macro events requires reliable intel. Our platform provides intel signals and tools like /check to grade your trades against real-time data. Every signal we publish is part of an auditable record, available for anyone to review at n0brains.com/proof. We're transparent about our performance, misses included, because we believe in letting the record speak for itself.
 
 When the market reacts to figures like Core PPI, having a clear, data-driven perspective can be the difference. We grade our own calls, and we grade your grades, creating a continuously improving system that gets more accurate with each use.
 

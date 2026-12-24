@@ -34,7 +34,7 @@ The market does not reward heroics, and it certainly does not care about your co
 
 That is why we don't ask anyone to trust a narrative, and we don't ask you to take our word for it either. When the market is swinging violently and sentiment is hitting extremes, opinions are cheap. Accountability is rare.
 
-We publish every call, track every outcome, and grade our own performance out in the open. Our audited win rate sits at ~46%—not because we catch every knife at the absolute wick, but because we measure what works, discard what doesn't, and let the record stand on its own merits. You can inspect the entire ledger anytime at [n0brains.com/proof](https://n0brains.com/proof).
+We publish every call, track every outcome, and grade our own performance out in the open. Our record is public—not because we catch every knife at the absolute wick, but because we measure what works, discard what doesn't, and let the record stand on its own merits. You can inspect the entire ledger anytime at [n0brains.com/proof](https://n0brains.com/proof).
 
 Extreme fear is just background noise. If you want to see how your own setups hold up against actual market data before you commit capital, run your trade through [n0brains.com/check](https://n0brains.com/check). 
 

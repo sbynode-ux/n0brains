@@ -1,6 +1,6 @@
 ---
 title: "Session Flow Report — December 04, 2026"
-description: "BTC/ETH/SOL prices at Tokyo, London, and New York opens. All three trading above London session levels. Data from n0brains.com Signals Pro."
+description: "BTC/ETH/SOL prices at Tokyo, London, and New York opens. BTC and ETH are trading above their London session opens, SOL is below its London session open. Data from n0brains.com Signals Pro."
 pubDate: 2026-12-04
 question: "How are crypto markets moving across trading sessions today?"
 category: "session-flow"
@@ -10,7 +10,7 @@ dataSources:
 
 ## The Short Answer
 
-All three majors are trading **above their London session opens** — a bullish intraday signal suggesting buying pressure is sustaining through sessions.
+BTC and ETH are trading **above their London session opens**, SOL is **below its London session open**.
 
 ## Session-by-Session Prices
 

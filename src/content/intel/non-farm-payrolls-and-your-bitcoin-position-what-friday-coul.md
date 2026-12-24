@@ -25,7 +25,7 @@ For instance, an unexpected deviation from analyst expectations – whether sign
 
 At n0brains, we publish intel signals and provide tools like /check to grade your trades, but we are fundamentally a data publisher. We don't offer advice, nor do we predict specific price movements based on NFP. What we do offer is a transparent, auditable record of our own intel signals.
 
-When we issue a signal or present a level, its performance is publicly graded. For example, our system has maintained an audited ~46% win rate on published signals, as documented at n0brains.com/proof. This record isn't about guaranteeing outcomes; it's about radical transparency and accountability. We grade our own calls, and we grade the grades, continuously refining our system.
+When we issue a signal or present a level, its performance is publicly graded. For example, our system keeps a public record of its published signals at n0brains.com/proof. This record isn't about guaranteeing outcomes; it's about radical transparency and accountability. We grade our own calls, and we grade the grades, continuously refining our system.
 
 As Friday approaches, consider how the NFP report might influence broader market dynamics and, by extension, your Bitcoin and crypto positions. Don't take anyone's word for it — not even ours. Check the record.
 
