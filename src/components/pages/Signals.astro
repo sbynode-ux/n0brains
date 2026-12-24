@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { live } from "../../lib/live.js";
-import { summary, word, when } from "../../lib/proofview.js";
+import { summary, word, passText, when } from "../../lib/proofview.js";
 const f = await live();
 const s = summary(f.types.value);
 const day = when(f.types.at).split(",")[0];
@@ -50,7 +50,7 @@ const day = when(f.types.at).split(",")[0];
 </div>
 </section>
 <section class="sec"><div class="wrap two" style="--min:440px;--gap:64px"><div class="col" style="gap:20px"><h2 class="h2">How do I know they work?</h2>
-<p class="p">Read the test, not a promise. A type passes only with 30 or more signals, a better result than holding Bitcoin, and a profit of its own, at 95% confidence. On {day}, {word(s.pass)} types passed and {word(s.fail)} did not.</p>
+<p class="p">Read the test, not a promise. A type passes only when one side of it, long or short, has 30 or more signals, beats Bitcoin with 95% confidence and made money after cost. On {day}: {passText(s.pass)}, {word(s.fail)} do not.</p>
 <div class="row"><a href="/proof" class="b1">Read all {s.types} results</a></div>
 </div>
 <div class="col" style="gap:20px"><h2 class="h2">What should I be careful about?</h2>

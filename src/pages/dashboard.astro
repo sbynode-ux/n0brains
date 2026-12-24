@@ -263,6 +263,7 @@ import DashShell from "../components/DashShell.astro";
 
 <script>
   import { reasons } from "../lib/checkmap.js";
+  import { summary, passText } from "../lib/proofview.js";
   const API = "https://api.n0brains.com";
   const token = localStorage.getItem("auth_token");
   if (!token) window.location.href = "/login";
@@ -637,13 +638,13 @@ import DashShell from "../components/DashShell.astro";
 
   async function renderProof() {
     const d = await apiGet("/proof");
-    const proven = (d.types || []).filter((t) => t.n >= 30).sort((a, b) => (b.win_rate || 0) - (a.win_rate || 0));
-    const top = proven[0];
-    return top ? `
-      <div class="big">${Math.round(top.win_rate * 100)}%</div>
-      <div class="dim" style="font-size:0.78rem;margin-top:4px">${esc(top.signal_type)} · n=${top.n} · ${esc(top.horizon || d.horizon)}</div>
-      <div class="dg-foot"><a href="/proof">every call, on the record →</a></div>`
-      : `<div class="dg-loading">no measured type in window</div><div class="dg-foot"><a href="/proof">/proof →</a></div>`;
+    const types = d.types || [];
+    if (!types.length) return `<div class="dg-loading">no measured type in window</div><div class="dg-foot"><a href="/proof">/proof →</a></div>`;
+    const s = summary(types);
+    return `
+      <div class="big">${s.pass} / ${s.types}</div>
+      <div class="dim" style="font-size:0.78rem;margin-top:4px">${passText(s.pass)} · 30 days</div>
+      <div class="dg-foot"><a href="/proof">every call, on the record →</a></div>`;
   }
 
   async function renderCalendar() {

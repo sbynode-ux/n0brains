@@ -10,13 +10,13 @@ n0brains ingests from 30+ real-time sources, classifies every market event via L
 
 ## What makes it different — a published, auditable win-rate
 
-Most crypto signal services ask you to trust a backtest. n0brains publishes its real, live track record at https://n0brains.com/proof. Every signal type is measured against actual post-signal price action — forward returns over a rolling window, not a backtest. A type is marked **passing** only when, over the last 30 days, it beat holding Bitcoin AND made money on its own, with a 95% confidence interval above zero. A pass describes those 30 days; it is not a promise about the next ones, and types move in and out. Slower types are tested at a 7–30 day horizon and labeled so. Passing types carry `conviction: strong` in the API; the API field for this test is named `proven`. Beating the market alone isn't enough (a type that only looks good by being short in a downtrend, while still losing money, does not qualify). n0brains publishes its FAILURES next to its winners, with the reason each failed, and demotes its own weak signals in public. /proof also shows an edge-accumulation curve compounding the measured returns of every signal of a passing type. This is the core of the brand: numbers rule, intel is everyone's right.
+Most crypto signal services ask you to trust a backtest. n0brains publishes its real, live track record at https://n0brains.com/proof. Every signal type is measured against actual post-signal price action — forward returns over a rolling window, not a backtest. A type is marked **passing** only when one side of it, long or short, over the last 30 days had 30 or more signals, beat Bitcoin with 95% confidence AND made money after an assumed 0.13% trading cost. A pass describes those 30 days; it is not a promise about the next ones, and types move in and out. Slower types are tested at a 7–30 day horizon, pass for one side only, and are labeled so. Some days no type passes; the page then says so. Passing types carry `conviction: strong` in the API; the API field for this test is named `proven`. Beating the market alone isn't enough (a type that only looks good by being short in a downtrend, while still losing money, does not qualify). n0brains publishes its FAILURES next to its winners, with the reason each failed, and demotes its own weak signals in public. /proof also shows an edge-accumulation curve compounding the measured returns of every signal of a passing type. This is the core of the brand: numbers rule, intel is everyone's right.
 
 ---
 
 ## Live charts (free & interactive) — https://n0brains.com/charts
 
-- **Win-rate scoreboard** (/charts/win-rate) — the audited per-type win-rate, excess return vs Bitcoin, sample size, and confidence interval, visualized; the demoted/failed types shown alongside with the reason.
+- **Win-rate scoreboard** (/charts/win-rate) — the measured per-type win-rate, excess return vs Bitcoin, sample size, and confidence interval, visualized; the demoted/failed types shown alongside with the reason.
 - **Market-state gauge** (/charts/market-state) — a live bull/bear/neutral directional consensus per coin, built from the signal types that pass the 30-day test and regime-vetoed. BTC + ETH free; Pro unlocks the drivers, invalidation level, and liquidation-map target.
 - **Liquidation heatmap** (/charts/liqmap) — REAL on-chain DEX positions (Hyperliquid + GMX) binned into liquidation clusters over time, plus a modeled CEX estimate from open-interest history, with price candles overlaid. BTC, ETH and SOL are free; Pro opens every coin and up to 180 days.
 - **Support/resistance** (/charts/levels) — order-book + pivot levels overlaid on live price; BTC/ETH free.
@@ -94,7 +94,7 @@ Sign up: https://n0brains.com/signup
 | GET | /indicators/{coin} | Pro | Technical indicators — RSI, MACD, SMA/EMA, Stochastic, Fibonacci, trend/momentum |
 | GET | /liquidation-map/{coin} | API Key (BTC, ETH, SOL), Pro (all) | CEX estimated liquidation-cluster zones (modeled from OI + leverage) |
 | GET | /liqmap/{coin} | API Key (BTC, ETH, SOL), Pro (all) | DEX real on-chain liquidation map — actual positions (Hyperliquid + GMX), exact liq prices |
-| GET | /liquidation-heatmap/{coin} | API Key (BTC, ETH, SOL), Pro (all) | CEX liquidation heatmap — price×time grid (default 166 days) |
+| GET | /liquidation-heatmap/{coin} | API Key (BTC, ETH, SOL), Pro (all) | CEX liquidation heatmap — price×time grid, dollars are a modeled estimate (default 166 days) |
 | GET | /liq-heatmap/{coin} | API Key (BTC, ETH, SOL), Pro (all) | DEX real-position liquidation heatmap — price×time grid (BTC/ETH) |
 | GET | /correlation | Pro | Cross-asset return-correlation matrix (7d) |
 | GET | /correlation/{coin} | Pro | One coin's correlation + beta to BTC/ETH + peers |
@@ -295,7 +295,7 @@ GET /macro → check regime + btc.bias + eth.conviction before any BTC/ETH posit
 ## Links
 
 - Homepage: https://n0brains.com
-- Proof (live audited win-rate): https://n0brains.com/proof
+- Proof (live measured record, failures included): https://n0brains.com/proof
 - Live charts: https://n0brains.com/charts
 - API docs: https://n0brains.com/docs/
 - MCP server: https://api.n0brains.com/mcp/
