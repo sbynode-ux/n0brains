@@ -57,7 +57,7 @@ export const CHANGES = [
   { what: "Signals", free: "15 minutes late, limited detail", pro: "The moment they are made, with every source named" },
   { what: "Trade checks", free: "3 a day", pro: "Unlimited" },
   { what: "Requests", free: "60 a minute", pro: "600 a minute" },
-  { what: "Liquidation maps", free: "From 29 December 2026: BTC, ETH and SOL, last 7 days", pro: "Every coin, up to 180 days back" },
+  { what: "Liquidation maps", free: "No, from 29 December 2026", pro: "Every coin, up to 180 days back" },
   { what: "Support and resistance", free: "From 29 December 2026: BTC and ETH", pro: "Every coin" },
   { what: "Push to your own system", free: "No", pro: "WebSocket and webhooks" },
   { what: "Trade journal", free: "No", pro: "Yes, measured with real prices" },

@@ -40,7 +40,7 @@ Assistants whose makers document custom MCP connectors:
 ${APPS.map((a) => `- ${a.name}: ${a.how}. ${a.needs}.`).join("\n")}
 - From a config file: ${CONFIG.join(", ")}
 ${DIFFERENT.map((d) => `- ${d.name}: \`${d.what}\``).join("\n")}
-- Liquidation map as JSON (BTC, ETH and SOL free with a key): https://n0brains.com/liquidation-map-api/
+- Liquidation map as JSON (Pro, or paid per call): https://n0brains.com/liquidation-map-api/
 
 ## Tools
 

@@ -49,7 +49,7 @@ Most signal services ask you to trust a backtest. n0brains publishes its real, l
 At https://n0brains.com/charts — live data, most of it free:
 - **Win-rate scoreboard** (/charts/win-rate) — the measured per-type win-rate vs Bitcoin, visualized, with the demoted/failed types shown too.
 - **Market-state gauge** (/charts/market-state) — live bull/bear/neutral directional consensus per coin (BTC + ETH free).
-- **Liquidation heatmap** (/charts/liqmap) — REAL on-chain DEX positions (Hyperliquid + GMX) showing where leveraged traders get liquidated. BTC, ETH and SOL are free; Pro opens every coin and up to 180 days.
+- **Liquidation heatmap** (/charts/liqmap) — REAL on-chain DEX positions (Hyperliquid + GMX) showing where leveraged traders get liquidated. Part of Pro: every coin and up to 180 days.
 - **Support/resistance levels** (/charts/levels) — order-book + pivot levels overlaid on price.
 
 ## Delivery for agents

@@ -10,8 +10,8 @@ export const COINGLASS = {
   ],
 };
 export const FAQ = (call) => [
-  ["Is there a free liquidation heatmap API?", "Yes. A free n0brains key reads the liquidation map and the 7 day heatmap of BTC, ETH and SOL as JSON. No card is needed."],
-  ["How many calls can I make?", "60 a minute with a free key, 600 with Pro."],
+  ["Can I try it before I pay for a month?", `Yes. One map costs ${call} in USDC and needs no account. You see the full answer of the coin you ask for.`],
+  ["How many calls can I make?", "600 a minute with Pro."],
   ["Can my AI agent read it?", `Yes. Over MCP with the tool get_liquidation_map (Pro), or for ${call} a call in USDC without an account.`],
-  ["Does it cover stocks?", "The S&P 500 map is free. Maps of other stocks and indices are part of Pro."],
+  ["Does it cover stocks?", "Yes. Stocks, indices, metals and oil that trade on Hyperliquid are part of Pro too."],
 ];

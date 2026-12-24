@@ -74,7 +74,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <strong>Want this data in your agent or bot?</strong> The liquidation map +
         heatmap are on the <a href="/signup">n0brains API</a> — both the CEX estimate
         and the <strong>real on-chain DEX</strong> map, programmatic via
-        REST &amp; the MCP server. From 29 December 2026 the free view covers the S&amp;P 500 for the last 7 days; <a href="/pro">Pro</a> opens every symbol.
+        REST &amp; the MCP server. From 29 December 2026 they are part of <a href="/pro">Pro</a>, every symbol.
       </p>
       <p class="lm-endpoints">
         <code>/liqmap/{'{coin}'}</code> · <code>/liquidation-map/{'{coin}'}</code> ·
@@ -254,6 +254,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const t = localStorage.getItem("auth_token");
       return t ? { Authorization: "Bearer " + t } : {};
     }
+    const EXAMPLE = `<figure style="margin:16px 0 0"><img src="/images/example-stock-liqmap-2026-12-24.webp" width="1052" height="656" loading="lazy" alt="Example of the map: S&amp;P 500 on 24 December 2026" style="width:100%;height:auto;border-radius:6px"><figcaption>Example: S&amp;P 500 on 24 December 2026. Not today's levels.</figcaption></figure>`;
     const PRO_LINK = (what) => `<a style="display:inline-block;margin:8px 0;padding:8px 16px;border-radius:4px;background:#ffd24a;color:#03050a;font-weight:700;text-decoration:none" href="/pro?utm_source=charts&utm_medium=chart&utm_campaign=stock-liqmap">${what} with Pro →</a>`;
 
     function buildCoinTabs() {
@@ -332,7 +333,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         ctx.fillText(d.pro_only ? coin + " map: part of Pro" :
                      venue === "dex" ? "Real on-chain heatmap is building — fills over days."
                                      : "Modeled estimate builds as price history accrues.", 24, 100);
-        $("lm-meta").innerHTML = d.pro_only ? PRO_LINK("See " + coin) : "";
+        // a dated picture of what Pro shows, never today's levels
+        $("lm-meta").innerHTML = d.pro_only ? PRO_LINK("See " + coin) + EXAMPLE : "";
         $("lm-disclaimer").textContent = d.disclaimer || "";
         return;
       }
