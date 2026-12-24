@@ -799,7 +799,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         tip.innerHTML =
           (whenStr ? `<div><span class="lm-tip-k">${whenStr}</span></div>` : "") +
           `<div><span class="lm-tip-k">price</span> <b>${fmtPx(price)}</b></div>` +
-          (usd > 0 ? `<div><span class="lm-tip-k">liquidation</span> <b>${fmtUsd(usd)}</b></div>`
+          (usd > 0 ? `<div><span class="lm-tip-k">${venue === "est" ? "estimated liquidation" : "liquidation"}</span> <b>${fmtUsd(usd)}</b></div>`
                    : `<div><span class="lm-tip-k">liquidation</span> <b>—</b></div>`);
         tip.style.display = "block";
         const wrect = wrap.getBoundingClientRect();
