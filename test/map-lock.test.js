@@ -68,3 +68,10 @@ test("no page offers a free liquidation map", () => {
     for (const l of lines) assert.doesNotMatch(l, /(BTC, ETH(,| and) SOL|S&(amp;)?P 500)[^.<|]{0,40}\bfree|free (view|key)[^.<|]{0,40}(BTC|S&)|map<\/a><\/th><td>Free/i, f + ": " + l.trim().slice(0, 140));
   }
 });
+
+test("the chart list does not tag a liquidation map as free", () => {
+  const s = readFileSync(new URL("../src/components/pages/ChartsIndex.astro", import.meta.url), "utf8");
+  const cards = s.match(/\{[^{}]*?tier: "[^"]*"[^{}]*?\}/g).filter((c) => /liqmap/.test(c));
+  assert.equal(cards.length, 2);
+  for (const c of cards) assert.match(c, /tier: "pro"/);
+});
