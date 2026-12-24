@@ -53,3 +53,8 @@ test("modeled dollars on the maps are called an estimate", () => {
   assert.match(readFileSync("src/pages/charts/liqmap.astro", "utf8"), /venue === "cex" \? "est\. "/);
   assert.match(readFileSync("src/pages/charts/stock-liqmap.astro", "utf8"), /venue === "est" \? "estimated liquidation"/);
 });
+
+test("a strategy card leaves it to its live status whether its cell passes", () => {
+  const s = readFileSync("src/pages/docs/strategies.astro", "utf8");
+  assert.doesNotMatch(s, /this cell passes|the gate proves|passes at the|the passing horizon is/i);
+});

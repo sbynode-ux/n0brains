@@ -128,7 +128,7 @@ Sign up: https://n0brains.com/signup
 | GET | /discovery | Pro | Signal combinations measured against realized returns |
 | GET | /performance | None | Public win rate / PnL stats |
 | GET | /proof | None | Forward-return scoreboard — per-type win rate, excess vs BTC, CI, 30-day test result |
-| GET | /proof/equity | None | Illustrative equity curve over the types that pass the 30-day test |
+| GET | /proof/equity | None | Illustrative equity curve over the whole history, before cost; its types come from a wider list than the ones that pass now |
 | GET | /public/feed | None | Public delayed signal feed (free-tier 15-min-lagged stream) |
 | GET | /status/uptime | None | Service uptime / status snapshot |
 | GET | /charts/proof | None | Win-rate scoreboard data (powers /charts/win-rate) |
