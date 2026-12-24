@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { live } from "../../lib/live.js";
 import Clients from "../Clients.astro";
-import { APPS, CONFIG } from "../../data/clients.js";
+import { APPS, CONFIG, DIFFERENT } from "../../data/clients.js";
 import { TOOL_GROUPS, FREE_TOOLS, PRO_TOOLS } from "../../data/tools.js";
 const f = await live();
 const tools = f.tools.value.length;
@@ -66,12 +66,12 @@ Authorization: Bearer ACCESS_TOKEN</pre><p class="p">To use a person’s own pla
 </div>
 </section>
 <section id="assistants" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">Which AI assistants can use n0brains?</h2>
-<p class="p">{APPS.map((a) => a.name).join(", ")}. Paste <code>https://api.n0brains.com/mcp/</code> as a custom connector and sign in with a free account. Steps checked on 22 Dec 2026; the menus can move.</p>
+<p class="p">{APPS.map((a) => a.name).join(", ")}. Paste <code>https://api.n0brains.com/mcp/</code> as a custom connector and sign in with a free account. Not in the list? Any product that takes a remote MCP address works. Steps checked on 24 Dec 2026; the menus can move.</p>
 </div>
 <Clients /></div></section>
 <section id="connect" class="sec"><div class="wrap two" style="--min:440px;--gap:56px">
 <div class="col" style="gap:20px"><h2 class="h2">How do I connect it from a file?</h2>
-<p class="p">Works in {CONFIG.join(", ")} and other MCP clients. Gemini CLI writes httpUrl in place of url. Copilot also needs "type": "http".</p>
+<p class="p">Works in {CONFIG.join(", ")} and other MCP clients. A few write it differently, see below.</p>
 <pre class="code">&#123;
   "mcpServers": &#123;
     "n0brains": &#123;
@@ -79,7 +79,7 @@ Authorization: Bearer ACCESS_TOKEN</pre><p class="p">To use a person’s own pla
       "headers": &#123; "X-API-Key": "YOUR_KEY" &#125;
     &#125;
   &#125;
-&#125;</pre><div><a href="/signup" class="b1">Get a free key</a></div>
+&#125;</pre><ul class="list">{DIFFERENT.map((d) => <li>{d.name}: <code>{d.what}</code></li>)}</ul><div><a href="/signup" class="b1">Get a free key</a></div>
 </div>
 <div class="col" style="gap:20px"><h2 class="h2">What comes back?</h2>
 <p class="p">Each risk has a severity, the measurement and what would change it. This is a real SOL check, shortened.</p>

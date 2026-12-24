@@ -44,8 +44,10 @@ test("the limit is told with its day, and nowhere is the whole map called free",
   for (const p of ["src/components/pages/ChartsIndex.astro", "public/llms.txt", "public/llms-full.txt"])
     assert.doesNotMatch(file(p), /Coinglass \$299|here it's free|charging hundreds a month/, p);
   const docs = file("src/components/pages/DocsIndex.astro");
-  for (const a of ["/liquidation-map/", "/liqmap/", "/liquidation-heatmap/", "/liq-heatmap/", "/levels/", "/cheatsheet/"])
+  for (const a of ["/levels/", "/cheatsheet/"])
     assert.ok(docs.split("\n").some((l) => l.includes("<code>" + a) && l.includes("Pro (all)")), a);
+  for (const a of ["/liquidation-map/", "/liqmap/", "/liquidation-heatmap/", "/liq-heatmap/"])
+    assert.ok(docs.split("\n").some((l) => l.includes("<code>" + a) && l.includes("<td>Pro</td>")), a);
 });
 
 test("the charts index does not call the liquidation map free without limits", () => {
@@ -53,6 +55,23 @@ test("the charts index does not call the liquidation map free without limits", (
   for (const f of files) {
     const s = readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
     assert.doesNotMatch(s, /\$299|299 (?:долл|dolar)/, f);
-    assert.match(s, /BTC, ETH and SOL free, every coin with Pro\./, f);
+    assert.match(s, /Part of Pro\./, f);
   }
+});
+
+// Owner, 2026-12-24: the most watched coins are not given away. No page may offer a liquidation map for free.
+test("no page offers a free liquidation map", () => {
+  const files = ["src/pages/charts/liqmap.astro", "src/pages/charts/stock-liqmap.astro", "src/pages/liquidation-map-api.astro", "src/pages/agents.md.js", "src/data/pro.js",
+    "src/data/mapapi.js", "src/components/pages/ChartsIndex.astro", "src/components/pages/DocsIndex.astro", "src/components/pages/HomeEn.astro", "public/llms.txt", "public/llms-full.txt"];
+  for (const f of files) {
+    const lines = readFileSync(new URL("../" + f, import.meta.url), "utf8").split(/\r?\n/).filter((l) => /liquidation|heatmap|\bmap\b/i.test(l));
+    for (const l of lines) assert.doesNotMatch(l, /(BTC, ETH(,| and) SOL|S&(amp;)?P 500)[^.<|]{0,40}\bfree|free (view|key)[^.<|]{0,40}(BTC|S&)|map<\/a><\/th><td>Free/i, f + ": " + l.trim().slice(0, 140));
+  }
+});
+
+test("the chart list does not tag a liquidation map as free", () => {
+  const s = readFileSync(new URL("../src/components/pages/ChartsIndex.astro", import.meta.url), "utf8");
+  const cards = s.match(/\{[^{}]*?tier: "[^"]*"[^{}]*?\}/g).filter((c) => /liqmap/.test(c));
+  assert.equal(cards.length, 2);
+  for (const c of cards) assert.match(c, /tier: "pro"/);
 });

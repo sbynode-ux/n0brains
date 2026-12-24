@@ -1,7 +1,7 @@
 // The agent guide as plain Markdown: the same facts as /agents in a fraction of the reading. Built from the same data.
 import { live } from "../lib/live.js";
 import { TOOL_GROUPS } from "../data/tools.js";
-import { APPS, CONFIG } from "../data/clients.js";
+import { APPS, CONFIG, DIFFERENT } from "../data/clients.js";
 import { rows, summary, when, signedPct } from "../lib/proofview.js";
 
 export async function GET() {
@@ -39,6 +39,8 @@ Assistants whose makers document custom MCP connectors:
 
 ${APPS.map((a) => `- ${a.name}: ${a.how}. ${a.needs}.`).join("\n")}
 - From a config file: ${CONFIG.join(", ")}
+${DIFFERENT.map((d) => `- ${d.name}: \`${d.what}\``).join("\n")}
+- Liquidation map as JSON (Pro, or paid per call): https://n0brains.com/liquidation-map-api/
 
 ## Tools
 
