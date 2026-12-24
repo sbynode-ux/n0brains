@@ -24,7 +24,7 @@ Every platform in the digital asset space claims to have the definitive read on 
 
 We take a different approach. n0brains is a data publisher, not an adviser. We publish intel signals, chart levels, and trade grading tools, but we hold ourselves to a strict standard of radical transparency. Everyone's a genius in a bull market, but the record doesn't care about your vibes. 
 
-That is why we grade the calls we make so nobody has to take anyone's word for it—not even ours. Our public scorecard at n0brains.com/proof tracks our performance with an audited ~46% win rate, showcasing both our hits and our misses. We grade your trades, then we grade our grades, creating a continuously improving system that values honesty over marketing theater.
+That is why we grade the calls we make so nobody has to take anyone's word for it—not even ours. Our public scorecard at n0brains.com/proof tracks our performance by signal type, showcasing both our hits and our misses. We grade your trades, then we grade our grades, creating a continuously improving system that values honesty over marketing theater.
 
 ## What to Watch Next
 

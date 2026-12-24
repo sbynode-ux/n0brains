@@ -4,7 +4,7 @@ Authentication guide for the n0brains API and MCP server. You are likely an agen
 step below is machine-followable without a browser.
 
 n0brains is agent-native market intelligence: crypto + tokenized-equity signals, pre-trade
-vetting, positioning, liquidation maps, and a public audited win-rate
+vetting, positioning, liquidation maps, and a public measured win-rate
 ([proof](https://n0brains.com/proof)). This page is the machine-readable summary of how to
 authenticate. Full docs: [n0brains.com/docs](https://n0brains.com/docs/).
 

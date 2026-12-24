@@ -27,7 +27,7 @@ Here’s a simplified breakdown of potential scenarios:
 
 The market's reaction to the Advance GDP report is rarely straightforward. It's not just about the number itself, but how that number aligns with expectations and what it implies for future monetary policy. Traders often look at the "surprise" element – whether the actual figure beats or misses analyst consensus estimates.
 
-For those actively trading, having a clear understanding of potential price levels and an auditable record of market signals can be invaluable. Everyone's a genius in a bull market, but the record doesn't care about your vibes. We grade the calls we make so nobody has to take anyone's word for it — not even ours. Our public scorecard, available at n0brains.com/proof, details our historical ~46% win rate, allowing you to assess our performance directly.
+For those actively trading, having a clear understanding of potential price levels and an auditable record of market signals can be invaluable. Everyone's a genius in a bull market, but the record doesn't care about your vibes. We grade the calls we make so nobody has to take anyone's word for it — not even ours. Our public scorecard, available at n0brains.com/proof, lists how each signal type has done, allowing you to assess our performance directly.
 
 As always, diligent risk management is paramount. Macroeconomic events like the Advance GDP report can introduce significant volatility, creating both opportunities and challenges. Understanding the context and having data to inform your decisions is crucial.
 

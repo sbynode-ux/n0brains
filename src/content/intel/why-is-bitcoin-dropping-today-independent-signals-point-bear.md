@@ -24,6 +24,6 @@ Beyond crypto-specific data, the broader macroeconomic environment is always a f
 
 ## The Importance of Verifiable Data
 
-In a market often driven by emotion, anchoring your decisions to verifiable data is paramount. At n0brains, we publish intel signals derived from objective data points, and critically, we maintain a public, audited record of our calls. Our '/proof' page at n0brains.com/proof shows our ~46% win rate, reflecting a commitment to radical transparency. We grade our own calls, so you never have to take our word for it.
+In a market often driven by emotion, anchoring your decisions to verifiable data is paramount. At n0brains, we publish intel signals derived from objective data points, and critically, we maintain a public, audited record of our calls. Our '/proof' page at n0brains.com/proof shows our results by signal type, reflecting a commitment to radical transparency. We grade our own calls, so you never have to take our word for it.
 
 Understanding the underlying data behind market movements, rather than reacting to headlines, empowers you to make more informed decisions. For a deeper dive into current market signals and to check our auditable record, visit n0brains.com.

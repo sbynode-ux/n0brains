@@ -4,19 +4,20 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="win-rate scoreboard"
-  description="n0brains live win-rate scoreboard — every signal type's forward-return record vs BTC, win rate, and 95% confidence interval. Audited on real prices, refreshed live. The exact gate we flag signals on."
+  description="n0brains live win-rate scoreboard: every signal type's record against Bitcoin, its win rate and its 95% confidence interval. Measured on real prices, failures included."
   ogImage="/og-proof.png"
 >
   <section class="wr-page">
     <div class="wr-head">
       <a href="/charts" class="back">← charts</a>
-      <p class="kicker"><span class="live-dot"></span><span id="wr-status-text">audited live · refreshed every 60s</span></p>
+      <p class="kicker"><span class="live-dot"></span><span id="wr-status-text">measured live · refreshed every 60s</span></p>
       <h1>WIN-RATE<br /><span class="accent">SCOREBOARD</span></h1>
       <p class="lede">
-        Every directional signal type, scored against real post-signal price —
-        Hyperliquid prices, 24h horizon, rolling 30 days. <strong>Passing</strong>
-        means 30+ signals, beats BTC, profitable on its own, 95% CI above zero.
-        The exact gate behind <code>conviction: strong</code>.
+        Every directional signal type, scored against real prices after the signal,
+        over a rolling 30 days. A type <strong>passes</strong> when one side of it, long or short,
+        has 30 or more signals, beats Bitcoin with 95% confidence and made money after an assumed 0.13% cost.
+        Slower types are tested at 7 to 30 days and shown for the side that passes.
+        A pass describes those 30 days. It is not a promise about the next ones.
         <a href="/proof">Full methodology →</a>
       </p>
     </div>
@@ -24,9 +25,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <!-- Headline stat band -->
     <div class="stat-band" id="stat-band">
       <div class="stat"><span class="stat-num" id="stat-proven">—</span><span class="stat-lbl">types passing</span></div>
+      <div class="stat"><span class="stat-num" id="stat-failed">—</span><span class="stat-lbl">types not passing</span></div>
       <div class="stat"><span class="stat-num" id="stat-tracked">—</span><span class="stat-lbl">types tracked</span></div>
-      <div class="stat"><span class="stat-num pos" id="stat-bestwin">—</span><span class="stat-lbl">best win rate</span></div>
-      <div class="stat"><span class="stat-num pos" id="stat-bestedge">—</span><span class="stat-lbl">best edge vs BTC</span></div>
       <div class="stat"><span class="stat-num" id="stat-n">—</span><span class="stat-lbl">signals measured</span></div>
     </div>
 
@@ -38,6 +38,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <div class="section-label demoted-label"><span class="sl-tick demoted"></span>DEMOTED — we publish what fails, too</div>
     <div id="wr-demoted" class="demoted-list"></div>
 
+    <p class="meta" id="wr-note"></p>
     <p class="meta" id="wr-meta"></p>
 
     <div class="cta-strip">
@@ -50,110 +51,73 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   </section>
 </BaseLayout>
 
-<script is:inline>
-(function () {
-  "use strict";
-  const ENDPOINT = "https://api.n0brains.com/charts/proof";
+<script>
+  import { rows, summary, whyNot, signedPct, esc } from "../../lib/proofview.js";
+  import { isTypes } from "../../lib/recordshape.js";
   const PALETTE = ["#00ff41", "#34d399", "#22d3ee", "#a3e635", "#fbbf24"];
+  const $ = (id: string) => document.getElementById(id)!;
+  const pctWin = (v: number | null) => (v == null ? "—" : Math.round(v * 100) + "%");
+  const tone = (v: number | null) => ((v ?? 0) >= 0 ? "pos" : "neg");
 
-  const $ = (id) => document.getElementById(id);
-  const pctWin = (v) => (v === null || v === undefined) ? "—" : Math.round(Number(v) * 100) + "%";
-  const pctRaw = (v) => (v === null || v === undefined) ? "—" : (Number(v) >= 0 ? "+" : "") + Number(v).toFixed(2) + "%";
-
-  function statBand(types) {
-    const proven = types.filter((t) => t.tradeable);
-    $("stat-proven").textContent = proven.length;
-    $("stat-tracked").textContent = types.length;
-    const totalN = types.reduce((s, t) => s + (t.n || 0), 0);
-    $("stat-n").textContent = totalN.toLocaleString();
-    if (proven.length) {
-      const bw = proven.reduce((a, b) => (b.win_rate > a.win_rate ? b : a));
-      const be = proven.reduce((a, b) => (b.excess_pct > a.excess_pct ? b : a));
-      $("stat-bestwin").textContent = pctWin(bw.win_rate);
-      $("stat-bestedge").textContent = pctRaw(be.excess_pct);
-    } else {
-      $("stat-bestwin").textContent = "—"; $("stat-bestedge").textContent = "—";
-    }
-  }
-
-  function provenCards(types) {
-    const proven = types.filter((t) => t.tradeable).sort((a, b) => b.excess_pct - a.excess_pct);
-    const el = $("wr-proven");
-    if (!proven.length) { el.innerHTML = "<div class='wr-empty'>no type passes right now</div>"; return; }
-    const maxEdge = Math.max(...proven.map((t) => t.excess_pct), 1);
-    el.innerHTML = proven.map((t, i) => {
-      const c = PALETTE[i % PALETTE.length];
-      const arcPct = Math.round((t.win_rate || 0) * 100);
-      // conic ring for win rate
-      const ring = `background:conic-gradient(${c} ${arcPct * 3.6}deg, #1a1a1a 0);`;
-      const edgeW = Math.max(4, (t.excess_pct / maxEdge) * 100);
-      return `
-        <article class="pcard" style="--c:${c}">
-          <header class="pcard-top">
-            <span class="pcard-name">${t.signal_type}</span>
-            <span class="pcard-badge">PASSING</span>
-          </header>
-          <div class="pcard-mid">
-            <div class="ring" style="${ring}">
-              <div class="ring-inner"><span class="ring-num">${arcPct}<span class="ring-pct">%</span></span><span class="ring-lbl">win</span></div>
-            </div>
-            <div class="pcard-stats">
-              <div class="ps"><span class="ps-k">excess vs BTC</span><span class="ps-v" style="color:${c}">${pctRaw(t.excess_pct)}</span></div>
-              <div class="ps"><span class="ps-k">avg return</span><span class="ps-v ${t.avg_net_pct >= 0 ? "pos" : "neg"}">${pctRaw(t.avg_net_pct)}</span></div>
-              <div class="ps"><span class="ps-k">signals</span><span class="ps-v">${t.n}</span></div>
-              <div class="ps"><span class="ps-k">CI low</span><span class="ps-v ${t.ci_low_pct > 0 ? "pos" : "neg"}">${pctRaw(t.ci_low_pct)}</span></div>
-            </div>
+  function card(r: any, i: number) {
+    const c = PALETTE[i % PALETTE.length];
+    const arc = Math.round((r.win || 0) * 100);
+    return `
+      <article class="pcard" style="--c:${c}">
+        <header class="pcard-top"><span class="pcard-name">${esc(r.name)}</span><span class="pcard-badge">PASSING</span></header>
+        <div class="pcard-mid">
+          <div class="ring" style="background:conic-gradient(${c} ${arc * 3.6}deg, #1a1a1a 0);">
+            <div class="ring-inner"><span class="ring-num">${arc}<span class="ring-pct">%</span></span><span class="ring-lbl">win</span></div>
           </div>
-          <div class="pcard-bar"><div class="pcard-bar-fill" style="width:${edgeW}%;background:${c}"></div></div>
-        </article>`;
-    }).join("");
+          <div class="pcard-stats">
+            <div class="ps"><span class="ps-k">vs BTC</span><span class="ps-v" style="color:${c}">${signedPct(r.excess)}</span></div>
+            <div class="ps"><span class="ps-k">average after cost</span><span class="ps-v ${tone(r.avg)}">${signedPct(r.avg)}</span></div>
+            <div class="ps"><span class="ps-k">signals</span><span class="ps-v">${r.n.toLocaleString("en-US")}</span></div>
+            <div class="ps"><span class="ps-k">vs BTC, 95% low</span><span class="ps-v ${tone(r.low)}">${signedPct(r.low)}</span></div>
+          </div>
+        </div>
+        <p class="pcard-foot">${esc(r.status)}</p>
+      </article>`;
   }
 
-  function demotedList(types) {
-    const demoted = types.filter((t) => !t.tradeable).sort((a, b) => b.excess_pct - a.excess_pct);
-    const el = $("wr-demoted");
-    el.innerHTML = demoted.map((t) => `
+  function render(types: any[], note?: string) {
+    const all = rows(types), s = summary(types);
+    const pass = all.filter((r) => r.pass), fail = all.filter((r) => !r.pass);
+    $("wr-status-text").textContent = `${s.pass} of ${s.types} types passing · rolling 30 days · live`;
+    $("stat-proven").textContent = String(s.pass);
+    $("stat-failed").textContent = String(s.fail);
+    $("stat-tracked").textContent = String(s.types);
+    $("stat-n").textContent = s.signals.toLocaleString("en-US");
+    $("wr-proven").innerHTML = pass.length ? pass.map(card).join("")
+      : "<div class='wr-empty'>No type passes our test right now. Every type and its figures are listed below.</div>";
+    $("wr-demoted").innerHTML = fail.map((r) => `
       <div class="drow">
-        <span class="drow-name">${t.signal_type}</span>
-        <span class="drow-stat">${pctWin(t.win_rate)} <i>win</i></span>
-        <span class="drow-stat ${t.excess_pct >= 0 ? "pos" : "neg"}">${pctRaw(t.excess_pct)} <i>vs BTC</i></span>
-        <span class="drow-stat drow-n">${t.n} <i>n</i></span>
-        <span class="drow-why">${demoteReason(t)}</span>
+        <span class="drow-name">${esc(r.name)}</span>
+        <span class="drow-stat">${pctWin(r.win)} <i>win</i></span>
+        <span class="drow-stat ${tone(r.excess)}">${signedPct(r.excess)} <i>vs BTC</i></span>
+        <span class="drow-stat drow-n">${r.n.toLocaleString("en-US")} <i>n</i></span>
+        <span class="drow-why">${whyNot(r)}</span>
       </div>`).join("");
-  }
-  function demoteReason(t) {
-    if ((t.n || 0) < 30) return "too few signals";
-    if (t.ci_low_pct <= 0) return "edge not significant";
-    if (t.avg_net_pct < 0) return "loses money on its own";
-    if (t.excess_pct < 0) return "underperforms BTC";
-    return "below the gate";
+    $("wr-note").textContent = note || "";
+    if (s.at) $("wr-meta").textContent = "Measured on real Hyperliquid prices · last updated " + new Date(s.at * 1000).toISOString();
   }
 
-  function render(data) {
-    if (!data || data.error || !data.types) {
-      $("wr-status-text").textContent = "scoreboard unavailable";
-      $("wr-proven").innerHTML = "<div class='wr-empty'>" + (data?.error || "fetch failed") + "</div>";
-      return;
-    }
-    const proven = data.types.filter((t) => t.tradeable).length;
-    $("wr-status-text").textContent =
-      proven + " of " + data.types.length + " passing · " + data.window_days + "d · " + data.horizon + " horizon · live";
-    statBand(data.types);
-    provenCards(data.types);
-    demotedList(data.types);
-    const latest = Math.max(...data.types.map((t) => t.updated_at || 0));
-    if (latest) $("wr-meta").textContent = "Measured on real Hyperliquid prices · last updated " + new Date(latest * 1000).toISOString();
-  }
-
+  let shown = false;
   async function load() {
-    try { const r = await fetch(ENDPOINT, { cache: "no-store" }); render(await r.json()); }
-    catch (e) { render({ error: String(e) }); }
+    try {
+      const d = await (await fetch("https://api.n0brains.com/charts/proof", { cache: "no-store" })).json();
+      if (!isTypes(d.types)) throw new Error("unexpected answer");
+      render(d.types, d.yardstick_note); shown = true;
+    } catch {
+      $("wr-status-text").textContent = shown ? "showing the last reading" : "scoreboard unavailable";
+      if (!shown) $("wr-proven").innerHTML = "<div class='wr-empty'>The record could not be read. Try again in a minute, or see <a href='/proof'>/proof</a>.</div>";
+    }
   }
-  load(); setInterval(load, 60000);
-})();
+  load(); setInterval(load, 60_000);
 </script>
 
-<style>
+<!-- global: the cards and rows are drawn by the script above, and scoped styles do not reach them -->
+<style is:global>
   .wr-page { max-width: var(--max-width-app); margin: 0 auto; padding: 2.4rem 0 4rem; }
   .wr-head { margin-bottom: 2rem; }
   .back { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); text-decoration: none; }
@@ -167,7 +131,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   .lede a { color: var(--accent); } .lede code { color: var(--accent); font-family: var(--font-mono); font-size: 0.9em; }
 
   /* headline stat band */
-  .stat-band { display: grid; grid-template-columns: repeat(5, 1fr);
+  .stat-band { display: grid; grid-template-columns: repeat(4, 1fr);
     border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
     background: var(--bg-card); margin-bottom: 2.6rem; }
   .stat { padding: 1.3rem 1.2rem; border-right: 1px solid var(--border);
@@ -214,8 +178,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   .ps-k { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
   .ps-v { font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-heading); font-weight: 600; }
   .ps-v.pos { color: #4ade80; } .ps-v.neg { color: #ef4444; }
-  .pcard-bar { height: 4px; background: var(--bg-code); border-radius: 4px; margin-top: 1.1rem; overflow: hidden; }
-  .pcard-bar-fill { height: 100%; border-radius: 4px; transition: width 0.7s cubic-bezier(.22,1,.36,1); }
+  .pcard-foot { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin: 1rem 0 0; }
 
   /* demoted list */
   .demoted-list { display: flex; flex-direction: column; border: 1px solid var(--border);

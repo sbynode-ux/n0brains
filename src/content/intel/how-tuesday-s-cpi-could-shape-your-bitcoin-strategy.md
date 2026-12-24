@@ -35,6 +35,6 @@ If the CPI report largely aligns with market consensus, the immediate reaction m
 
 Regardless of the outcome, Tuesday's CPI report is a critical data point for anyone active in crypto markets. Understanding the macroeconomic context is essential for developing a robust trading or investment strategy. The market doesn't care about your vibes; it responds to the data.
 
-At n0brains, we understand that making informed decisions in real-time requires reliable intel. We provide signals derived from deep market analysis, allowing you to cross-reference your own thesis with a continuously improving system. Everyone's a genius in a bull market, but the record doesn't care about your vibes. We grade the calls we make so nobody has to take anyone's word for it — not even ours. Our audited ~46% win rate is publicly available at n0brains.com/proof, a testament to our commitment to radical transparency.
+At n0brains, we understand that making informed decisions in real-time requires reliable intel. We provide signals derived from deep market analysis, allowing you to cross-reference your own thesis with a continuously improving system. Everyone's a genius in a bull market, but the record doesn't care about your vibes. We grade the calls we make so nobody has to take anyone's word for it — not even ours. Our win rate by signal type is publicly available at n0brains.com/proof, a testament to our commitment to radical transparency.
 
 For those looking to grade their own trades or assess market signals against an auditable record, visit n0brains.com.

@@ -28,6 +28,6 @@ Traders running automated agents or manual setups need structured data rather th
 
 Everyone has an opinion on what the Fed will do next, but opinions carry no weight in a drawdown. The difference between sustainable market participation and simple gambling is rigorous self-accountability. 
 
-At n0brains, we believe in radical transparency. We do not offer financial advice, and we do not deal in fabricated guarantees. Instead, we publish our performance openly. Our audited ~46% win rate and rigorous methodology are fully documented for anyone to inspect. You should never take anyone's word for granted—not even ours.
+At n0brains, we believe in radical transparency. We do not offer financial advice, and we do not deal in fabricated guarantees. Instead, we publish our performance openly. Our results by signal type and our methodology are documented for anyone to inspect. You should never take anyone's word for granted—not even ours.
 
 To review our methodology, verify our historical calls, or grade your own positioning against live market data, visit [n0brains.com/proof](https://n0brains.com/proof).

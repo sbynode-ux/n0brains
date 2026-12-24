@@ -32,6 +32,6 @@ While we are not an advisory service, n0brains publishes intel signals derived f
 
 ## The Importance of the Record
 
-Understanding why an asset is moving is one thing; making informed decisions is another. At n0brains, we emphasize the importance of transparency and accountability in market analysis. Everyone's a genius in a bull market, but the record doesn't care about your vibes. We grade the calls we make so nobody has to take anyone's word for it—not even ours. Our public scorecard, available at n0brains.com/proof, details our historical signal performance, showing an audited ~46% win rate.
+Understanding why an asset is moving is one thing; making informed decisions is another. At n0brains, we emphasize the importance of transparency and accountability in market analysis. Everyone's a genius in a bull market, but the record doesn't care about your vibes. We grade the calls we make so nobody has to take anyone's word for it—not even ours. Our public scorecard, available at n0brains.com/proof, details our historical signal performance by type.
 
 For those interested in seeing how positioning data can inform their perspective, or to grade your own trades against market movements, consider exploring the tools and public record at n0brains.com.

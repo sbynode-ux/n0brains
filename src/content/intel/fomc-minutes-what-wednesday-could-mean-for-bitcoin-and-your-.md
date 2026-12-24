@@ -28,6 +28,6 @@ Higher interest rates typically make traditional, lower-risk investments more at
 
 Regardless of the immediate market reaction, the FOMC minutes serve as a reminder of the interconnectedness of global finance. For traders, understanding these macroeconomic currents is crucial. While no data publisher can predict the future, having a clear, auditable record of past performance can help contextualize market movements.
 
-At n0brains, we believe in radical transparency. We publish intel signals and grade every call we make, maintaining a public record at n0brains.com/proof. This includes our audited ~46% win rate, which is verifiable by anyone. We don't ask you to take our word for it; we simply provide the data.
+At n0brains, we believe in radical transparency. We publish intel signals and grade every call we make, maintaining a public record at n0brains.com/proof. This includes our win rate by signal type, which is verifiable by anyone. We don't ask you to take our word for it; we simply provide the data.
 
 When the market is volatile, the ability to grade your own trades and understand the broader context becomes even more valuable. Consider how n0brains.com/check can help you assess your positions against an objective standard.

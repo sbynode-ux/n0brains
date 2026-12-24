@@ -32,4 +32,4 @@ Everyone is a genius in a bull market, but the record does not care about your v
 
 The distinction between guessing and trading lies in verifiable process. At n0brains, we believe in radical transparency. We grade the signals we publish so nobody has to take anyone's word for it—not even ours. Every level, every call, and every outcome is tracked on a public scorecard. 
 
-Before you adjust your leverage or deploy capital into Friday's session, inspect the data. You can review our audited ~46% win rate and full public ledger at [n0brains.com/proof](https://n0brains.com/proof), or put your own strategy through our diagnostic tools at [n0brains.com](https://n0brains.com).
+Before you adjust your leverage or deploy capital into Friday's session, inspect the data. You can review our win rate by signal type and full public ledger at [n0brains.com/proof](https://n0brains.com/proof), or put your own strategy through our diagnostic tools at [n0brains.com](https://n0brains.com).

@@ -28,7 +28,7 @@ Professional traders do not rely on hope or unverified sentiment. They rely on s
 
 Everyone claims to have predicted the macro pivot after the fact. The market is full of self-proclaimed gurus offering unverified hindsight wisdom. True positioning requires accountability. 
 
-At n0brains, we believe in radical transparency. We do not offer financial advice, and we certainly do not hide behind vague predictions. We publish an auditable record of our intelligence signals and trade grading systems so anyone can verify our actual performance. Our audited win rate sits at approximately 46%, and we maintain a public ledger so you can inspect the data for yourself. 
+At n0brains, we believe in radical transparency. We do not offer financial advice, and we certainly do not hide behind vague predictions. We publish an auditable record of our intelligence signals and trade grading systems so anyone can verify our actual performance. We measure every signal type, and we maintain a public ledger so you can inspect the data for yourself. 
 
 Don't take anyone's word for it—not even ours. Check the record at [n0brains.com/proof](https://n0brains.com/proof). 
 

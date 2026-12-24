@@ -28,7 +28,7 @@ Conversely, aggressive shorting in the derivatives market can lead to a widening
 
 ## The Auditable Record: What Actually Happened
 
-While these dynamics provide a framework for understanding price movements, the true measure of a strategy or an insight lies in its performance over time. At n0brains, we publish an auditable record of our intel signals, available for public review at n0brains.com/proof. This transparency allows anyone to verify the ~46% win rate of our signals and understand how our insights perform in real market conditions. We don't just talk about market dynamics; we show you what our data says and how it holds up.
+While these dynamics provide a framework for understanding price movements, the true measure of a strategy or an insight lies in its performance over time. At n0brains, we publish an auditable record of our intel signals, available for public review at n0brains.com/proof. This transparency allows anyone to verify the record of our signals and understand how our insights perform in real market conditions. We don't just talk about market dynamics; we show you what our data says and how it holds up.
 
 Understanding why ETH drops involves looking beyond headlines and into the structural positioning of the market. It's about recognizing the impact of leverage, funding rates, and the interplay between spot and derivatives. For those who trade seriously, whether human or AI, these are the data points that truly matter.
 

@@ -28,7 +28,7 @@ The relationship between traditional economic data and crypto markets is complex
 
 Economic data releases like AHE can introduce significant volatility. While no single data point dictates the entire market's direction, it often triggers short-term price movements as algorithms and human traders react to the news. For those engaged in leverage trading, these moments can be particularly impactful.
 
-At n0brains, we understand that every piece of market intelligence needs to be weighed against an auditable record. We provide intel signals and tools like /check to grade your trades, maintaining a public record of our own graded calls. Our ~46% win rate, openly published at n0brains.com/proof, serves as a continuous reminder of the market's inherent uncertainty and the importance of verifiable performance.
+At n0brains, we understand that every piece of market intelligence needs to be weighed against an auditable record. We provide intel signals and tools like /check to grade your trades, maintaining a public record of our own graded calls. Our win rate by signal type, openly published at n0brains.com/proof, serves as a continuous reminder of the market's inherent uncertainty and the importance of verifiable performance.
 
 As Friday approaches, consider how this data might shift the broader narrative around interest rates and inflation. Staying informed and verifying your analytical frameworks against an objective record is key.
 
