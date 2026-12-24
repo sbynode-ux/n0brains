@@ -4,6 +4,7 @@ interface Props { t: (s: string) => string }
 const { t } = Astro.props;
 const jsT = {
   equityUnavailable: t("equity curve unavailable"),
+  noTypePasses: t("No signal type passes our test today, so there is no curve to show."),
   allProvenCombined: t("All lines together"),
   lines: t("Lines"),
   provenSignalsOver: t("signals over"),
@@ -54,9 +55,16 @@ const jsT = {
     const meta = document.getElementById("equity-meta");
     const allocEl = document.getElementById("eq-alloc");
     if (!d || d.error || !d.combined || !d.combined.length) {
-      chart.innerHTML = `<div class='tier-err'>${T.equityUnavailable}</div>`;
+      // An empty list is an answer only when the API got as far as choosing the types: it then sends
+      // proven_horizon_by_type. A failed read returns the same empty list without that field.
+      const none = d && !d.error && Array.isArray(d.proven_types) && !d.proven_types.length && d.proven_horizon_by_type;
+      legend.innerHTML = "";
+      legend.hidden = true;
+      if (meta) meta.textContent = "";
+      chart.innerHTML = none ? `<p class="p">${T.noTypePasses}</p>` : `<div class='tier-err'>${T.equityUnavailable}</div>`;
       return;
     }
+    legend.hidden = false;
     if (allocEl && d.alloc_frac_per_signal != null) {
       allocEl.textContent = (d.alloc_frac_per_signal * 100).toFixed(d.alloc_frac_per_signal < 0.01 ? 1 : 0) + "%";
     }
@@ -169,6 +177,7 @@ const jsT = {
      styled with :global() — Astro's default scoped selectors (which add a
      data-astro-cid attribute) never match JS-created nodes. Swatch size/color
      is also inlined in the JS as a belt-and-suspenders. */
+  .equity-legend[hidden] { display: none; }
   :global(.eq-leg-title) { color: var(--text-muted); text-transform: uppercase;
     font-size: 0.7rem; letter-spacing: 0.06em; margin-right: 2px; }
   :global(.eq-leg-item) { display: inline-flex; align-items: center; gap: 7px; }
