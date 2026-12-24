@@ -31,7 +31,7 @@ const playbooks = [
     type: "hack",
     dirLabel: "short the named asset",
     title: "Security-event fade",
-    thesis: "When a hack / exploit signal fires on an asset, the market reprices down over the first day. The measured edge lives in the FIRST 24 HOURS — the forward ledger shows the move more than retraces by day 7, so this is strictly an intraday-to-24h play, never a swing short.",
+    thesis: "When a hack / exploit signal fires on an asset, the market reprices down over the first day. In the ledger through 2026-07-17 the move came in the FIRST 24 HOURS and more than retraced by day 7, so this is strictly an intraday-to-24h play, never a swing short.",
     entry: "A hack signal on a named asset with conviction “strong” (free tier sees it 15 min delayed; Pro real-time). Corroborated events (corroborated: true) are the cleaner subset.",
     horizon: "24h — close at the horizon. The published stats are measured holding exactly that long.",
     behavior: "Ledger through 2026-07-17 (entries since 2026-06-03): +0.48% avg excess vs BTC at 24h (n=255, t=2.4). Held to 7 days the same entries measure −2.2% excess (n=139), and −4.2% at 14 days — the edge does not just decay, it reverses. Exit discipline is the strategy.",
@@ -54,9 +54,9 @@ Rules:
     type: "deleverage",
     dirLabel: "long the flushed asset",
     title: "Deleverage rebound",
-    thesis: "After a leverage flush (cascade of forced liquidations), price tends to snap back once forced sellers are done. This is the fastest cell in the library — the gate proves it at the 4-hour horizon.",
+    thesis: "After a leverage flush (cascade of forced liquidations), price tends to snap back once forced sellers are done. This is the fastest cell in the library — it is measured at the 4-hour horizon.",
     entry: "A deleverage signal with bullish direction and conviction “strong”. These fire after the cascade is measured, not during the knife.",
-    horizon: "4h — this cell passes at four hours, not a day. Take the bounce and be done.",
+    horizon: "4h — this cell is measured at four hours, not a day. When it passes, take the bounce and be done.",
     behavior: "Ledger through 2026-07-17: +0.26% avg excess vs BTC at 4h and 64% win rate (n=59 since 2026-06-03, t≈2.0 at both 4h and 24h). Small but consistent sample — the gate sizes the claim accordingly.",
     prompt:
 `Watch n0brains for post-cascade rebounds. API: https://api.n0brains.com, header X-API-Key: ${KEY}
@@ -64,7 +64,7 @@ Every 5 minutes: GET /signals?signal_type=deleverage&limit=5
 Rules:
   1. Act only on bullish direction + conviction "strong", and only while
      /proof lists deleverage as passing (GET /proof, proven_horizon set).
-  2. The passing horizon is 4 HOURS. Plan entry immediately on signal and
+  2. The horizon is 4 HOURS. Plan entry immediately on signal and
      the exit at the 4h mark - this is a bounce, not a position.
   3. Frame the stop below the nearest support zone: GET /levels/<COIN>.
   4. Report signal, plan, invalidation. Analysis only, not financial
@@ -78,7 +78,7 @@ Rules:
     title: "Whale-position follow",
     thesis: "Large on-chain / exchange position builds by tracked whales lean the market their way over the next day. In the ledger through 2026-07-17 the bullish side carried the edge and the bearish side did not. Which side passes changes over time: the status line above says whether the bullish side passes now, and this card stands down when it does not.",
     entry: "A whale_position signal, bullish direction, conviction “strong”. Skip bearish prints entirely as trade triggers.",
-    horizon: "24h — passes at the one-day horizon, held to the horizon.",
+    horizon: "24h — measured at the one-day horizon, held to the horizon.",
     behavior: "Ledger through 2026-07-17: bullish side +0.11% excess at 24h with 57% win rate (n=687, t=2.2); the bearish side measures −0.16% at 24h (t=−2.9) and degrades brutally at swing horizons (−6.6% excess at 7d). Later windows can and do differ.",
     prompt:
 `Track whale positioning with n0brains. API: https://api.n0brains.com, header X-API-Key: ${KEY}
