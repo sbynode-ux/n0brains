@@ -152,7 +152,7 @@ Sign up: https://n0brains.com/signup
 | WS | /stream | Pro | Real-time signal stream; key in the X-API-Key header, or ?api_key= where headers cannot be set |
 | POST | /mcp/ | API Key | MCP server: 53 tools, 21 free with any key; the tool list needs no key |
 | POST | /agent/identity | None | An agent registers itself, see https://n0brains.com/auth.md |
-| GET | /x402/* | x402 (USDC on Base) | 18 pay-per-call routes, no account, paid from the agent's own wallet. Prices: https://api.n0brains.com/.well-known/x402.json |
+| GET | /x402/* | x402 (USDC on Base) | 19 pay-per-call routes from $0.002, no account, paid from the agent's own wallet. Prices: https://api.n0brains.com/.well-known/x402.json |
 
 ### GET /signals — Query Parameters
 

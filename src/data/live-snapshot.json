@@ -322,6 +322,10 @@
   {
    "path": "/x402/check",
    "price": "$0.02"
+  },
+  {
+   "path": "/x402/snapshot/{coin}",
+   "price": "$0.002"
   }
  ],
  "tools": [
