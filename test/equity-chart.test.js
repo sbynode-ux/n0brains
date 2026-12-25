@@ -24,7 +24,7 @@ test("no passing type: the reason is shown", () => {
   assert.equal(e["equity-legend"].hidden, true);
 });
 test("a fault stays a fault", () => {
-  for (const a of [empty, { error: "x" }, null, { ...empty, proven_horizon_by_type: {}, error: "x" }, { ...empty, proven_types: ["a"], proven_horizon_by_type: { a: "4h" } }])
+  for (const a of [empty, { ...empty, proven_horizon_by_type: {}, read_failed: true }, { error: "x" }, null, { ...empty, proven_horizon_by_type: {}, error: "x" }, { ...empty, proven_types: ["a"], proven_horizon_by_type: { a: "4h" } }])
     assert.match(render(a)["equity-chart"].innerHTML, /UNAVAILABLE/);
 });
 test("a curve that ends leaves no old legend, and one that returns has it again", () => {

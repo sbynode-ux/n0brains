@@ -57,7 +57,7 @@ const jsT = {
     if (!d || d.error || !d.combined || !d.combined.length) {
       // An empty list is an answer only when the API got as far as choosing the types: it then sends
       // proven_horizon_by_type. A failed read returns the same empty list without that field.
-      const none = d && !d.error && Array.isArray(d.proven_types) && !d.proven_types.length && d.proven_horizon_by_type;
+      const none = d && !d.error && !d.read_failed && Array.isArray(d.proven_types) && !d.proven_types.length && d.proven_horizon_by_type;
       legend.innerHTML = "";
       legend.hidden = true;
       if (meta) meta.textContent = "";
