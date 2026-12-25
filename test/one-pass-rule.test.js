@@ -41,7 +41,7 @@ test("the reason for a failure follows from the row's own figures", () => {
 });
 
 test("the texts for assistants tell the same rule, and nothing says audited", () => {
-  const rule = "only when one side of it, long or short, over the last 30 days had 30 or more signals, beat Bitcoin with 95% confidence AND made money after an assumed 0.13% trading cost";
+  const rule = "only when one side of it, long or short, over the last 30 days or the last 14 had 30 or more signals, beat Bitcoin with 95% confidence AND made money after an assumed 0.13% trading cost";
   for (const f of ["public/llms.txt", "public/llms-full.txt"]) assert.ok(readFileSync(f, "utf8").includes(rule), f);
   const said = [...walk("src"), ...walk("public")].filter((f) => /\.(astro|js|ts|txt|md)$/.test(f) && !/changelog/.test(f))
     .filter((f) => /audited (live|win|per-type|on)|\baudited ~/i.test(readFileSync(f, "utf8")));

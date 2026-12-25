@@ -11,7 +11,7 @@ const s = summary(f.types.value);
 <div class="top"><div class="wrap two" style="--min:460px;--gap:64px;align-items:end">
 <h1 class="h1">Every call. <span class="green" style="display:block">On the record.</span></h1>
 <div class="col" style="gap:20px"><h2 class="h3" style="font-size:22px">Do n0brains signals have a public track record?</h2>
-<p class="lead">Yes. <span id="rec-signals">{s.signals.toLocaleString("en-US")}</span> signals of <span id="rec-types">{s.types}</span> types were measured against real prices in the last 30 days. <span id="rec-pass">{passText(s.pass)}</span>. <span id="rec-fail">{cap(word(s.fail))}</span> do not, and all of them are listed here. A pass describes those 30 days. It is not a promise about the next ones.</p>
+<p class="lead">Yes. <span id="rec-signals">{s.signals.toLocaleString("en-US")}</span> signals of <span id="rec-types">{s.types}</span> types were measured against real prices in the last 30 days. <span id="rec-pass">{passText(s.pass)}</span>. <span id="rec-fail">{cap(word(s.fail))}</span> do not, and all of them are listed here. A pass describes past days. It is not a promise about the next ones.</p>
 <p class="p">Not every signal can be measured. Some have no price to measure them with, most often because the asset has no open Hyperliquid market. They are not in these figures.</p>
 <div class="row"><a href="https://api.n0brains.com/proof" class="b2">Read it as JSON</a><span class="m" id="rec-at">{when(s.at)}</span></div>
 </div>
@@ -23,7 +23,7 @@ const s = summary(f.types.value);
 <p class="p" id="rec-note" style="font-size:15px" hidden></p>
 </section>
 <section class="sec"><div class="wrap two" style="--min:300px;--gap:48px"><h2 class="h2" style="grid-column:1/-1">How is a signal type judged?</h2>
-<div class="col" style="gap:10px"><h3 class="h3">Enough signals</h3><p class="p" style="font-size:16px">At least 30 measured signals, judged for each direction on its own.</p>
+<div class="col" style="gap:10px"><h3 class="h3">Enough signals</h3><p class="p" style="font-size:16px">At least 30 measured signals in the last 30 days or the last 14, judged for each direction on its own.</p>
 </div>
 <div class="col" style="gap:10px"><h3 class="h3">Better than Bitcoin, and profitable</h3><p class="p" style="font-size:16px">It must beat holding BTC over the same window and make money on its own.</p>
 </div>
