@@ -50,7 +50,7 @@ What each Pro tool answers, with real answers next to the free ones: https://n0b
 
 ## Record of every signal type
 
-${s.signals.toLocaleString("en-US")} signals over a rolling 30 days: ${s.pass} types pass our test, ${s.fail} do not. A pass describes those 30 days and is not a promise. Average is after an assumed 0.13% trading cost.
+${s.signals.toLocaleString("en-US")} signals over a rolling 30 days: ${s.pass} types pass our test, ${s.fail} do not. A type passes on its last 30 days or its last 14. A pass describes those days and is not a promise. Average is after an assumed 0.13% trading cost.
 
 | Type | Signals | Win rate | Average | vs BTC | Status |
 |---|---|---|---|---|---|
