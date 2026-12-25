@@ -14,9 +14,9 @@ const calls = f.prices.value
   .sort((a, b) => num(b.price) - num(a.price) || a.name.localeCompare(b.name));
 const equal = Math.round(39.99 / num(f.price("check")) / 100) * 100;
 ---
-<BaseLayout look="agent" title="What does n0brains cost? Free, Pro and pay-per-call prices" exactTitle="What does n0brains cost? Free, Pro and pay-per-call prices" description={`n0brains is free to start without a card. Pro is $39.99 a month for real-time signals and all ${tools} MCP tools. AI agents can pay per call from ${f.low} in USDC, with no account.`} >
+<BaseLayout look="agent" title="What does n0brains cost? Free, Pro, Data and pay-per-call prices" exactTitle="What does n0brains cost? Free, Pro, Data and pay-per-call prices" description={`n0brains is free to start without a card. Pro is $39.99 a month for real-time signals and all ${tools} MCP tools. Data is $99 for 20,000 liquidation maps a day. AI agents can pay per call from ${f.low} in USDC, with no account.`} >
 <div class="ag">
-<div class="top"><div class="wrap two" style="--min:460px;--gap:64px"><div class="col" style="gap:24px"><h1 class="q1">What does n0brains cost?</h1><p class="lead">It is free to start, without a card. Pro costs $39.99 a month. An agent can also pay from {f.low} a call in USDC, with no account.</p>
+<div class="top"><div class="wrap two" style="--min:460px;--gap:64px"><div class="col" style="gap:24px"><h1 class="q1">What does n0brains cost?</h1><p class="lead">It is free to start, without a card. Pro costs $39.99 a month, and Data, for bots and products that read many maps, $99. An agent can also pay from {f.low} a call in USDC, with no account.</p>
 <div class="row"><a href="/signup" class="b1" data-free>Start free</a><a href="/signup?redirect=checkout&tier=pro" class="b1 gold-b" data-pro>Start Pro</a><a href="/pro" class="b2">What is in Pro?</a><a href="#x402" class="b2">See prices per call</a></div>
 <span class="m">Updated {day}</span></div>
 <div class="col" style="gap:16px"><div class="scroll" tabindex="0"><table class="t"><thead><tr><th scope="col" style="width:60%">If you want</th><th scope="col" style="width:40%">Choose</th></tr>
@@ -24,6 +24,7 @@ const equal = Math.round(39.99 / num(f.price("check")) / 100) * 100;
 <tr><th scope="row">One check now and then</th><td>No account</td></tr>
 <tr><th scope="row">To try it with your agent</th><td>Free</td></tr>
 <tr><th scope="row">Live signals or many checks</th><td>Pro</td></tr>
+<tr><th scope="row">Liquidation maps for a bot or your own product</th><td>Data</td></tr>
 <tr><th scope="row">A few calls from a wallet</th><td>Pay per call</td></tr>
 </tbody></table></div>
 <p class="p">Founding offer: the code RACE gives one month of Pro free in exchange for honest feedback, for 20 people.</p>
@@ -31,20 +32,22 @@ const equal = Math.round(39.99 / num(f.price("check")) / 100) * 100;
 </div>
 </div>
 <section id="plans" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">What do I get on each plan?</h2><p class="p">The Pro column in full, with real answers next to the free ones: <a href="/pro">everything in Pro</a>.</p></div>
-<div class="scroll" tabindex="0"><table class="t" style="--mw:860px"><thead><tr><th scope="col" style="width:28%"></th><th scope="col" style="width:22%">No account</th><th scope="col" style="width:24%">Free</th><th scope="col" class="gold" style="width:26%">Pro</th></tr>
+<div class="scroll" tabindex="0"><table class="t" style="--mw:980px"><thead><tr><th scope="col" style="width:22%"></th><th scope="col" style="width:18%">No account</th><th scope="col" style="width:20%">Free</th><th scope="col" class="gold" style="width:20%">Pro</th><th scope="col" style="width:20%">Data</th></tr>
 </thead><tbody>
-<tr><th scope="row">Price</th><td>$0</td><td>$0</td><td>$39.99 a month</td></tr>
-<tr><th scope="row">Trade checks</th><td>1 a day</td><td>3 a day</td><td>Unlimited</td></tr>
-<tr><th scope="row">Signals</th><td>Public feed, 15 minutes late</td><td>15 minutes late, limited detail</td><td>Real time, full source detail</td></tr>
-<tr><th scope="row">Requests</th><td>Public pages and addresses</td><td>60 a minute</td><td>600 a minute</td></tr>
-<tr><th scope="row">MCP tools</th><td>Can read the list</td><td>{free}</td><td>All {tools}</td></tr>
-<tr><th scope="row">REST and command line</th><td>Public addresses</td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row">WebSocket and webhooks</th><td>No</td><td>No</td><td>Yes</td></tr>
-<tr><th scope="row">Trade journal</th><td>No</td><td>No</td><td>Yes</td></tr>
-<tr><th scope="row">Scam, manipulation and wallet checks</th><td>No</td><td>No</td><td>Yes</td></tr>
-<tr><th scope="row">Support</th><td>Public docs</td><td>Community</td><td>Email</td></tr>
+<tr><th scope="row">Price</th><td>$0</td><td>$0</td><td>$39.99 a month</td><td>$99 a month</td></tr>
+<tr><th scope="row">Trade checks</th><td>1 a day</td><td>3 a day</td><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><th scope="row">Signals</th><td>Public feed, 15 minutes late</td><td>15 minutes late, limited detail</td><td>Real time, full source detail</td><td>Real time, full source detail</td></tr>
+<tr><th scope="row">Requests</th><td>Public pages and addresses</td><td>60 a minute</td><td>600 a minute</td><td>600 a minute</td></tr>
+<tr><th scope="row">Liquidation maps</th><td>No</td><td>No</td><td>Every coin, 2,000 calls a day</td><td>Every coin, 20,000 calls a day</td></tr>
+<tr><th scope="row">Maps inside your own product</th><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">MCP tools</th><td>Can read the list</td><td>{free}</td><td>All {tools}</td><td>All {tools}</td></tr>
+<tr><th scope="row">REST and command line</th><td>Public addresses</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">WebSocket and webhooks</th><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Trade journal</th><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Scam, manipulation and wallet checks</th><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Support</th><td>Public docs</td><td>Community</td><td>Email</td><td>Email</td></tr>
 </tbody></table></div>
-<div class="row"><a href="/signup" class="b2" data-free>Start free</a><a href="/signup?redirect=checkout&tier=pro" class="b1 gold-b" data-pro>Start Pro, $39.99 a month</a></div>
+<div class="row"><a href="/signup" class="b2" data-free>Start free</a><a href="/signup?redirect=checkout&tier=pro" class="b1 gold-b" data-pro>Start Pro, $39.99 a month</a><a href="/signup?redirect=checkout&tier=data" class="b2" data-data>Start Data, $99 a month</a></div>
 </div>
 </section>
 <section id="x402" class="sec"><div class="wrap col" style="gap:28px"><div class="two" style="--min:420px;--gap:56px"><h2 class="h2">What does one call cost?</h2>
@@ -74,6 +77,7 @@ const equal = Math.round(39.99 / num(f.price("check")) / 100) * 100;
     if (localStorage.getItem("auth_token")) {
       document.querySelectorAll("[data-free]").forEach((a) => { a.textContent = "Open dashboard"; a.setAttribute("href", "/dashboard"); });
       document.querySelectorAll("[data-pro]").forEach((a) => { a.textContent = "Upgrade to Pro"; a.setAttribute("href", "/account#billing"); });
+      document.querySelectorAll("[data-data]").forEach((a) => { a.setAttribute("href", "/account?plan=data#billing"); });
     }
   } catch { /* storage blocked */ }
 </script>

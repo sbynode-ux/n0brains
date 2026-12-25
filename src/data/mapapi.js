@@ -11,7 +11,7 @@ export const COINGLASS = {
 };
 export const FAQ = (call) => [
   ["Can I try it before I pay for a month?", `Yes. One map costs ${call} in USDC and needs no account. You see the full answer of the coin you ask for.`],
-  ["How many calls can I make?", "600 a minute with Pro."],
+  ["How many calls can I make?", "2,000 a day with Pro, 20,000 a day with Data ($99 a month). Both allow 600 a minute."],
   ["Can my AI agent read it?", `Yes. Over MCP with the tool get_liquidation_map (Pro), or for ${call} a call in USDC without an account.`],
   ["Does it cover stocks?", "Yes. Stocks, indices, metals and oil that trade on Hyperliquid are part of Pro too."],
 ];
