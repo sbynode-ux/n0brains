@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  statuses: read
   pages: write
   id-token: write
 
@@ -24,12 +26,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: ${{ env.BUILD_PATH }}/package-lock.json
+      - name: Release lock (code only in a version the owner said yes to)
+        run: node scripts/release-gate.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
