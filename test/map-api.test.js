@@ -19,3 +19,13 @@ test("no agent product is listed twice in one list, and every one says how", () 
   assert.equal(new Set(CONFIG).size, CONFIG.length);
   assert.ok(APPS.every((a) => a.how && a.needs) && DIFFERENT.every((d) => d.what));
 });
+
+// Owner, 2026-12-24: Pro reads 2,000 maps a day, Data 20,000 for $99. The same numbers stand in the server (map_quota.py).
+test("every page that names the Data plan names the same price and limits", () => {
+  const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
+  for (const f of ["src/components/pages/PricingEn.astro", "src/pages/terms.astro", "src/data/mapapi.js", "public/llms.txt", "public/llms-full.txt"]) {
+    const s = read(f);
+    for (const w of ["$99", "2,000", "20,000"]) assert.ok(s.includes(w), f + " misses " + w);
+  }
+  assert.doesNotMatch(read("src/components/pages/About.astro") + read("src/pages/liquidation-map-api.astro"), /no tiers above|only paid plan/);
+});

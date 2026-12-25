@@ -259,7 +259,9 @@ import DashShell from "../components/DashShell.astro";
     ? 'http://127.0.0.1:8000'
     : 'https://api.n0brains.com';
 
-  const PRO_PRICE_ID = "pro"; // tier alias — backend resolves to STRIPE_PRO_PRICE_ID env
+  // plan alias: the backend resolves it to the Stripe price
+  const WANTS_DATA = new URLSearchParams(window.location.search).get('plan') === 'data';
+  const PLAN_PRICE_ID = WANTS_DATA ? 'data' : 'pro';
 
   const token = localStorage.getItem('auth_token');
   if (!token) { window.location.href = '/login'; }
@@ -355,7 +357,8 @@ import DashShell from "../components/DashShell.astro";
   // ── Billing ─────────────────────────────────────────────────────
   function renderBilling(me) {
     const tier = me.tier || 'free';
-    $('b-plan').textContent = tier === 'pro' ? 'Pro' : 'Free';
+    $('b-plan').textContent = me.subscription?.tier === 'data' ? 'Data' : tier === 'pro' ? 'Pro' : 'Free';
+    if (WANTS_DATA) $('upgrade-btn').textContent = 'Start Data, $99 a month';
     const sub = me.subscription;
     if (sub && sub.current_period_end) {
       $('b-renew').textContent = fmtDate(sub.current_period_end);
@@ -381,7 +384,7 @@ import DashShell from "../components/DashShell.astro";
   }
 
   $('upgrade-btn').addEventListener('click', async () => {
-    const resp = await api('/billing/checkout', { method: 'POST', body: JSON.stringify({ price_id: PRO_PRICE_ID }) });
+    const resp = await api('/billing/checkout', { method: 'POST', body: JSON.stringify({ price_id: PLAN_PRICE_ID }) });
     const outcome = classifyCheckoutResponse(resp.status, await readJson(resp));
 
     if (outcome.kind === 'already-subscribed') {
