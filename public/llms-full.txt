@@ -118,7 +118,7 @@ Sign up: https://n0brains.com/signup
 | GET | /cheatsheet/{coin} | API Key (BTC, ETH), Pro (all) | Every nearby level as one price ladder, with measured hold rates |
 | GET | /plan/{coin} | Pro | Assembled trade plan |
 | GET | /rank?coins=… | Pro | Trade plans of several coins, ranked |
-| POST | /check | API Key | Pre-trade conditions check |
+| POST | /check | API Key | Pre-trade conditions check; send `market` (`spot` or `futures`) and the answer carries the costs of that market |
 | GET | /checks/history | API Key | Your past checks and their outcomes |
 | GET | /regime | API Key | Risk-on or risk-off |
 | GET | /liquidity, /flows, /market-map | Pro | Liquidity, flows, and both with the regime in one call |

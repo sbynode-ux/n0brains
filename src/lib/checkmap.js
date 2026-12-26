@@ -95,3 +95,13 @@ export function signed(x) {
   const r = Math.abs(x).toFixed(1);
   return (r === "0.0" ? "" : x > 0 ? "+" : "−") + r + "%";
 }
+
+/** The costs of the trade as the server counts them, one line per market. A part it does not know stays null and is said. */
+export function costLines(d) {
+  const c = d.costs || {};
+  return ["spot", "futures"].filter((k) => c[k]).map((kind) => {
+    const l = c[kind], parts = [{ name: "fee", pct: l.fee_round_trip_pct ?? null }, { name: "slippage", pct: l.slippage_round_trip_pct ?? null }];
+    if ("funding_over_horizon_pct" in l) parts.push({ name: "funding", pct: l.funding_over_horizon_pct ?? null });
+    return { kind, total: l.total_pct ?? null, parts };
+  });
+}

@@ -88,6 +88,25 @@ const jsT = {
   na: t("n/a"),
   stopped: t(" · stopped"),
   recheckNow: t("re-check now"),
+  spot: t("spot"),
+  futures: t("futures"),
+  spotHint: t("You buy the coin itself: no leverage, no liquidation, no funding."),
+  futuresHint: t("A contract: leverage, liquidation and funding apply."),
+  marketHint: t("Not chosen: you see the costs of both."),
+  costs: t("What this trade costs"),
+  readAs: {
+    not_given: t("Choose spot or futures for one answer."),
+    from_leverage: t("Read as futures, because the trade has leverage."),
+    from_side: t("Read as futures, because spot cannot open a short."),
+    spotShort: t("Spot cannot open a short. Read this as: sell what you hold, or stay out."),
+  },
+  costNames: { spot: t("Spot"), futures: t("Futures") },
+  costFee: t("fees"),
+  costSlip: t("slippage"),
+  costFunding: t("funding"),
+  costTotal: t("total"),
+  costUnknown: t("not known"),
+  costBasis: t("Percent of the position, market orders in and out, fees of"),
   long: t("long"),
   short: t("short"),
   signupHref: navHref("/signup", locale),
@@ -137,6 +156,14 @@ const jsT = {
                 <button type="button" id="ck-long" class="on" aria-pressed="true">{t("Long")}</button>
                 <button type="button" id="ck-short" aria-pressed="false">{t("Short")}</button>
               </div></div>
+          </div>
+          <div class="ck-market">
+            <span class="ck-lb" id="ck-market-lb">{t("Market (optional)")}</span>
+            <div class="ck-side" role="group" aria-labelledby="ck-market-lb" aria-describedby="ck-market-hint">
+              <button type="button" id="ck-m-spot" aria-pressed="false">{t("Spot")}</button>
+              <button type="button" id="ck-m-futures" aria-pressed="false">{t("Futures")}</button>
+            </div>
+            <p class="ck-fine" id="ck-market-hint">{t("Not chosen: you see the costs of both.")}</p>
           </div>
           <div class="ck-spotline" id="ck-spotline" hidden>{t("spot")} <b id="ck-spot">—</b></div>
           <details class="ck-more" id="ck-more">
@@ -215,7 +242,7 @@ const jsT = {
   <script type="application/json" id="ck-i18n" set:html={JSON.stringify(jsT).replace(/</g, "\\u003c")}></script>
 
   <script>
-    import { layout, reasons, price, signed } from "../../lib/checkmap.js";
+    import { layout, reasons, price, signed, costLines } from "../../lib/checkmap.js";
     import { stepPath } from "../../lib/pagemark.js";
 
     const $ = (id) => document.getElementById(id);
@@ -302,7 +329,19 @@ const jsT = {
       return d.toLocaleString(T.locale, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }) + " UTC";
     }
     function tradeName(d) {
-      return `${d.asset} ${d.side === "bullish" ? T.long : T.short}${d.leverage > 1 ? ` ${Number(d.leverage)}×` : ""}`;
+      return `${d.asset} ${d.side === "bullish" ? T.long : T.short}${d.leverage > 1 ? ` ${Number(d.leverage)}×` : ""}${d.market && d.market.how === "given" ? ` · ${T[d.market.kind]}` : ""}`;
+    }
+    function costHtml(d) {
+      const lines = costLines(d);
+      if (!lines.length) return "";
+      const names = { fee: T.costFee, slippage: T.costSlip, funding: T.costFunding };
+      const val = (x) => (x == null ? T.costUnknown : `${x}%`);
+      const venue = String(d.costs.venue || "").replace(/^./, (c) => c.toUpperCase());
+      // the server's own note speaks to programs ("send market=spot"); a reader gets the same in plain words
+      const m = d.market || {};
+      const read = m.how !== "given" ? T.readAs[m.how] || "" : m.kind === "futures" ? T.futuresHint : d.side === "bearish" ? T.readAs.spotShort : T.spotHint;
+      return `<div class="ck-sec"><h3>${esc(T.costs)}</h3>${lines.map((l) => `<p class="ck-cost"><b>${esc(T.costNames[l.kind])}: ${esc(T.costTotal)} ${esc(val(l.total))}</b> <span>${l.parts.map((p) => `${esc(names[p.name])} ${esc(val(p.pct))}`).join(" · ")}</span></p>`).join("")}`
+        + `<p class="ck-fine">${esc(T.costBasis)} ${esc(venue)}. ${esc(read)}</p></div>`;
     }
     function mapHtml(d) {
       const m = layout(d, wide.matches ? 250 : 236, 19);
@@ -335,6 +374,7 @@ const jsT = {
         + mapHtml(d)
         + `<div class="ck-sec"><h3>${esc(T.against)}</h3>${against.length ? `<div class="ck-flags">${against.map((f) => row(f, f.severity)).join("")}</div>` : `<p class="ck-fine">${esc(T.noneAgainst)}</p>`}</div>`
         + (favor.length ? `<div class="ck-sec"><h3>${esc(T.favor)}</h3>${favor.map((f) => row(f, "ok")).join("")}</div>` : "")
+        + costHtml(d)
         + (notes.length ? `<p class="ck-fine ck-note">${notes.map(esc).join("<br>")}</p>` : "")
         + ((d.unchecked || []).length ? `<p class="ck-fine">${esc(T.notChecked)} ${esc(d.unchecked.join("; "))}.</p>` : "")
         + `<p class="ck-fine">${esc(T.disclaimer)}</p>`
@@ -474,6 +514,20 @@ const jsT = {
         $(id).classList.toggle("on", on); $(id).setAttribute("aria-pressed", String(on));
       }
     }
+    // spot or futures: a second press takes the choice back. Spot has no leverage, so the field empties and closes.
+    let market = null;
+    function setMarket(m) {
+      market = m;
+      for (const k of ["spot", "futures"]) {
+        const b = $(`ck-m-${k}`);
+        b.classList.toggle("on", m === k); b.setAttribute("aria-pressed", String(m === k));
+      }
+      $("ck-market-hint").textContent = m === "spot" ? T.spotHint : m === "futures" ? T.futuresHint : T.marketHint;
+      if (m === "spot") $("ck-lev").value = "";
+      $("ck-lev").disabled = m === "spot";
+      document.querySelectorAll(".ck-mini[data-lev]").forEach((b) => { b.disabled = m === "spot"; });
+    }
+    for (const k of ["spot", "futures"]) $(`ck-m-${k}`).addEventListener("click", () => setMarket(market === k ? null : k));
     $("ck-long").addEventListener("click", () => setSide("long"));
     $("ck-short").addEventListener("click", () => setSide("short"));
     function setHorizon(hours) {
@@ -534,6 +588,7 @@ const jsT = {
         entry: num("ck-entry"), stop: num("ck-stop"), target: num("ck-target"),
         leverage: num("ck-lev"), horizon_hours: Number($("ck-horizon").value),
       };
+      if (market) body.market = market;
       $("ck-go").disabled = true; startStages();
       if (warmTries === 0) step("submit");
       try {
@@ -620,6 +675,7 @@ const jsT = {
             $("ck-asset").value = c.asset; setSide(c.side === "bullish" ? "long" : "short");
             $("ck-entry").value = ""; // fresh entry at current spot
             $("ck-stop").value = c.stop_price ?? ""; $("ck-target").value = c.target_price ?? "";
+            setMarket(["spot", "futures"].includes(c.market_kind) ? c.market_kind : null);
             $("ck-lev").value = c.leverage ?? "";
             setHorizon((c.horizon_secs || 86400) / 3600);
             $("ck-more").open = !!(c.stop_price || c.target_price || c.leverage);
@@ -641,7 +697,7 @@ const jsT = {
         result = `<span class="${cls}">${c.ret_pct > 0 ? "+" : ""}${esc(c.ret_pct)}%${c.stop_hit ? esc(T.stopped) : ""}</span>`;
       }
       const cJson = esc(JSON.stringify({ asset: c.asset, side: c.side, stop_price: c.stop_price,
-        target_price: c.target_price, leverage: c.leverage, horizon_secs: c.horizon_secs })).replace(/"/g, "&quot;");
+        target_price: c.target_price, leverage: c.leverage, horizon_secs: c.horizon_secs, market_kind: c.market_kind })).replace(/"/g, "&quot;");
       return `<tr><td>${esc(at)}</td><td>${esc(c.asset)} ${esc(c.side === "bullish" ? T.long : T.short)}${c.leverage ? ` ${esc(c.leverage)}×` : ""}</td><td>${hz}</td><td>${result}</td>
         <td><button type="button" class="ck-mini ck-recheck" data-c="${cJson}">${esc(T.recheckNow)}</button></td></tr>`;
     }
@@ -672,6 +728,11 @@ const jsT = {
     .check-page input::placeholder { color: #7a7a7a; }
     .ck-side { display: grid; grid-template-columns: 1fr 1fr; height: 44px; border: 1px solid var(--ck-field); border-radius: 4px; overflow: hidden; }
     .ck-side button { background: var(--bg); border: 0; color: var(--ck-soft); font: 400 16px var(--font-body); cursor: pointer; }
+    .ck-market { margin-top: 12px; }
+    .ck-market .ck-fine { margin: 6px 0 0; }
+    .ck-cost { margin: 6px 0 0; }
+    .ck-cost span { white-space: normal; }
+    .ck-mini:disabled, .check-page input:disabled { opacity: .45; cursor: not-allowed; }
     .ck-side button.on { background: #123b20; color: #7dffa0; font-weight: 500; }
     #ck-short.on { background: #40201b; color: #ffa79e; }
     .ck-spotline { font-size: .82rem; color: var(--ck-soft); margin-top: 8px; }
