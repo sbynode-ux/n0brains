@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { layout, reasons, liquidation, ordinaryMove, spread, price, signed } from "../src/lib/checkmap.js";
+import { layout, reasons, liquidation, ordinaryMove, spread, price, signed, costLines } from "../src/lib/checkmap.js";
 import { CHECK_STEPS, PAGES, stepPath } from "../src/lib/pagemark.js";
 
 const examples = JSON.parse(readFileSync("src/data/check-examples.json", "utf8"));
@@ -93,4 +93,16 @@ test("prices and percentages read the way traders write them", () => {
   assert.deepEqual([price(45516.5), price(1475.35), price(57.6605), price(0.00001234)], ["45,517", "1,475.4", "57.66", "0.00001234"]);
   assert.deepEqual([signed(1.04), signed(-0.6), signed(0.01)], ["+1.0%", "−0.6%", "0.0%"]);
   assert.equal(spread([], 100, 10).length, 0);
+});
+
+test("costs: one line per market, spot has no funding, an unknown part is said and never counted as zero", () => {
+  const leg = { fee_round_trip_pct: 0.09, slippage_round_trip_pct: 0.04 };
+  const both = costLines({ costs: { venue: "hyperliquid", spot: { ...leg, total_pct: 0.13 }, futures: { ...leg, funding_over_horizon_pct: null, total_pct: null } } });
+  assert.deepEqual(both.map((l) => [l.kind, l.total, l.parts.map((p) => p.name)]), [["spot", 0.13, ["fee", "slippage"]], ["futures", null, ["fee", "slippage", "funding"]]]);
+  assert.equal(both[1].parts[2].pct, null);
+  assert.deepEqual(costLines({}), []);                                  // an answer from before this field
+});
+
+test("the form asks spot or futures, sends it only when chosen, and closes leverage on spot", () => {
+  for (const w of ['id="ck-m-spot"', 'id="ck-m-futures"', "if (market) body.market = market;", '$("ck-lev").disabled = m === "spot"']) assert.ok(page.includes(w), w);
 });

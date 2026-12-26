@@ -69,8 +69,11 @@ For a proposed trade, send the actual intent before opening it:
 ```bash
 curl -X POST https://api.n0brains.com/check \
   -H "X-API-Key: $NB_API_KEY" -H "Content-Type: application/json" \
-  -d '{"asset":"BTC","side":"long","entry":65000,"stop":63500,"target":68000,"leverage":3,"horizon_hours":24}'
+  -d '{"asset":"BTC","side":"long","entry":65000,"stop":63500,"target":68000,"leverage":3,"horizon_hours":24,"market":"futures"}'
 ```
+
+`market` is `spot` or `futures`: ask your user when you do not know. Spot has no leverage, liquidation or funding,
+and `costs` in the answer names the fees, slippage and funding of the market you sent.
 
 On MCP, call `check_trade` with the same fields. Report the flags, supports,
 falsifiers and what was unchecked. Do not report the `grade` or `score` fields: they
